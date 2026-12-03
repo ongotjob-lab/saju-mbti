@@ -992,7 +992,7 @@ function personFields(p,partner){
   const seg=(name,vals)=>`<div class="seg">${vals.map(([v,t],i)=>`<label><input type="radio" name="${p}${name}" value="${v}"${i===0?' checked':''}><span>${t}</span></label>`).join('')}</div>`;
   const mb=[['E 외향','I 내향'],['N 직관','S 감각'],['T 사고','F 감정'],['J 판단','P 인식']];
   return `
-  <div class="field"><label for="${p}name">이름 (닉네임 가능)</label><input id="${p}name" maxlength="12" autocomplete="off" placeholder="${partner?'예: 서연':'예: 지훈'}"></div>
+  <div class="field"><label for="${p}name">이름 (닉네임 가능)</label><input id="${p}name" maxlength="12" autocomplete="off" placeholder="${partner?'예: 서연':'예: 카리나'}"></div>
   ${partner?`<div class="field"><label for="${p}rel">나와의 관계</label><select id="${p}rel">${REL.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`:''}
   <div class="field"><label>생년월일</label>
     <div style="margin-bottom:8px">${seg('cal',[['S','☀️ 양력'],['L','🌙 음력']])}</div>
