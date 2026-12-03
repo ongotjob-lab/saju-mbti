@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>사주×MBTI 나에게 꼭맞는 리포트 | 온갖취업문제연구소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --brand-primary:#5b3fd6;
+  --brand-accent:#ff5e8a;
+  --brand-peach:#ffb37a;
+  --brand-sky:#7cc7ff;
+  --ink-900:#1d1838;
+  --ink-700:#3b3560;
+  --ink-500:#5f5a80;
+  --ink-200:#e7e3f5;
+  --paper:#ffffff;
+  --el-wood:#1f8a4c;--el-wood-soft:#dcf5e6;
+  --el-fire:#d83a31;--el-fire-soft:#ffe1dc;
+  --el-earth:#9a6410;--el-earth-soft:#fbeccc;
+  --el-metal:#55607a;--el-metal-soft:#e8ecf4;
+  --el-water:#1d4fa3;--el-water-soft:#dbe8ff;
+  --radius:22px;
+  --shadow:0 8px 24px rgba(91,63,214,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,'Noto Sans KR',-apple-system,sans-serif;color:var(--ink-900);line-height:1.6;word-break:keep-all;
+  background:radial-gradient(circle at 0% 0%,#ffe9f1 0,transparent 40%),radial-gradient(circle at 100% 30%,#e9e4ff 0,transparent 45%),radial-gradient(circle at 0% 80%,#fff1df 0,transparent 40%),#fbf9ff;background-attachment:fixed}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 64px}
+header.hero{background:linear-gradient(135deg,#5b3fd6 0%,#a24bd9 45%,#ff5e8a 80%,#ffb37a 100%);color:var(--paper);border-radius:28px;padding:26px 22px 22px;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(162,75,217,.35)}
+.hero-art{display:block;width:100%;max-width:340px;margin:0 auto 6px}
+.orb{animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.orb:nth-of-type(2){animation-delay:-1s}.orb:nth-of-type(3){animation-delay:-2s}.orb:nth-of-type(4){animation-delay:-3s}.orb:nth-of-type(5){animation-delay:-4s}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes tw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.orb,.twinkle{animation:none}}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-weight:700}
+h1{font-size:27px;line-height:1.3;margin:10px 0 8px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.12)}
+h1 em{font-style:normal;background:var(--paper);color:var(--brand-accent);padding:0 8px;border-radius:10px}
+.hero p{font-size:15px;opacity:.95}
+.diff{display:grid;gap:8px;margin-top:16px}
+.diff div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.diff div span{font-size:26px;line-height:1}
+.diff b{display:block;font-size:14.5px}
+form.card,.card{background:var(--paper);border-radius:var(--radius);padding:22px 18px;margin-top:16px;box-shadow:var(--shadow)}
+.form-title{font-size:18px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--ink-700)}
+.field input,.field select{width:100%;min-height:50px;border:2px solid var(--ink-200);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:#fdfcff;color:var(--ink-900)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand-primary);background:var(--paper)}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid var(--ink-200);border-radius:14px;font-weight:700;cursor:pointer;font-size:15px;background:#fdfcff;transition:transform .15s}
+.seg span:active{transform:scale(.97)}
+.seg input:checked+span{border-color:transparent;background:linear-gradient(135deg,var(--brand-primary),var(--brand-accent));color:var(--paper);box-shadow:0 4px 12px rgba(255,94,138,.3)}
+.seg input:focus-visible+span{outline:3px solid var(--brand-peach)}
+.mbti-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mbti-grid .seg{display:grid;grid-template-columns:1fr;gap:6px}
+.hint{font-size:12.5px;color:var(--ink-500);margin-top:6px}
+button.go{width:100%;min-height:58px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand-primary),var(--brand-accent) 70%,var(--brand-peach));color:var(--paper);font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(255,94,138,.35);transition:transform .15s}
+button.go:hover{transform:translateY(-2px)}
+#result{display:none}
+.sec-title{font-size:20px;font-weight:900;margin:32px 4px 4px;display:flex;align-items:center;gap:8px}
+.sec-sub{font-size:13.5px;color:var(--ink-500);margin:0 4px 6px}
+.persona{background:linear-gradient(160deg,#5b3fd6,#a24bd9 55%,#ff5e8a);color:var(--paper);text-align:center;padding:28px 18px;position:relative;overflow:hidden}
+.persona::before,.persona::after{content:"✦";position:absolute;font-size:22px;opacity:.5}
+.persona::before{left:18px;top:16px}.persona::after{right:22px;bottom:18px;font-size:30px}
+.avatar{width:112px;height:112px;margin:12px auto 4px;border-radius:50%;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 35% 30%,#fff,#ffe4ef 60%,#ffd0a8);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.2)}
+.persona .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.persona h2{font-size:25px;margin:8px 0 6px;line-height:1.35;font-weight:900}
+.persona p{font-size:14.5px;opacity:.95}
+.badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badges span{background:var(--paper);color:var(--brand-primary);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:800}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.pillar{text-align:center}
+.pillar .lbl{font-size:12px;color:var(--ink-500);margin-bottom:4px;font-weight:600}
+.pillar .ch{border-radius:16px;padding:8px 0 6px;margin-bottom:6px;border:2px solid transparent}
+.pillar .ch b{display:block;font-size:28px;line-height:1.1;font-family:'Noto Serif KR',serif}
+.pillar .ch small{font-size:11.5px;font-weight:700}
+.pillar.day .lbl{color:var(--brand-accent);font-weight:900}
+.pillar.day .ch{box-shadow:0 0 0 2px var(--brand-accent)}
+.pillar .ch.unknown{background:#f3f1f8;color:var(--ink-500)}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:56px 1fr 76px;align-items:center;gap:8px;font-size:14px}
+.bar-track{position:relative;height:24px;background:#f4f2fa;border-radius:12px;overflow:hidden}
+.bar-saju{position:absolute;left:0;top:0;height:15px;border-radius:12px}
+.bar-mbti{position:absolute;left:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--brand-accent),var(--brand-peach));border-radius:4px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-500);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.gauge{display:flex;align-items:center;gap:16px;margin:4px 0 14px}
+.ring{--p:60;width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--brand-accent) calc(var(--p)*1%),#f1edfb 0)}
+.ring div{width:74px;height:74px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--brand-primary)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14.5px;align-items:center}
+.kv dt{color:var(--ink-500)}
+.kv dd{font-weight:600}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:800}
+.year{background:linear-gradient(135deg,#fff4e0,#ffe3ec);border:0}
+.year .yt{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.year .yt span{font-size:40px}
+.year h3{font-size:17px;line-height:1.4}
+.grid{display:grid;gap:14px;margin-top:12px}
+.rec{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+.rec:hover{transform:translateY(-3px)}
+.rec .head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(120deg,var(--h1),var(--h2))}
+.rec .icon{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:28px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.rec .no{display:block;font-size:11.5px;font-weight:900;color:var(--ink-700);opacity:.75;letter-spacing:.05em}
+.rec h3{font-size:16.5px;font-weight:900;color:var(--ink-900)}
+.rec .body{padding:14px 16px 16px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top .pic{width:64px;height:64px;border-radius:18px;flex:none;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,var(--h1),var(--h2))}
+.top .name{font-size:19px;font-weight:900;color:var(--brand-primary);line-height:1.3}
+.top .best{display:inline-block;font-size:10.5px;font-weight:900;color:var(--paper);background:var(--brand-accent);border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.top .desc{font-size:14px;color:var(--ink-700);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:12px;background:#f5f2ff;color:var(--brand-primary);border-radius:99px;padding:2px 9px;font-weight:700}
+.runner{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:10px 2px 0;border-top:1px dashed var(--ink-200);margin-top:10px}
+.runner b{font-weight:700;white-space:nowrap;flex:none}
+.runner span:last-child{color:var(--ink-500);text-align:right;font-size:13px}
+.runner .em{font-size:20px;margin-right:6px}
+.sw{display:flex;gap:8px}
+.sw div{flex:1;text-align:center;font-size:12px;color:var(--ink-700);font-weight:700}
+.sw i{display:block;height:64px;border-radius:16px;margin-bottom:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.tips{display:grid;gap:8px}
+.tips li{list-style:none;background:#faf8ff;border-left:4px solid var(--brand-accent);border-radius:10px;padding:10px 12px;font-size:14px}
+.tips li b{color:var(--brand-primary);display:block}
+.ymd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.field label.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink-700);cursor:pointer;margin-top:4px}
+.field label.check[hidden]{display:none}
+.check input{width:20px;height:20px;accent-color:var(--brand-primary)}
+details.exact{margin-top:8px}
+details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--brand-primary);min-height:44px;display:flex;align-items:center}
+.err{background:#fff0f3;color:#b4234a;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+.basis{margin-top:14px;background:#f8f6ff;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink-700)}
+.basis b{display:block;font-size:13.5px;margin-bottom:4px;color:var(--brand-primary)}
+.basis li{list-style:none;padding-left:14px;position:relative}
+.basis li::before{content:"·";position:absolute;left:4px}
+.warn{margin-top:10px;background:#fff6e5;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#8a5300;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;text-align:center}
+.duo .avatar{width:84px;height:84px;font-size:44px;margin:0 auto 6px}
+.duo .who{font-size:14px;font-weight:800;line-height:1.35}
+.duo .who small{display:block;font-weight:600;opacity:.85;font-size:12px}
+.heart{font-size:34px;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.heart{animation:none}}
+.score-big{font-size:56px;font-weight:900;line-height:1;margin-top:14px}
+.score-big small{font-size:22px}
+.comp-row{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.comp-row .bar-track{height:12px}
+.comp-row .fill{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:linear-gradient(90deg,var(--brand-primary),var(--brand-accent))}
+.comp-row em{grid-column:2/4;font-style:normal;font-size:12.5px;color:var(--ink-500);margin-top:-4px}
+.duo-box{display:grid;gap:10px;margin-top:14px}
+.duo-box div{border-radius:14px;padding:12px 14px;font-size:14px}
+.duo-box .good{background:#eafaf0}
+.duo-box .care{background:#fff3ea}
+.duo-box b{display:block;margin-bottom:2px}
+.mchart{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin:0 -4px}
+.mbar{flex:0 0 46px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:150px;border:0;background:none;border-radius:12px;padding:6px 0;cursor:pointer;font:inherit;color:var(--ink-500)}
+.mbar i{display:block;width:22px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#c9bdf7,#e9e4ff)}
+.mbar .v{font-size:12px;font-weight:800}
+.mbar .l{font-size:11.5px;font-weight:700;white-space:nowrap}
+.mbar.now .l{color:var(--brand-accent)}
+.mbar[aria-selected="true"]{background:#f5f2ff;color:var(--brand-primary)}
+.mbar[aria-selected="true"] i{background:linear-gradient(180deg,var(--brand-accent),var(--brand-primary))}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--ink-200)}
+.mhead small{color:var(--ink-500);font-size:12.5px;font-weight:600}
+.mhead h3{font-size:18px;font-weight:900;color:var(--brand-primary);line-height:1.35}
+.mscore{font-size:36px;font-weight:900;color:var(--brand-accent);line-height:1;flex:none}
+.mscore small{font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.mini div{background:#faf8ff;border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;color:var(--ink-700);font-weight:700}
+.mini span{display:block;font-size:18px}
+.mini b{display:block;font-size:17px;color:var(--brand-primary)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.actions button{min-height:50px;border-radius:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:2px solid var(--brand-primary);background:var(--paper);color:var(--brand-primary)}
+.actions button.primary{background:linear-gradient(135deg,var(--brand-primary),var(--brand-accent));border-color:transparent;color:var(--paper)}
+.note{font-size:12px;color:var(--ink-500);margin-top:20px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink-900);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (min-width:640px){
+  h1{font-size:34px}
+  .diff{grid-template-columns:repeat(3,1fr)}
+  .diff div{flex-direction:column;text-align:center}
+  .grid{grid-template-columns:1fr 1fr}
+  .wrap{padding-top:32px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 340 170" role="img" aria-labelledby="artT">
+    <title id="artT">목·화·토·금·수 다섯 기운이 MBTI 달을 둘러싼 일러스트</title>
+    <g fill="#fff">
+      <text class="twinkle" x="20" y="30" font-size="14">✦</text>
+      <text class="twinkle" x="300" y="24" font-size="18" style="animation-delay:-1s">✦</text>
+      <text class="twinkle" x="312" y="140" font-size="12" style="animation-delay:-.5s">✦</text>
+      <text class="twinkle" x="28" y="150" font-size="16" style="animation-delay:-1.6s">✦</text>
+    </g>
+    <ellipse cx="170" cy="88" rx="138" ry="56" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <circle cx="170" cy="86" r="40" fill="rgba(255,255,255,.95)"/>
+    <circle cx="170" cy="86" r="48" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6"/>
+    <text x="170" y="82" text-anchor="middle" font-size="15" font-weight="900" fill="#5b3fd6">四柱</text>
+    <text x="170" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#ff5e8a">× MBTI</text>
+    <g font-size="26" text-anchor="middle">
+      <g class="orb"><circle cx="52" cy="70" r="24" fill="#dcf5e6"/><text x="52" y="79">🌳</text></g>
+      <g class="orb"><circle cx="112" cy="140" r="24" fill="#ffe1dc"/><text x="112" y="149">🔥</text></g>
+      <g class="orb"><circle cx="228" cy="140" r="24" fill="#fbeccc"/><text x="228" y="149">⛰️</text></g>
+      <g class="orb"><circle cx="288" cy="70" r="24" fill="#e8ecf4"/><text x="288" y="79">💎</text></g>
+      <g class="orb"><circle cx="170" cy="26" r="22" fill="#dbe8ff"/><text x="170" y="35">💧</text></g>
+    </g>
+  </svg>
+  <div class="eyebrow">온갖취업문제연구소 · SAJU × MBTI LAB</div>
+  <h1>타고난 사주에 <em>지금의 MBTI</em>를 섞으면, 진짜 내가 보입니다</h1>
+  <p>생년월일시로 뽑은 여덟 글자와 MBTI를 한 그래프에 겹쳐, 나에게 꼭맞는 회사·직업·사람·취향까지 한 번에 찾아드립니다.</p>
+  <div class="diff">
+    <div><span>🔮</span><p><b>겹쳐 보는 오행</b>사주와 MBTI를 같은 축에 올려 일치도를 숫자로</p></div>
+    <div><span>💼</span><p><b>커리어 특화</b>공기업·사기업·직업·면접 전략까지</p></div>
+    <div><span>🏷️</span><p><b>추천 근거 공개</b>모든 추천에 '왜 이게 나왔는지' 태그</p></div>
+  </div>
+</header>
+
+<form class="card" id="f">
+  <h2 class="form-title">✍️ 나의 정보 입력</h2>
+  <div id="meFields"></div>
+  <button class="go" type="submit">내 사주×MBTI 리포트 보기</button>
+</form>
+
+<main id="result" aria-live="polite"></main>
+
+<section id="compat" hidden>
+  <h2 class="sec-title">💞 궁합 체크 — 우리 얼마나 잘 맞을까?</h2>
+  <p class="sec-sub">연인, 배우자, 가족, 친구, 동료까지. 상대 정보를 넣으면 사주와 MBTI를 함께 비교합니다.</p>
+  <form class="card" id="pf">
+    <h2 class="form-title">🫶 상대방 정보</h2>
+    <div id="pFields"></div>
+    <button class="go" type="submit">궁합 결과 보기</button>
+  </form>
+  <div id="compatResult" aria-live="polite"></div>
+</section>
+
+<p class="note">🔒 입력한 정보는 서버로 전송·저장되지 않고 이 기기 안에서만 계산됩니다.<br>절기는 천문 계산(태양 황경)으로 분 단위까지 반영하며, 서머타임·1954~61년 표준시 변경도 자동 보정합니다. 재미와 자기 이해를 위한 콘텐츠이며, 중요한 결정은 본인의 판단을 우선하세요.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STEM_H='甲乙丙丁戊己庚辛壬癸', STEM_K='갑을병정무기경신임계';
+const BR_H='子丑寅卯辰巳午未申酉戌亥', BR_K='자축인묘진사오미신유술해';
+const STEM_EL='목목화화토토금금수수';
+const BR_EL='수토목목토화화토금금토수';
+const ANIMAL=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const EL=['목','화','토','금','수'];
+const EL_COLOR={목:'var(--el-wood)',화:'var(--el-fire)',토:'var(--el-earth)',금:'var(--el-metal)',수:'var(--el-water)'};
+const EL_SOFT={목:'var(--el-wood-soft)',화:'var(--el-fire-soft)',토:'var(--el-earth-soft)',금:'var(--el-metal-soft)',수:'var(--el-water-soft)'};
+const EL_EMOJI={목:'🌳',화:'🔥',토:'⛰️',금:'💎',수:'💧'};
+const DM_EMOJI=['🌳','🌸','☀️','🕯️','🏔️','🌾','⚔️','💎','🌊','🌧️'];
+const EL_HANJA={목:'木',화:'火',토:'土',금:'金',수:'水'};
+const GEN={목:'화',화:'토',토:'금',금:'수',수:'목'};
+const CTRL={목:'토',토:'수',수:'화',화:'금',금:'목'};
+const GROUP_NAME={비:'비겁·주도성',식:'식상·표현력',재:'재성·성과감각',관:'관성·조직력',인:'인성·학습력'};
+
+const DM=[
+ ['큰 나무','곧게 위로 뻗는 기운입니다. 명분이 서면 누구보다 먼저 움직이고, 한번 정한 방향은 쉽게 꺾지 않아요. 다만 굽힐 줄 모르는 게 약점이 되기도 합니다.'],
+ ['들꽃','바위 틈에서도 꽃을 피우는 생활력의 주인공. 관계 속에서 길을 찾고, 상황에 맞춰 유연하게 모양을 바꿉니다. 겉은 부드럽고 속은 질깁니다.'],
+ ['태양','어디서든 숨김없이 밝게 드러나는 기운. 주목받을수록 더 빛나고, 솔직함이 최고의 무기입니다. 꺼질 때도 확 꺼지니 완급 조절이 관건.'],
+ ['촛불','한 사람을 깊게 비추는 따뜻함과 집중력이 있습니다. 겉으로는 조용해도 속 열정은 오래 갑니다. 디테일에서 진가가 나오는 타입.'],
+ ['큰 산','쉽게 흔들리지 않는 묵직함이 있어 주변이 기대는 사람이 됩니다. 중재와 포용에 강하지만, 움직이기까지 시간이 걸립니다.'],
+ ['기름진 땅','사람과 일을 키워내는 실속형. 현실 감각이 뛰어나고 무엇이든 잘 받아들입니다. 남을 챙기다 자기 몫을 놓치지 않게 주의.'],
+ ['바위','결단력과 의리의 아이콘. 옳다고 믿으면 단칼에 정리하고 밀어붙입니다. 개혁가 기질이 있지만 말이 날카로워질 때가 있어요.'],
+ ['보석','다듬어질수록 빛나는 섬세한 완벽주의자. 미적 감각과 자존심이 높고, 기준이 분명합니다. 인정받는 환경에서 폭발적으로 성장합니다.'],
+ ['바다','스케일이 크고 자유로운 기운. 지혜롭고 포용력이 넓어 큰 판에서 강합니다. 방향을 잃으면 에너지가 흩어지니 목표가 꼭 필요해요.'],
+ ['단비','조용히 스며들어 세상을 바꾸는 직관형 전략가. 감수성이 풍부하고 남의 마음을 잘 읽습니다. 드러나지 않아도 영향력은 큽니다.']
+];
+const NICK={INTJ:'전략가',INTP:'논리술사',ENTJ:'통솔자',ENTP:'변론가',INFJ:'옹호자',INFP:'중재자',ENFJ:'선도자',ENFP:'활동가',ISTJ:'현실주의자',ISFJ:'수호자',ESTJ:'경영자',ESFJ:'집정관',ISTP:'장인',ISFP:'모험가',ESTP:'사업가',ESFP:'연예인'};
+const MBTI_MATCH={INFP:['ENFJ','ENTJ'],ENFP:['INFJ','INTJ'],INFJ:['ENFP','ENTP'],ENFJ:['INFP','ISFP'],INTJ:['ENFP','ENTP'],ENTJ:['INFP','INTP'],INTP:['ENTJ','ESTJ'],ENTP:['INFJ','INTJ'],ISFP:['ENFJ','ESFJ'],ESFP:['ISFJ','ISTJ'],ISTP:['ESFJ','ESTJ'],ESTP:['ISFJ','ISTJ'],ISFJ:['ESFP','ESTP'],ESFJ:['ISFP','ISTP'],ISTJ:['ESFP','ESTP'],ESTJ:['ISTP','INTP']};
+const MBTI_EL={E:{화:1,목:.5},I:{수:1,금:.5},S:{토:1,금:.5},N:{목:1,화:.5},T:{금:1,수:.5},F:{토:.5,화:.5,목:.5},J:{금:.5,토:.5},P:{수:.5,목:.5}};
+
+const EL_INFO={
+ 목:{colors:[['#2F7D4F','포레스트 그린'],['#7FB77E','세이지'],['#3A8C8C','틸']],num:'3, 8',dir:'동쪽',item:'원목 다이어리·식물 화분',stress:'숲길 산책, 화분 분갈이, 새로운 강의 하나 등록하기',partner:'새로운 걸 같이 해보자고 먼저 손 내미는 사람',taste:'신맛'},
+ 화:{colors:[['#C93C33','버밀리언'],['#FF8C69','코랄'],['#F2A541','선셋 오렌지']],num:'2, 7',dir:'남쪽',item:'붉은 립·따뜻한 무드등',stress:'땀이 쏙 빠지는 운동, 코인노래방, 친구와 수다',partner:'리액션이 크고 표현이 확실한 사람',taste:'쓴맛·불맛'},
+ 토:{colors:[['#9A6A1F','카멜'],['#E9C46A','머스터드'],['#D8C3A5','베이지']],num:'5, 10',dir:'중앙(집 근처)',item:'도자기 머그·가죽 소품',stress:'요리하기, 서랍 하나 정리하기, 따뜻한 곡물차',partner:'약속을 지키고 한결같은 사람',taste:'단맛'},
+ 금:{colors:[['#5F6672','건메탈'],['#E8E6E1','오프화이트'],['#C9B37E','샴페인 골드']],num:'4, 9',dir:'서쪽',item:'메탈 시계·실버 액세서리',stress:'안 쓰는 물건 버리기, 사우나, 하루 계획표 짜기',partner:'선을 지키고 결단력 있는 사람',taste:'매운맛'},
+ 수:{colors:[['#1F3A68','네이비'],['#2B2D42','차콜 블랙'],['#5DA9C9','딥 스카이']],num:'1, 6',dir:'북쪽',item:'블랙 만년필·보온 텀블러',stress:'반신욕, 혼자 음악 듣기, 잠들기 전 일기',partner:'말하지 않아도 마음을 읽어주는 사람',taste:'짠맛'}
+};
+
+// [이름, 오행, MBTI 성향 글자, 십신 그룹, 설명]
+const DATA={
+public:[
+ ['한국전력공사','화토','STJ','관재','국내 에너지 인프라의 맏형. 안정성과 규모를 동시에'],
+ ['한국수력원자력','화수','ITJ','관인','안전 문화가 최우선인 기술 조직. 원칙형 인재가 오래 갑니다'],
+ ['한국수자원공사','수목','ISJ','관인','물·환경 관리. 차분하게 시스템을 돌보는 사람에게 맞는 곳'],
+ ['한국도로공사','토금','ESJ','관재','전국 네트워크 운영. 현장 감각과 책임감이 핵심'],
+ ['한국토지주택공사(LH)','토목','ESJ','관재','국토·주거 정책 실행. 이해관계 조율 능력이 빛나는 곳'],
+ ['한국철도공사(코레일)','금토','STJ','관','정시성과 규율의 조직. 시스템을 지키는 사람이 인정받음'],
+ ['인천국제공항공사','금화','ENJ','관재','글로벌 허브 운영. 서비스 감각과 운영 역량의 결합'],
+ ['한국가스공사','화금','ITJ','관재','에너지 수급 전략. 분석형 인재에게 유리'],
+ ['국민건강보험공단','목토','SFJ','관인','국민 건강 안전망. 배려심 있는 실무형이 잘 맞음'],
+ ['국민연금공단','토금','ISTJ','관재','기금·제도 운영. 꼼꼼함이 그대로 경쟁력'],
+ ['한국관광공사','목화','ENFP','식재','K-관광 마케팅. 아이디어와 실행력이 함께 필요'],
+ ['KOTRA(대한무역투자진흥공사)','수금','ENT','재관','해외시장 개척. 전략적 외향형의 무대'],
+ ['한국산업은행','금수','INTJ','재관','정책금융의 중심. 숫자와 판단력이 무기'],
+ ['한국콘텐츠진흥원','화목','ENFP','식인','콘텐츠 산업 육성. 크리에이티브 감각을 공공에서'],
+ ['신용보증기금','금토','ISTJ','재관','기업 심사·보증. 분석력과 신뢰가 기본기'],
+ ['한국농어촌공사','목토','ISF','관인','농어촌 기반 조성. 현장 친화형에게 맞는 곳'],
+ ['한국환경공단','목수','INFJ','관인','환경 정책 실행. 가치 지향형이 보람을 느끼는 곳'],
+ ['한국조폐공사','금토','ISTP','관','정밀·보안 제조. 장인 기질과 꼼꼼함'],
+ ['KOICA(한국국제협력단)','수목','ENFJ','인식','국제개발협력. 사명감 있는 외향형의 커리어'],
+ ['한국소비자원','토금','INFJ','관인','소비자 권익 보호. 정의감과 분석력의 조합']
+],
+private:[
+ ['삼성전자','금화','ESTJ','관재','시스템과 성과의 정점. 목표가 분명할수록 강한 사람에게'],
+ ['SK하이닉스','금수','ISTJ','관인','반도체 기술의 깊이. 한 우물을 파는 집요함'],
+ ['현대자동차','금토','ESTJ','관재','제조와 글로벌 모빌리티. 추진력 있는 조직형'],
+ ['LG생활건강','목토','ISFJ','재식','생활 브랜드 운영. 꾸준함이 성과가 되는 곳'],
+ ['네이버','수목','INTP','식인','플랫폼과 기술, 자율적인 문화'],
+ ['카카오','목화','ENFP','식재','서비스 기획 감각과 빠른 실험'],
+ ['CJ ENM','화목','ENFP','식재','콘텐츠·엔터테인먼트 크리에이티브의 본진'],
+ ['아모레퍼시픽','목화','ISFP','식재','뷰티 감성 브랜딩. 미감이 실력이 되는 곳'],
+ ['신세계','화토','ESFJ','재','유통과 고객 경험. 사람을 읽는 감각'],
+ ['쿠팡','화금','ENTJ','재관','속도와 데이터 드리븐. 결과로 말하는 문화'],
+ ['하이브','화수','ENFJ','식재','아티스트 IP 비즈니스. 팬의 마음을 읽는 사람'],
+ ['토스(비바리퍼블리카)','수금','ENTP','식재','핀테크, 자율과 책임의 끝판왕'],
+ ['포스코','금토','ISTJ','관','소재 산업의 묵직함. 안정과 전문성'],
+ ['한화에어로스페이스','금화','INTJ','관인','방산·우주 엔지니어링. 큰 그림의 기술자'],
+ ['대한항공','금수','ESFJ','관재','글로벌 서비스 운영. 규율과 환대의 조합'],
+ ['셀트리온','수목','INTJ','인재','바이오 연구개발. 장기전을 즐기는 사람'],
+ ['우아한형제들(배달의민족)','목화','ENFP','식','B급 감성 브랜딩의 교과서'],
+ ['현대건설','토금','ESTJ','관재','대형 프로젝트를 끝까지 밀어붙이는 힘'],
+ ['유한양행','목수','ISFJ','인관','신뢰를 쌓아온 제약 기업 문화'],
+ ['넥슨','화수','INTP','식','게임 개발과 창작의 놀이터']
+],
+job:[
+ ['마케팅 전략가','화목','ENTJ','식재','시장을 읽고 판을 짜는 사람'],
+ ['브랜드 매니저','화목','ENFJ','식재','브랜드에 성격과 이야기를 입히는 사람'],
+ ['데이터 분석가','금수','INTJ','인관','숫자 속에서 다음 수를 찾는 사람'],
+ ['UX 리서처','수목','INFJ','인식','사용자의 말 뒤에 숨은 진짜 이유를 찾는 사람'],
+ ['HR·인사담당자','토목','ESFJ','관인','좋은 사람을 뽑고 키우는 조직의 정원사'],
+ ['커리어 코치','목토','ENFJ','인식','남의 가능성을 먼저 보는 사람'],
+ ['회계사·세무사','금토','ISTJ','재관','틀리지 않는 것이 최고의 실력인 직업'],
+ ['소프트웨어 개발자','금수','INTP','식인','논리로 세상을 만드는 사람'],
+ ['PD·콘텐츠 크리에이터','화목','ENFP','식','재미를 설계하는 사람'],
+ ['영업·세일즈 리더','화토','ESTP','재비','관계를 숫자로 바꾸는 사람'],
+ ['변호사·노무사','금화','ENTJ','관인','논리로 사람을 지키는 사람'],
+ ['교사·교수','목수','INFJ','인','지식을 사람에게 심는 사람'],
+ ['간호사·의료인','토수','ISFJ','인관','가장 가까이서 사람을 살피는 사람'],
+ ['공무원·행정가','토금','ISTJ','관','시스템을 묵묵히 굴리는 사람'],
+ ['디자이너','목화','ISFP','식','보이지 않는 감각을 눈앞에 꺼내는 사람'],
+ ['상품기획 MD','토화','ESTJ','재식','팔릴 물건을 먼저 알아보는 사람'],
+ ['스타트업 창업가','화목','ENTP','비재','없던 판을 만드는 사람'],
+ ['연구원','수금','INTP','인','질문 하나를 끝까지 파고드는 사람'],
+ ['경영 컨설턴트','금화','ENTJ','재관','남의 문제를 구조로 푸는 사람'],
+ ['작가·에디터','수목','INFP','식인','생각을 문장으로 다듬는 사람'],
+ ['상담심리사','수토','INFJ','인','마음의 언어를 통역하는 사람'],
+ ['물류·SCM 매니저','토금','ESTJ','관재','흐름을 설계하고 병목을 푸는 사람'],
+ ['스포츠·피트니스 코치','화토','ESTP','비식','몸으로 동기부여하는 사람'],
+ ['요리사·푸드 디렉터','화토','ISFP','식재','맛으로 기억을 만드는 사람']
+],
+hobby:[
+ ['러닝 크루','화목','ES','비','같이 뛰는 에너지가 동력이 됩니다'],
+ ['독서 모임','수목','IN','인','생각을 나누며 깊어지는 시간'],
+ ['솔로 캠핑','목토','IS','','불멍과 숲 냄새로 충전'],
+ ['보드게임','화금','ET','비','전략과 승부욕을 건강하게 쓰는 법'],
+ ['도자기 공방','토','IS','식','흙을 만지며 머리를 비우는 시간'],
+ ['필름 카메라','수목','INP','식','한 장 한 장 신중해지는 즐거움'],
+ ['요가·명상','수','IF','인','흩어진 기운을 한곳에 모으는 루틴'],
+ ['악기 배우기','화수','NF','식','감정을 소리로 꺼내는 연습'],
+ ['베이킹','토화','SF','식','정확한 계량과 달콤한 결과'],
+ ['블로그 글쓰기','수목','IN','식','생각이 자산이 되는 취미'],
+ ['반려식물 키우기','목','ISJ','','매일 조금씩 자라는 걸 보는 기쁨'],
+ ['스트릿 댄스','화','EP','식','몸으로 하는 자기표현'],
+ ['체스·바둑','금수','IT','인','수 싸움으로 단련하는 집중력'],
+ ['전시회 투어','목수','NF','인','감각의 저장고를 채우는 시간'],
+ ['DIY 목공','목금','IST','식','손으로 완성하는 성취감'],
+ ['와인·위스키 테이스팅','금','SP','재','취향을 언어로 정리하는 재미']
+],
+travel:[
+ ['제주 올레길','목수','IS','','걷기만 해도 머리가 맑아지는 바닷길','🌴'],
+ ['강릉·양양 바다','수목','IP','','파도 소리로 리셋하는 동해','🏄'],
+ ['경주 역사 산책','토금','ISJ','','천년 고도의 묵직한 안정감','🏯'],
+ ['전주 한옥마을','토화','ESF','','맛과 정취가 함께하는 여행','🏮'],
+ ['부산 해운대·광안리','화수','EP','','바다와 도시의 에너지를 동시에','🌉'],
+ ['남해 독일마을','목토','IF','','느린 남쪽 바다의 쉼표','🌅'],
+ ['서울 성수·한남','화금','EN','','트렌드를 수집하는 도시 산책','🛍️'],
+ ['담양 죽녹원','목','IN','','대나무 숲 사이 초록 명상','🎋'],
+ ['여수 밤바다','화수','EF','','낭만이 필요한 날의 정답','🎆'],
+ ['설악산','토금','IST','','정상에서 다잡는 마음','🏔️'],
+ ['통영·거제','수토','SP','','섬과 바다, 신선한 해산물','⛴️'],
+ ['안동 하회마을','토','ISJ','','전통의 시간 속 고요','🏡'],
+ ['가평·양평 숲캠핑','목토','IP','','불멍과 별 보기','🏕️'],
+ ['춘천 호수','수','IN','','물안개 낀 호숫가의 사색','🚣']
+],
+abroad:[
+ ['일본 교토','토목','IN','','고요한 정원과 사찰에서 생각 정리','⛩️'],
+ ['일본 오사카','화토','ES','','먹고 웃고 떠드는 미식 여행','🍜'],
+ ['일본 홋카이도','수금','IS','','눈 덮인 고요 속 온천','❄️'],
+ ['베트남 다낭','화수','EP','','휴양과 액티비티의 균형','🏖️'],
+ ['태국 치앙마이','목토','IP','','느리게 사는 법을 배우는 곳','🐘'],
+ ['인도네시아 발리','목화','NF','','자연과 영성의 섬','🌺'],
+ ['싱가포르','금화','ETJ','','미래 도시의 정돈된 에너지','🌃'],
+ ['대만 타이베이','화토','SF','','야시장과 따뜻한 사람들','🍡'],
+ ['미국 뉴욕','화금','ENT','','야망을 충전하는 도시','🗽'],
+ ['프랑스 파리','화목','NF','','감각을 깨우는 예술의 도시','🗼'],
+ ['이탈리아 피렌체','화토','SF','','르네상스 예술과 미식','🎨'],
+ ['스페인 바르셀로나','화목','EP','','가우디와 지중해의 열정','🏟️'],
+ ['스위스 인터라켄','금토','IS','','압도적인 알프스 앞에서 마음 다잡기','🏔️'],
+ ['아이슬란드','수금','INT','','오로라와 극한 풍경이 주는 사고 확장','🌌'],
+ ['핀란드 헬싱키','수금','IT','','북유럽의 단정함과 사우나','🧖'],
+ ['그리스 산토리니','금수','EF','','하양과 파랑, 인생 사진의 섬','🏛️'],
+ ['몽골 초원','토목','NP','','끝없는 지평선 위의 자유','🐎'],
+ ['호주 시드니','화수','ES','','바다와 도시가 만나는 여유','🦘'],
+ ['캐나다 밴프','목수','IN','','에메랄드 호수와 로키산맥','🛶'],
+ ['튀르키예 카파도키아','토화','NP','','열기구 위에서 보는 일출','🎈'],
+ ['뉴질랜드 퀸스타운','목수','ST','','액티비티 천국에서 한계 돌파','🏞️'],
+ ['모로코 마라케시','화토','EN','','색과 향이 넘치는 사막 도시','🐪']
+],
+food:[
+ ['봄나물 비빔밥','목','S','','쌉싸름한 초록 기운 충전','🥗'],
+ ['유자 소바','목','N','','상큼한 신맛으로 막힌 기운 풀기','🍋'],
+ ['쌈밥 정식','목토','SF','','초록 잎에 정성을 싸 먹는 한 끼','🥬'],
+ ['떡볶이','화','EP','','기분 전환엔 역시 빨간 맛','🌶️'],
+ ['토마토 파스타','화','EN','','붉은 기운과 따뜻함','🍝'],
+ ['양꼬치','화금','ET','','불맛과 향신료로 에너지 업','🍢'],
+ ['단호박죽','토','IF','','속을 편안하게 다독이는 노란 맛','🎃'],
+ ['불고기 정식','토화','ESJ','','달큰하고 든든한 안정감','🥩'],
+ ['감자탕','토','SJ','','뼛속까지 든든한 한 그릇','🥘'],
+ ['평양냉면','금수','IT','','슴슴함 속 깊은 맛, 생각 정리용','🍜'],
+ ['마라탕','금화','EP','','매운맛으로 정신이 번쩍','🔥'],
+ ['삼계탕','금토','SJ','','하얀 국물로 기력 보충','🍲'],
+ ['장어덮밥','수','IS','','검은 기운으로 체력 저장','🍱'],
+ ['미역국','수','IF','','바다 기운으로 마음까지 따뜻하게','🥣'],
+ ['초밥 오마카세','수금','IN','','정갈함과 집중의 미식','🍣'],
+ ['검은콩국수','수토','IS','','고소하고 시원한 수(水)의 맛','🥢']
+],
+sport:[
+ ['수영','수','I','','물속에서 생각이 정리되는 운동'],
+ ['러닝','화목','E','비','심장이 뛰면 기분도 뜁니다'],
+ ['필라테스','토금','IS','','코어를 잡으면 멘탈도 잡힘'],
+ ['클라이밍','금목','ST','비','한 홀드씩 문제를 푸는 운동'],
+ ['요가','수목','IF','인','몸과 호흡을 맞추는 시간'],
+ ['테니스','화금','ET','비','승부욕을 건강하게 태우는 법'],
+ ['등산','토목','IS','','산 정상에서 얻는 묵직한 성취'],
+ ['크로스핏','화금','ESTJ','비','기록이 쌓이는 쾌감'],
+ ['복싱','화금','TP','비','스트레스를 펀치로 날리기'],
+ ['골프','금토','SJ','재','멘탈 관리의 종합 예술'],
+ ['배드민턴','화목','EF','','부담 없이 함께 땀 흘리기'],
+ ['로드 사이클','목화','IP','','바람을 가르는 자유'],
+ ['댄스 피트니스','화','EFP','식','음악과 함께 터지는 에너지'],
+ ['서핑','수화','EP','','파도를 기다리는 인내와 짜릿함'],
+ ['태극권·기공','수토','INF','인','느림 속의 단단함']
+],
+pet:[
+ ['골든 리트리버','화토','EF','','다정함 끝판왕, 같이 산책하는 행복'],
+ ['고양이','수금','I','','적당한 거리감이 편안한 동거인'],
+ ['웰시코기','화','EP','','에너지 넘치는 귀여운 분위기 메이커'],
+ ['거북이','수토','IS','','느리지만 오래가는 동반자'],
+ ['앵무새','화목','EN','','말 걸어주는 재미있는 친구'],
+ ['푸들','금화','ES','','똑똑하고 깔끔한 파트너'],
+ ['열대어 수조','수','IN','','바라보기만 해도 명상'],
+ ['시바견','금','IT','','독립적이고 자존심 강한 동지'],
+ ['토끼','목','ISF','','조용하고 섬세한 교감']
+],
+scent:[
+ ['시트러스 (베르가못)','목화','EN','','상쾌하게 시작하는 아침 향'],
+ ['우디 (샌달우드)','토목','IS','','차분하고 단단한 인상'],
+ ['머스크','금수','IT','','절제된 세련미'],
+ ['플로럴 (로즈)','화목','EF','','따뜻하고 화사한 존재감'],
+ ['아쿠아 마린','수','IP','','시원하고 자유로운 공기'],
+ ['앰버·바닐라','토화','SF','','포근하게 감싸는 잔향'],
+ ['그린 티','목','IN','','맑고 깨끗한 집중'],
+ ['스모키 레더','금화','ET','','카리스마 있는 무게감'],
+ ['라벤더','수목','IF','','긴장을 풀어주는 밤의 향']
+],
+cafe:[
+ ['아인슈페너','토금','IS','','부드러움과 쌉쌀함의 이중주'],
+ ['말차 라떼','목','IN','','초록 기운 한 잔'],
+ ['콜드브루','수','IT','','깊고 차분한 집중의 맛'],
+ ['딸기 라떼','화','EF','','기분까지 분홍빛으로'],
+ ['고구마 라떼','토','SF','','든든하고 달큰한 위로'],
+ ['아이스 아메리카노','금수','TJ','','군더더기 없는 효율의 맛'],
+ ['유자 에이드','목화','EP','','톡 쏘는 상큼함'],
+ ['흑임자 라떼','수토','IS','','고소하게 차오르는 수(水) 기운'],
+ ['플랫화이트','금토','SJ','','진하고 정확한 한 잔']
+],
+role:[
+ ['비전 제시형 리더','화','EN','관비','팀이 어디로 가야 하는지 먼저 말하는 사람'],
+ ['실행 총괄 PM','토금','STJ','관재','일정과 리소스를 끝까지 책임지는 사람'],
+ ['아이디어 뱅크','목화','NP','식','회의가 막힐 때 판을 뒤집는 사람'],
+ ['데이터 브레인','금수','NT','인','감이 아니라 근거로 설득하는 사람'],
+ ['분위기 메이커','화','EF','식','팀의 온도를 올리는 사람'],
+ ['갈등 조정자','토','F','인관','양쪽 말을 다 들어주는 사람'],
+ ['품질 수호자','금','SJ','관','마지막 1%를 놓치지 않는 사람'],
+ ['외부 네트워커','화수','E','재','밖에서 기회를 물어오는 사람'],
+ ['조용한 해결사','수','IT','인식','말없이 문제를 치워두는 사람']
+]
+};
+
+const $=s=>document.querySelector(s);
+const mod=(a,n)=>((a%n)+n)%n;
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967296}
+function josa(w,a,b){const c=w.charCodeAt(w.length-1);if(c<0xAC00||c>0xD7A3)return w+b;return w+((c-0xAC00)%28?a:b)}
+function jdn(y,m,d){const a=Math.floor((14-m)/12),Y=y+4800-a,M=m+12*a-3;return d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045}
+
+const TERM_NAME=['입춘(立春)','경칩(驚蟄)','청명(淸明)','입하(立夏)','망종(芒種)','소서(小暑)','입추(立秋)','백로(白露)','한로(寒露)','입동(立冬)','대설(大雪)','소한(小寒)'];
+const HOUR_MID=[45,150,270,390,510,630,750,870,990,1110,1230,1350,1425];
+// 한국 서머타임 시행 기간 [년, 시작월, 시작일, 종료월, 종료일] — 한국천문연구원 공고 기준
+const DST=[[1948,6,1,9,13],[1949,4,3,9,11],[1950,4,1,9,10],[1951,5,6,9,9],[1955,5,5,9,9],[1956,5,20,9,30],[1957,5,5,9,22],[1958,5,4,9,21],[1959,5,3,9,20],[1960,5,1,9,18],[1987,5,10,10,11],[1988,5,8,10,9]];
+
+function ymdNum(y,m,d){return y*10000+m*100+d}
+function inDST(y,m,d){const n=ymdNum(y,m,d);return DST.some(([yy,sm,sd,em,ed])=>yy===y&&n>=ymdNum(y,sm,sd)&&n<ymdNum(y,em,ed))}
+function inUTC830(y,m,d){const n=ymdNum(y,m,d);return n>=19540321&&n<19610810}
+function daysIn(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+
+// 태양 겉보기 황경 (Meeus, 정확도 약 0.01° ≈ 15분)
+function sunLon(jdUT){
+  const T=(jdUT+0.0008-2451545)/36525,r=Math.PI/180;
+  const L0=280.46646+36000.76983*T+0.0003032*T*T;
+  const M=(357.52911+35999.05029*T-0.0001537*T*T)*r;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  const om=(125.04-1934.136*T)*r;
+  return mod(L0+C-0.00569-0.00478*Math.sin(om),360);
+}
+
+let DANGI=null;
+function dangiFmt(){
+  if(DANGI!==null)return DANGI;
+  for(const ca of['dangi','chinese']){
+    try{const f=new Intl.DateTimeFormat('ko-KR-u-ca-'+ca,{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric'});
+      if(f.resolvedOptions().calendar===ca){DANGI=f;return f}}catch(e){}
+  }
+  DANGI=false;return false;
+}
+function toLunar(y,m,d){
+  const f=dangiFmt();if(!f)return null;
+  const p={};f.formatToParts(new Date(Date.UTC(y,m-1,d,3))).forEach(x=>p[x.type]=x.value);
+  const mo=String(p.month);
+  return {y:+(p.relatedYear||parseInt(p.year)),m:parseInt(mo.replace(/\D/g,'')),d:parseInt(p.day),leap:/윤|bis/.test(mo)};
+}
+function lunarToSolar(y,m,d,leap){
+  for(let k=0;k<80;k++){
+    const t=new Date(Date.UTC(y,m-1,d+k));
+    const L=toLunar(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());
+    if(!L)return null;
+    if(L.y===y&&L.m===m&&L.d===d&&L.leap===leap)return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};
+  }
+  return null;
+}
+
+function calcSaju(inp){
+  const {y,m,d}=inp;
+  const known=inp.clockMin!=null;
+  const clock=known?inp.clockMin:720;
+  const dst=inDST(y,m,d)?60:0;
+  const std=inUTC830(y,m,d)?510:540;
+  const utcMin=clock-dst-std;
+  const solarMin=utcMin+510; // 동경 127.5° 기준 평균태양시
+  const J0=jdn(y,m,d);
+  const lonAt=min=>sunLon(J0-0.5+min/1440);
+  const lon=lonAt(utcMin);
+  const sy=(m<=2&&lon>=270&&lon<315)?y-1:y;
+  const ys=mod(sy-4,10),yb=mod(sy-4,12);
+  const k=Math.floor(mod(lon-315,360)/30);
+  const mb=(k+2)%12;
+  const ms=mod((ys%5)*2+2+k,10);
+  const dayOffset=known?Math.floor((solarMin+60)/1440):0;
+  const di=mod(J0+dayOffset+49,60);
+  const ds=di%10,db=di%12;
+  let hour=null;
+  if(known){const hb=Math.floor(mod(solarMin+60,1440)/120);hour=[mod((ds%5)*2+hb,10),hb]}
+
+  const notes=[];
+  notes.push(`절기 기준: ${TERM_NAME[k]} 이후 → ${BR_H[mb]}월 (태양 황경 ${lon.toFixed(2)}°)`);
+  if(known){
+    const corr=[];
+    if(dst)corr.push('서머타임 −60분');
+    corr.push(std===510?'당시 표준시 UTC+8:30 → 보정 없음':'한국 표준시 → 진태양시 −30분');
+    notes.push(`시간 보정: ${corr.join(', ')}`);
+    if(dayOffset===1)notes.push('자시(23시 이후) 출생 → 다음 날 일주로 계산');
+  }
+  let warn='';
+  if(!known){
+    const k0=Math.floor(mod(lonAt(0-dst-std)-315,360)/30),k1=Math.floor(mod(lonAt(1440-dst-std)-315,360)/30);
+    if(k0!==k1)warn=`이날은 ${TERM_NAME[k1]} 절입일이라 태어난 시각에 따라 월주가 바뀝니다. 정확한 시간을 넣으면 확정됩니다.`;
+  }else{
+    const gap=Math.min(mod(lon-315,30),30-mod(lon-315,30));
+    if(gap<0.05)warn='절입 시각과 1시간 이내로 붙어 있어 월주 판단이 아주 민감합니다. 출생 기록의 분 단위 시각을 확인해 보세요.';
+  }
+  return {P:{year:[ys,yb],month:[ms,mb],day:[ds,db],hour},notes,warn,lon};
+}
+
+function groupOf(dm,x){
+  if(x===dm)return'비';
+  if(GEN[dm]===x)return'식';
+  if(CTRL[dm]===x)return'재';
+  if(CTRL[x]===dm)return'관';
+  return'인';
+}
+
+function analyze(inp){
+  const S=calcSaju(inp),P=S.P;
+  const chars=[];
+  for(const k of['year','month','day','hour']){
+    if(!P[k])continue;
+    chars.push({el:STEM_EL[P[k][0]],self:k==='day'});
+    chars.push({el:BR_EL[P[k][1]],self:false});
+  }
+  const cnt={목:0,화:0,토:0,금:0,수:0};chars.forEach(c=>cnt[c.el]++);
+  const dmEl=STEM_EL[P.day[0]];
+  const groups={비:0,식:0,재:0,관:0,인:0};
+  chars.filter(c=>!c.self).forEach(c=>groups[groupOf(dmEl,c.el)]++);
+  const others=chars.length-1;
+  const support=groups.비+groups.인;
+  const strong=support>others/2;
+  const mother=EL.find(e=>GEN[e]===dmEl);
+  const yong=strong?GEN[dmEl]:mother;
+  const lack=[...EL].sort((a,b)=>cnt[a]-cnt[b])[0];
+  const dom=[...EL].sort((a,b)=>cnt[b]-cnt[a])[0];
+  const topGroups=Object.keys(groups).sort((a,b)=>groups[b]-groups[a]).slice(0,2);
+
+  const mv={목:0,화:0,토:0,금:0,수:0};
+  for(const ch of inp.mbti)for(const[e,v]of Object.entries(MBTI_EL[ch]))mv[e]+=v;
+  const sSum=chars.length,mSum=Object.values(mv).reduce((a,b)=>a+b,0);
+  const sPct={},mPct={};let tvd=0;
+  EL.forEach(e=>{sPct[e]=cnt[e]/sSum;mPct[e]=mSum?mv[e]/mSum:sPct[e];tvd+=Math.abs(sPct[e]-mPct[e])});
+  const match=inp.mbti?Math.round(100-tvd/2*100):null;
+  const mDom=inp.mbti?[...EL].sort((a,b)=>mv[b]-mv[a])[0]:dom;
+  return {P,notes:S.notes,warn:S.warn,cnt,dmEl,dmStem:P.day[0],groups,strong,yong,lack,dom,topGroups,mv,sPct,mPct,match,mDom,...inp};
+}
+
+function crossType(R){
+  const s=R.dom,m=R.mDom;
+  if(s===m)return['시너지형',`타고난 기질(${s})과 지금의 성격(${m})이 같은 방향을 봅니다. 강점이 아주 선명한 대신 약점도 겹치기 쉬우니, 반대편 기운인 ${R.yong} 기운을 의식적으로 챙기면 균형이 잡힙니다.`];
+  if(GEN[s]===m)return['발현형',`사주의 ${s} 기운이 자연스럽게 ${m} 성향의 MBTI로 꽃핀 케이스. 억지로 꾸민 모습이 아니라 '원래 그런 사람'으로 보여서 첫인상과 실제가 거의 같습니다.`];
+  if(GEN[m]===s)return['뿌리강화형',`지금의 ${m} 성향이 타고난 ${s} 기운을 계속 키워주는 구조. 경험이 쌓일수록 단단해지는, 30대 이후가 더 기대되는 타입입니다.`];
+  if(CTRL[s]===m)return['절제형',`속에 있는 ${s} 기운이 겉으로 드러나는 ${m} 성향을 다잡고 있습니다. 보이는 것보다 속이 훨씬 단단해서, 위기 상황에서 진가가 나옵니다.`];
+  return['반전형',`겉으로 보이는 ${m} 성향이 타고난 ${s} 기운을 누르고 있는 구조. "알고 보니 반전 있는 사람"이라는 말을 자주 듣고, 사회적 가면을 오래 쓰면 쉽게 지칩니다. 혼자 있는 회복 시간이 꼭 필요해요.`];
+}
+
+function rank(list,R,key){return list.map(it=>scoreItem(it,R,key)).sort((a,b)=>b.s-a.s).slice(0,3)}
+function jointPick(list,A,B,key){
+  return list.map(it=>({it,s:scoreItem(it,A,key).s+scoreItem(it,B,key).s})).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.it);
+}
+function scoreItem(it,R,key){
+  {
+    const [n,els,ml,gs]=it;let s=0;const why=[];
+    for(const e of els){
+      if(e===R.yong){s+=2.2;why.push(`용신 ${e} 보완`)}
+      if(e===R.dmEl){s+=1.4;why.push(`일간 ${e} 공명`)}
+      if(e===R.lack&&e!==R.yong){s+=1;why.push(`부족한 ${e} 채움`)}
+      if(e===R.mDom){s+=.8}
+    }
+    const hit=[...ml].filter(c=>R.mbti.includes(c));
+    s+=hit.length*.9;if(hit.length)why.push(`MBTI ${hit.join('·')}`);
+    for(const g of gs)if(R.topGroups.includes(g)){s+=1;why.push(GROUP_NAME[g]);break}
+    s+=hash(R.seed+key+n)*.7;
+    return {it,s,why:[...new Set(why)]};
+  }
+}
+
+const CAT={
+ public:['🏛️','#dfeaff','#efe4ff'],private:['🏢','#ffe3ee','#fff0df'],job:['💼','#e2f6ea','#dff0ff'],
+ partner:['💘','#ffdfe9','#ffeedd'],hobby:['🎯','#fff1cf','#ffe3ee'],travel:['🧳','#dbf4ff','#e2f6ea'],
+ abroad:['✈️','#dfeaff','#d9f3ff'],color:['🌈','#ffe6f3','#ebe4ff'],food:['🍽️','#ffefd8','#ffe3e3'],
+ sport:['🏃','#ddf5e5','#fff4d1'],interview:['🎤','#ebe4ff','#ffdfe9'],role:['🧩','#e2edff','#eee4ff'],
+ pet:['🐾','#ffefd8','#e2f6ea'],scent:['🌸','#ffe3f0','#f1e7ff'],cafe:['☕','#f5e8d4','#fff1e0'],
+ stress:['🛁','#dff2ff','#e9e4ff'],lucky:['🍀','#e2f7e6','#fff6d1']
+};
+function cardShell(no,title,key,body){
+  const [ic,h1,h2]=CAT[key];
+  return `<article class="rec" style="--h1:${h1};--h2:${h2}"><div class="head"><div class="icon" aria-hidden="true">${ic}</div><div><span class="no">NO.${String(no).padStart(2,'0')}</span><h3>${title}</h3></div></div><div class="body">${body}</div></article>`;
+}
+function topBlock(pic,name,desc,chips){
+  return `<div class="top"><div class="pic" aria-hidden="true">${pic}</div><div><span class="best">BEST</span><div class="name">${name}</div><div class="desc">${desc}</div>
+  ${chips.length?`<div class="chips">${chips.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`:''}</div></div>`;
+}
+function recCard(no,title,top3,key){
+  const [a,b,c]=top3;
+  const body=topBlock(a.it[5]||CAT[key][0],a.it[0],a.it[4],a.why)
+   +[b,c].map(x=>`<div class="runner"><b>${x.it[5]?`<span class="em" aria-hidden="true">${x.it[5]}</span>`:''}${x.it[0]}</b><span>${x.it[4]}</span></div>`).join('');
+  return cardShell(no,title,key,body);
+}
+
+function partnerHTML(R){
+  const hap={0:5,5:0,1:6,6:1,2:7,7:2,3:8,8:3,4:9,9:4}[R.dmStem];
+  const yb=R.P.year[1];
+  const sam=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]].find(g=>g.includes(yb)).filter(x=>x!==yb);
+  const yuk={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6}[yb];
+  const who=R.gender==='M'?'그녀':'그';
+  const mm=MBTI_MATCH[R.mbti];
+  return topBlock('💞',mm.join(' · '),`${EL_INFO[R.yong].partner}. 내게 부족한 <b>${R.yong}</b> 기운을 가진 ${who}가 곁에 있으면 삶의 균형이 맞춰집니다.`,[`MBTI 궁합 ${mm[0]}`,`용신 ${R.yong} 기운`])
+  +`<div class="runner"><b><span class="em" aria-hidden="true">🔗</span>천간합 인연</b><span>일간이 ${STEM_K[hap]}(${STEM_H[hap]})${STEM_EL[hap]}인 사람에게 묘하게 끌림</span></div>
+  <div class="runner"><b><span class="em" aria-hidden="true">🐾</span>찰떡 띠</b><span>${sam.map(x=>ANIMAL[x]).join('·')}띠(삼합), ${ANIMAL[yuk]}띠(육합)</span></div>`;
+}
+
+function colorHTML(R){
+  const c=EL_INFO[R.yong].colors;
+  const avoid=EL.find(e=>CTRL[e]===R.yong);
+  return `<div class="sw">${c.map(([h,n])=>`<div><i style="background:${h}"></i>${n}<br><small>${h}</small></div>`).join('')}</div>
+  <div class="runner"><b><span class="em" aria-hidden="true">👔</span>활용 포인트</b><span>면접·발표·첫 미팅 날 넥타이, 스카프, 노트 커버에</span></div>
+  <div class="runner"><b><span class="em" aria-hidden="true">${EL_EMOJI[R.dmEl]}</span>타고난 컬러</b><span>${R.dmEl} 기운 · ${EL_INFO[R.dmEl].colors[0][1]}</span></div>
+  <div class="runner"><b><span class="em" aria-hidden="true">🚫</span>중요한 날 피할 톤</b><span>${avoid} 계열 (${EL_INFO[avoid].colors[0][1]})</span></div>`;
+}
+
+function interviewHTML(R){
+  const t=[];
+  t.push(R.mbti[0]==='E'
+   ?'<b>🗣️ 말의 길이를 잘라라</b>첫 30초 자기소개에서 에너지는 충분히 전달됩니다. 답변은 결론 한 문장, 근거 두 개로 끊으세요. 길어지는 게 E형의 거의 유일한 감점 포인트입니다.'
+   :'<b>📝 준비가 곧 실력</b>준비한 만큼 나오는 타입입니다. 예상 질문 15개를 각각 한 문장 결론으로 정리해두면 긴장해도 흔들리지 않습니다.');
+  t.push(R.mbti[2]==='T'
+   ?'<b>📊 숫자 뒤에 사람 한 줄</b>논리는 이미 강점. 성과 수치 뒤에 "그때 팀원들은 어땠는지" 한 줄을 붙이면 인성 평가까지 잡습니다.'
+   :'<b>💗 공감 뒤에 숫자 하나</b>진정성은 면접관도 느낍니다. "열심히", "최선" 대신 결과를 보여주는 숫자 하나를 꼭 넣으세요.');
+  t.push({
+   관:'<b>🏛️ 조직 적합성으로 승부</b>관성이 강한 사주는 공기업·대기업 인성면접에 유리합니다. "규칙 안에서 개선한 경험"을 대표 사례로 준비하세요.',
+   인:'<b>📚 학습 민첩성 어필</b>인성이 강한 사주. "몰랐던 걸 빠르게 배워서 해낸 경험"이 가장 설득력 있는 카드입니다.',
+   식:'<b>🎤 PT·토론 면접이 무대</b>식상이 강해 표현력이 무기입니다. 발표형 면접에서 구조화된 아이디어 하나로 차별화하세요.',
+   재:'<b>💰 성과로 말하기</b>재성이 강해 결과 감각이 뛰어납니다. 매출, 효율, 절감 같은 수치 사례를 전면에 배치하세요.',
+   비:'<b>🚩 주도성은 살리되 독주는 금물</b>비겁이 강해 그룹면접에서 자연스럽게 리드합니다. 다른 지원자 의견을 한 번 받아주는 모습이 가산점.'
+  }[R.topGroups[0]]);
+  t.push(`<b>👗 면접룩 포인트</b>${EL_INFO[R.yong].colors[0][1]} 계열 소품 하나. 용신 ${R.yong} 기운을 몸에 지니는 가장 쉬운 방법입니다.`);
+  return `<ul class="tips">${t.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+
+/* ---------- 연간·월간 운세 ---------- */
+const HIDDEN=[9,5,0,1,4,2,3,5,6,7,4,8]; // 지지 본기(本氣) 천간
+const EL_ADJ={목:'푸른',화:'붉은',토:'황금',금:'하얀',수:'검은'};
+const WEEK='일월화수목금토';
+const GOD_SCORE={비견:0,겁재:-4,식신:6,상관:0,편재:3,정재:5,편관:-4,정관:6,편인:-1,정인:5};
+const GOD={
+ 비견:{kw:'독립과 경쟁',year:'내 힘으로 판을 키우는 시기입니다. 비슷한 목표를 가진 동료·경쟁자가 늘어나니, 함께 갈 사람과 경쟁할 사람을 일찍 구분하세요.',month:'주도권을 잡기 좋은 달. 혼자 끌어안지 말고 역할을 나누면 성과가 커집니다.',do:'내 이름 걸고 하는 프로젝트 시작',dont:'자존심 때문에 도움 거절하기'},
+ 겁재:{kw:'승부와 지출',year:'기회만큼 경쟁도 치열한 시기. 돈이 들어오는 만큼 나가기 쉬우니 큰 지출과 금전 거래·보증은 한 번 더 따져 보세요.',month:'경쟁이 붙는 달. 지갑 단속하고, 승부는 실력으로 보세요.',do:'경쟁 PT·공모전 도전',dont:'충동 소비, 돈 빌려주기'},
+ 식신:{kw:'재능과 여유',year:'하고 싶은 일을 하면서 결과가 따라오는 시기입니다. 기획·콘텐츠·전문성 쌓기처럼 내 재능을 꺼내는 일에 시간을 쓰세요.',month:'아이디어가 술술 나오는 달. 블로그·포트폴리오 정리에 딱입니다.',do:'포트폴리오·콘텐츠 발행',dont:'편한 것만 하며 미루기'},
+ 상관:{kw:'표현과 변화',year:'말과 아이디어가 무기가 되지만 윗사람·조직과 부딪히기 쉬운 시기. 이직·전직 고민이 커질 수 있으니 감정보다 조건표로 판단하세요.',month:'하고 싶은 말이 많아지는 달. 회의에선 한 박자 쉬고 말하세요.',do:'면접·발표에서 차별화 포인트 어필',dont:'상사 앞 직설, 홧김의 사표'},
+ 편재:{kw:'확장과 기회',year:'활동 반경과 인맥이 넓어지고 돈의 흐름이 커지는 시기. 새로운 수입원 제안이 많아지지만 화려한 제안일수록 검증이 먼저입니다.',month:'사람과 기회가 몰리는 달. 약속은 많이, 계약은 신중하게.',do:'네트워킹·외부 미팅',dont:'검증 안 된 제안에 바로 OK'},
+ 정재:{kw:'안정과 결실',year:'꾸준히 쌓은 만큼 정직하게 돌아오는 시기입니다. 연봉협상, 저축 습관, 생활 루틴을 만들기에 가장 좋은 해예요.',month:'성실함이 숫자로 돌아오는 달. 성과 정리해두면 평가에 유리합니다.',do:'연봉·성과 자료 정리',dont:'요행 바라기'},
+ 편관:{kw:'압박과 돌파',year:'책임과 부담이 커지지만, 버텨내면 한 단계 크게 성장하는 시기입니다. 체력과 멘탈 관리가 이 해의 성패를 가릅니다.',month:'일이 몰리고 긴장되는 달. 우선순위 3개만 남기고 나머지는 덜어내세요.',do:'어려운 과제 정면 돌파',dont:'무리한 야근, 수면 부족'},
+ 정관:{kw:'인정과 자리',year:'조직이 나를 알아보는 시기입니다. 합격·승진·소속감 운이 강해 공채, 공기업, 승진 심사에 적극적으로 나설 타이밍이에요.',month:'평가와 인정이 따르는 달. 서류·면접·승진 이슈에 힘을 주세요.',do:'지원서 제출·면접',dont:'규칙 무시, 지각·마감 어기기'},
+ 편인:{kw:'직관과 전환',year:'새로운 분야, 공부, 자격증에 마음이 끌리는 시기입니다. 생각이 많아지는 만큼 "언제까지 할지" 마감을 먼저 정하세요.',month:'감이 좋아지는 달. 새로운 공부를 시작하기 좋지만 생각만 하다 끝나지 않게.',do:'새 강의·자격증 등록',dont:'고민만 하고 실행 미루기'},
+ 정인:{kw:'배움과 귀인',year:'도와주는 사람이 나타나고 배움에 운이 붙는 시기입니다. 학업, 자격증, 멘토링, 문서 계약에 좋은 흐름이에요.',month:'귀인운이 있는 달. 먼저 연락하고 조언을 구하세요.',do:'멘토·선배에게 연락',dont:'혼자 다 해결하려 하기'}
+};
+const MBTI_TWIST={
+ 관:m=>m[3]==='J'?'정해진 룰이 편한 J형에게 유리한 흐름입니다. 다만 원칙만 고집하면 기회를 놓칠 수 있어요.':'규칙과 마감이 늘어나는 흐름입니다. P형은 마감 캘린더 하나만 지켜도 평가가 달라집니다.',
+ 인:m=>m[0]==='I'?'혼자 깊이 파는 I형에게 딱 맞는 공부의 흐름. 하루 1시간 고정 학습 시간을 만드세요.':'E형은 스터디·모임으로 배우면 두 배 빨리 성장합니다. 가르치면서 배우는 것도 좋아요.',
+ 식:m=>m[0]==='E'?'말과 발표로 기회를 잡는 흐름. E형은 무대에 자주 설수록 운이 커집니다.':'I형은 글과 콘텐츠로 표현할 때 조용히 영향력이 커집니다. 블로그·뉴스레터를 추천해요.',
+ 재:m=>m[2]==='T'?'숫자로 성과를 증명하기 좋은 흐름. T형은 성과 지표를 미리 정해두세요.':'사람을 챙긴 만큼 기회가 돌아오는 흐름. F형은 거절하는 연습도 함께 하세요.',
+ 비:m=>m[1]==='N'?'새 판을 짜고 싶은 마음이 커지는 흐름. N형은 사이드 프로젝트로 먼저 검증해 보세요.':'검증된 방식으로 경쟁에서 이기는 흐름. S형의 꼼꼼함이 결정적 차이를 만듭니다.'
+};
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,Math.round(x)));
+function tenGod(ds,os){
+  const g=groupOf(STEM_EL[ds],STEM_EL[os]),same=ds%2===os%2;
+  return {비:same?'비견':'겁재',식:same?'식신':'상관',재:same?'편재':'정재',관:same?'편관':'정관',인:same?'편인':'정인'}[g];
+}
+const pillarAt=(y,m,d)=>calcSaju({y,m,d,clockMin:720}).P;
+
+function periodScore(R,stem,branch){
+  const gs=tenGod(R.dmStem,stem),gb=tenGod(R.dmStem,HIDDEN[branch]);
+  const se=STEM_EL[stem],be=BR_EL[branch];
+  const gi=EL.find(e=>CTRL[e]===R.yong);
+  let base=60+GOD_SCORE[gs]*.8+GOD_SCORE[gb];
+  if(se===R.yong)base+=9;if(be===R.yong)base+=9;
+  if(se===gi)base-=6;if(be===gi)base-=6;
+  const db=R.P.day[1],yb=R.P.year[1],rel=[];
+  if(YUK[db]===branch){base+=6;rel.push('hap')}
+  else if(db!==branch&&SAM.some(g=>g.includes(db)&&g.includes(branch))){base+=4;rel.push('sam')}
+  if(Math.abs(db-branch)===6){base-=10;rel.push('chung')}
+  if(Math.abs(yb-branch)===6)base-=4;
+  const gods=[gs,gb],has=(...n)=>gods.filter(g=>n.includes(g)).length;
+  const loveG=R.gender==='M'?has('정재')*10+has('편재')*7:has('정관')*10+has('편관')*7;
+  return {gs,gb,se,be,rel,
+    score:clamp(base,30,98),
+    career:clamp(base+has('정관')*10+has('편관')*5+has('정인')*5+has('편인')*3-has('상관')*5,30,98),
+    money:clamp(base+has('정재','편재')*9+has('식신')*5-has('겁재')*8-has('비견')*3,30,98),
+    love:clamp(base+loveG+([0,3,6,9].includes(branch)?6:0)+has('식신','상관')*2+(rel.includes('hap')?6:0)-(rel.includes('chung')?6:0),30,98),
+    health:clamp(base+has('비견','정인')*4-has('편관')*7-(rel.includes('chung')?8:0),30,98),
+    study:clamp(base+has('정인')*11+has('편인')*8+has('식신')*3-has('정재','편재')*3,30,98)};
+}
+function relNote(rel,unit){
+  if(rel.includes('chung'))return `${unit} 기운이 내 일지와 충(沖)합니다. 이사·이직·부서 이동 같은 변동이 생기기 쉬우니, 큰 결정은 충분히 검토하고 컨디션 관리에 신경 쓰세요.`;
+  if(rel.includes('hap'))return `${unit} 기운이 내 일지와 육합(六合)을 이룹니다. 좋은 인연과 협력자가 들어오는 흐름이에요.`;
+  if(rel.includes('sam'))return `${unit} 기운이 내 일지와 삼합(三合)으로 묶여, 같은 목표를 가진 사람들과 힘을 모으기 좋습니다.`;
+  return '';
+}
+function dayLuck(R,y,m){
+  const gi=EL.find(e=>CTRL[e]===R.yong),db=R.P.day[1],out=[];
+  for(let d=1;d<=daysIn(y,m);d++){
+    const [s,b]=pillarAt(y,m,d).day;
+    let v=0;
+    if(STEM_EL[s]===R.yong)v+=2;if(BR_EL[b]===R.yong)v+=1;if(STEM_EL[s]===gi)v-=1;
+    if(YUK[db]===b)v+=2;else if(db!==b&&SAM.some(g=>g.includes(db)&&g.includes(b)))v+=1;
+    if(Math.abs(db-b)===6)v-=4;
+    out.push({d,v,label:`${m}/${d}(${WEEK[new Date(y,m-1,d).getDay()]}) ${STEM_H[s]}${BR_H[b]}`});
+  }
+  const good=[...out].sort((a,b)=>b.v-a.v||a.d-b.d).slice(0,3).sort((a,b)=>a.d-b.d);
+  const bad=out.filter(x=>x.v<0).sort((a,b)=>a.v-b.v||a.d-b.d).slice(0,2).sort((a,b)=>a.d-b.d);
+  return {good,bad};
+}
+function termStart(y,m,mb){
+  for(let d=1;d<=daysIn(y,m);d++)if(pillarAt(y,m,d).month[1]===mb)return d;
+  return 1;
+}
+
+function buildFortune(R){
+  const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+  const TY=cm>=11?cy+1:cy;
+  const yp=pillarAt(TY,6,15).year;
+  const Y={ty:TY,stem:yp[0],branch:yp[1],...periodScore(R,yp[0],yp[1])};
+  const months=[];
+  if(TY!==cy)months.push({y:cy,m:cm,now:true});
+  for(let m=1;m<=12;m++)months.push({y:TY,m,now:TY===cy&&m===cm});
+  months.forEach(o=>{const p=pillarAt(o.y,o.m,15).month;Object.assign(o,{stem:p[0],branch:p[1],...periodScore(R,p[0],p[1])})});
+  return {Y,months};
+}
+
+function fortuneHTML(R){
+  const F=buildFortune(R);R.fortune=F;
+  const Y=F.Y,yName=`${STEM_K[Y.stem]}${BR_K[Y.branch]}년`;
+  const yMonths=F.months.filter(o=>o.y===Y.ty);
+  const best=[...yMonths].sort((a,b)=>b.score-a.score).slice(0,3).sort((a,b)=>a.m-b.m);
+  const worst=[...yMonths].sort((a,b)=>a.score-b.score).slice(0,2).sort((a,b)=>a.m-b.m);
+  const cats=[['💼 직업·합격','career'],['💰 재물','money'],['💘 연애·인연','love'],['🩺 건강','health'],['📚 학업·자격증','study']];
+  const bar=(l,v)=>`<div class="comp-row"><b>${l}</b><div class="bar-track"><div class="fill" style="width:${v}%"></div></div><span style="font-weight:800;text-align:right">${v}</span></div>`;
+  const note=relNote(Y.rel,'올해');
+  const sel=F.months.findIndex(o=>o.now);
+  return `
+  <h2 class="sec-title">📅 ${Y.ty} ${yName}(${STEM_H[Y.stem]}${BR_H[Y.branch]}年) 연간 운세</h2>
+  <p class="sec-sub">${EL_ADJ[STEM_EL[Y.stem]]} ${ANIMAL[Y.branch]}의 해 · 상반기 ${STEM_H[Y.stem]}(${Y.gs}) / 하반기 ${BR_H[Y.branch]}(${Y.gb})</p>
+  <section class="card year">
+    <div class="gauge"><div class="ring" style="--p:${Y.score}" role="img" aria-label="연간 총운 ${Y.score}점"><div>${Y.score}</div></div>
+      <div><small style="color:var(--ink-500);font-weight:700">${Y.ty}년 총운</small><br><b style="font-size:19px;line-height:1.35">${GOD[Y.gs].kw} → ${GOD[Y.gb].kw}</b></div></div>
+    ${cats.map(([l,k])=>bar(l,Y[k])).join('')}
+    <div class="duo-box">
+      <div class="good"><b>🌱 상반기 · ${Y.gs}의 기운</b>${GOD[Y.gs].year}</div>
+      <div class="good" style="background:#eef3ff"><b>🍂 하반기 · ${Y.gb}의 기운</b>${GOD[Y.gb].year}</div>
+      ${note?`<div class="care"><b>🔁 올해의 변수</b>${note}</div>`:''}
+      <div style="background:#f5f0ff"><b>🧬 ${R.mbti}에게 주는 올해의 한 줄</b>${MBTI_TWIST[groupOf(R.dmEl,Y.se)](R.mbti)}</div>
+    </div>
+    <div class="runner"><b>🍀 기회의 달</b><span>${best.map(o=>`${o.m}월`).join(' · ')}</span></div>
+    <div class="runner"><b>🧯 조심할 달</b><span>${worst.map(o=>`${o.m}월`).join(' · ')}</span></div>
+  </section>
+
+  <h2 class="sec-title">🗓️ 월간 운세</h2>
+  <p class="sec-sub">달을 누르면 상세 운세와 행운의 날이 나옵니다. 월의 기운은 절기(절입일) 기준으로 바뀝니다.</p>
+  <section class="card">
+    <div class="mchart" role="tablist" aria-label="월 선택">${F.months.map((o,i)=>`<button type="button" role="tab" class="mbar${o.now?' now':''}" data-i="${i}" aria-selected="${i===sel}" aria-label="${o.y}년 ${o.m}월 ${o.score}점"><span class="v">${o.score}</span><i style="height:${Math.max(8,(o.score-30)*1.4)}px"></i><span class="l">${o.now?'이번달':(o.y!==Y.ty?`${String(o.y).slice(2)}.`:'')+o.m+'월'}</span></button>`).join('')}</div>
+    <div id="monthDetail"></div>
+  </section>`;
+}
+
+function monthDetailHTML(R,o){
+  const st=termStart(o.y,o.m,o.branch);
+  const k=mod(o.branch-2,12);
+  const L=dayLuck(R,o.y,o.m);
+  const note=relNote(o.rel,'이달');
+  const mini=[['💼','직업',o.career],['💰','재물',o.money],['💘','연애',o.love],['🩺','건강',o.health]];
+  return `<div class="mhead"><div><small>${o.y}년 ${o.m}월${o.now?' · 이번 달':''}</small><h3>${STEM_H[o.stem]}${BR_H[o.branch]}월 · ${GOD[o.gb].kw}</h3><small>${o.m}월 ${st}일 ${TERM_NAME[k].split('(')[0]}부터 이 달의 기운</small></div><div class="mscore">${o.score}<small>점</small></div></div>
+  <div class="mini">${mini.map(([e,l,v])=>`<div><span aria-hidden="true">${e}</span>${l}<b>${v}</b></div>`).join('')}</div>
+  <p style="font-size:14.5px;margin-top:12px">${GOD[o.gb].month} ${o.gs!==o.gb?`겉으로는 ${o.gs}의 기운이 더해져 ${GOD[o.gs].kw.split(/[과와] /)[0]}의 흐름도 함께 옵니다.`:''}</p>
+  ${note?`<div class="warn">🔁 ${note}</div>`:''}
+  <div class="runner"><b>✅ 이달에 하면 좋은 일</b><span>${GOD[o.gb].do}</span></div>
+  <div class="runner"><b>⛔ 피하면 좋은 일</b><span>${GOD[o.gb].dont}</span></div>
+  <div class="runner"><b>🍀 행운의 날</b><span>${L.good.map(x=>x.label).join('<br>')}</span></div>
+  ${L.bad.length?`<div class="runner"><b>⚠️ 조심할 날</b><span>${L.bad.map(x=>x.label).join('<br>')}</span></div>`:''}`;
+}
+
+function wireMonthly(R){
+  const btns=[...document.querySelectorAll('.mbar')];
+  const show=i=>{
+    btns.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));
+    $('#monthDetail').innerHTML=monthDetailHTML(R,R.fortune.months[i]);
+  };
+  btns.forEach((b,i)=>b.onclick=()=>show(i));
+  const cur=Math.max(0,R.fortune.months.findIndex(o=>o.now));
+  show(cur);
+  btns[cur].scrollIntoView({block:'nearest',inline:'center'});
+}
+
+function render(R){
+  const PK=[['시주','hour'],['일주','day'],['월주','month'],['년주','year']];
+  const ch=(h,k,e)=>`<div class="ch" style="background:${EL_SOFT[e]};color:${EL_COLOR[e]}"><b>${h}</b><small>${k} · ${EL_EMOJI[e]}${e}</small></div>`;
+  const pill=PK.map(([lbl,k])=>{
+    const p=R.P[k];
+    if(!p)return `<div class="pillar"><div class="lbl">${lbl}</div><div class="ch unknown"><b>?</b><small>모름</small></div><div class="ch unknown"><b>?</b><small>모름</small></div></div>`;
+    return `<div class="pillar ${k==='day'?'day':''}"><div class="lbl">${lbl}${k==='day'?' (나)':''}</div>${ch(STEM_H[p[0]],STEM_K[p[0]],STEM_EL[p[0]])}${ch(BR_H[p[1]],BR_K[p[1]],BR_EL[p[1]])}</div>`;
+  }).join('');
+  const bars=EL.map(e=>`<div class="bar-row"><b style="color:${EL_COLOR[e]}">${EL_EMOJI[e]} ${e}</b>
+    <div class="bar-track"><div class="bar-saju" style="width:${R.sPct[e]*100}%;background:${EL_COLOR[e]}"></div><div class="bar-mbti" style="width:${R.mPct[e]*100}%"></div></div>
+    <span style="font-size:13px;color:var(--ink-500)">${R.cnt[e]}개 · ${Math.round(R.mPct[e]*100)}%</span></div>`).join('');
+  const [dmImg,dmDesc]=DM[R.dmStem];
+  const [ctName,ctDesc]=crossType(R);
+  const persona=`${josa(dmImg,'을','를')} 품은 ${NICK[R.mbti]}`;
+  R.persona=persona;R.ctName=ctName;
+  const nm=R.name?`${R.name}님은 `:'';
+  const pillTag=e=>`<span class="pill" style="background:${EL_SOFT[e]};color:${EL_COLOR[e]}">${EL_EMOJI[e]} ${EL_HANJA[e]} ${e}</span>`;
+
+  const tops={};
+  let no=0;
+  const rec=(title,key)=>{const r=rank(DATA[key],R,key);tops[key]=r[0].it[0];return recCard(++no,title,r,key)};
+  const Y=EL_INFO[R.yong];
+  const cards=[
+   rec('나에게 꼭맞는 공기업','public'),
+   rec('나에게 꼭맞는 사기업','private'),
+   rec('나에게 꼭맞는 직업','job'),
+   cardShell(++no,'나에게 꼭맞는 이성','partner',partnerHTML(R)),
+   rec('나에게 꼭맞는 취미','hobby'),
+   rec('나에게 꼭맞는 국내 여행지','travel'),
+   rec('나에게 꼭맞는 해외 여행지','abroad'),
+   cardShell(++no,'나에게 꼭맞는 컬러','color',colorHTML(R)),
+   rec('나에게 꼭맞는 음식','food'),
+   rec('나에게 꼭맞는 운동','sport'),
+   cardShell(++no,'나에게 꼭맞는 면접 필승 전략','interview',interviewHTML(R)),
+   rec('나에게 꼭맞는 팀 내 포지션','role'),
+   rec('나에게 꼭맞는 반려동물','pet'),
+   rec('나에게 꼭맞는 시그니처 향','scent'),
+   rec('나에게 꼭맞는 카페 메뉴','cafe'),
+   cardShell(++no,'나에게 꼭맞는 스트레스 해소법','stress',topBlock(EL_EMOJI[R.yong],`${R.yong} 기운 충전법`,Y.stress,[`용신 ${R.yong} 보완`])),
+   cardShell(++no,'나에게 꼭맞는 행운 세트','lucky',
+     `<div class="runner" style="border:0;margin:0;padding-top:0"><b><span class="em" aria-hidden="true">🔢</span>행운 숫자</b><span>${Y.num}</span></div>
+     <div class="runner"><b><span class="em" aria-hidden="true">🧭</span>행운 방향</b><span>${Y.dir} (자리·여행·이사 방향)</span></div>
+     <div class="runner"><b><span class="em" aria-hidden="true">🎁</span>행운 아이템</b><span>${Y.item}</span></div>
+     <div class="runner"><b><span class="em" aria-hidden="true">👅</span>당기는 맛</b><span>${Y.taste}</span></div>`)
+  ].join('');
+  R.tops=tops;
+
+  $('#result').innerHTML=`
+  <section class="card persona"><span class="tag">${STEM_H[R.dmStem]}${STEM_K[R.dmStem]}일간 × ${R.mbti}</span>
+    <div class="avatar" role="img" aria-label="${dmImg}">${DM_EMOJI[R.dmStem]}</div>
+    <h2>${nm}<br>${persona}</h2>
+    <div class="badges"><span>${ctName}</span><span>일치도 ${R.match}%</span><span>용신 ${EL_EMOJI[R.yong]} ${R.yong}</span></div></section>
+
+  <h2 class="sec-title">📜 사주 원국 여덟 글자</h2>
+  <p class="sec-sub">'일주'의 윗글자가 나 자신(일간)입니다.</p>
+  <section class="card"><div class="pillars">${pill}</div>
+    <dl class="kv" style="margin-top:16px">
+      <dt>일간</dt><dd>${pillTag(R.dmEl).replace(`${EL_HANJA[R.dmEl]} ${R.dmEl}`,`${STEM_H[R.dmStem]} ${dmImg}`)}</dd>
+      <dt>신강/신약</dt><dd>${R.strong?'신강 — 내 힘이 강해 밖으로 쓸 곳이 필요한 사주':'신약 — 도와주는 기운을 만나면 크게 성장하는 사주'}</dd>
+      <dt>용신</dt><dd>${pillTag(R.yong)} <small style="color:var(--ink-500)">나를 보완하는 기운</small></dd>
+      <dt>강한 십신</dt><dd>${GROUP_NAME[R.topGroups[0]]}, ${GROUP_NAME[R.topGroups[1]]}</dd>
+    </dl>
+    <p style="margin-top:14px;font-size:14.5px">${dmDesc}</p>
+    <div class="basis"><b>🔭 계산 근거</b><ul><li>${dateLine(R)}${R.clockMin!=null?` · ${R.exact?R.time:HOUR_OPTS[R.hourSel].split(' (')[0]} 출생`:' · 시간 모름'}</li>${R.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>
+    ${R.warn?`<div class="warn">⚠️ ${R.warn}</div>`:''}
+  </section>
+
+  <h2 class="sec-title">🔮 사주 × MBTI 크로스 분석</h2>
+  <p class="sec-sub">타고난 기운(사주)과 지금 쓰고 있는 성격(MBTI)을 같은 오행 축에 겹쳤습니다.</p>
+  <section class="card">
+    <div class="gauge"><div class="ring" style="--p:${R.match}" role="img" aria-label="일치도 ${R.match}퍼센트"><div>${R.match}%</div></div><div><b style="font-size:18px">${ctName}</b><br><span style="font-size:13.5px;color:var(--ink-500)">사주 주도 기운 ${EL_EMOJI[R.dom]} ${R.dom} · MBTI 주도 기운 ${EL_EMOJI[R.mDom]} ${R.mDom}</span></div></div>
+    <figure><div class="bars">${bars}</div>
+    <figcaption class="legend"><span><i style="background:var(--brand-primary)"></i>사주 오행 비율</span><span><i style="background:var(--brand-accent)"></i>MBTI 환산 오행</span></figcaption></figure>
+    <p style="margin-top:14px;font-size:14.5px">${ctDesc}</p>
+  </section>
+
+  ${fortuneHTML(R)}
+
+  <h2 class="sec-title">✨ 나에게 꼭맞는 시리즈</h2>
+  <p class="sec-sub">BEST 아래 태그는 그 결과가 나온 근거입니다.</p>
+  <div class="grid">${cards}</div>
+
+  <div class="actions"><button type="button" id="copy" class="primary">📋 결과 요약 복사</button><button type="button" id="again">↺ 다시 입력</button></div>`;
+  $('#result').style.display='block';
+  wireMonthly(R);
+  $('#copy').onclick=()=>copySummary(R);
+  $('#again').onclick=()=>{$('#f').scrollIntoView({behavior:'smooth'})};
+  $('#result').scrollIntoView({behavior:'smooth'});
+}
+
+function copySummary(R){
+  const t=R.tops;
+  const txt=`[사주×MBTI 리포트] ${R.name?R.name+' · ':''}${R.persona}
+${STEM_H[R.dmStem]}일간 × ${R.mbti} | ${R.ctName} · 일치도 ${R.match}%
+용신 ${R.yong} | 행운 컬러 ${EL_INFO[R.yong].colors[0][1]}
+${R.fortune.Y.ty}년 운세 ${R.fortune.Y.score}점 · ${GOD[R.fortune.Y.gs].kw}
+공기업 ${t.public} / 사기업 ${t.private} / 직업 ${t.job}
+취미 ${t.hobby} / 국내여행 ${t.travel} / 해외여행 ${t.abroad}
+음식 ${t.food} / 운동 ${t.sport}
+이상형 MBTI ${MBTI_MATCH[R.mbti].join('·')}
+— 온갖취업문제연구소`;
+  navigator.clipboard.writeText(txt).then(()=>toast('요약을 복사했어요'),()=>toast('복사 권한이 없어 실패했어요'));
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+const REL=[['lover','💑 연인·썸'],['spouse','💍 배우자'],['parent','👨‍👩‍👧 부모님'],['child','👶 자녀'],['sibling','🧑‍🤝‍🧑 형제자매'],['friend','🤝 친구'],['coworker','💼 직장 동료']];
+const HOUR_OPTS=['子시 · 자시 (00:00~01:29)','丑시 · 축시 (01:30~03:29)','寅시 · 인시 (03:30~05:29)','卯시 · 묘시 (05:30~07:29)','辰시 · 진시 (07:30~09:29)','巳시 · 사시 (09:30~11:29)','午시 · 오시 (11:30~13:29)','未시 · 미시 (13:30~15:29)','申시 · 신시 (15:30~17:29)','酉시 · 유시 (17:30~19:29)','戌시 · 술시 (19:30~21:29)','亥시 · 해시 (21:30~23:29)','子시 · 밤 자시 (23:30~23:59)'];
+const THIS_YEAR=new Date().getFullYear();
+
+function personFields(p,partner){
+  const yrs=[];for(let y=THIS_YEAR;y>=1930;y--)yrs.push(`<option value="${y}"${y===(partner?1996:1995)?' selected':''}>${y}년</option>`);
+  const ms=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}월</option>`).join('');
+  const ds=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}일</option>`).join('');
+  const seg=(name,vals)=>`<div class="seg">${vals.map(([v,t],i)=>`<label><input type="radio" name="${p}${name}" value="${v}"${i===0?' checked':''}><span>${t}</span></label>`).join('')}</div>`;
+  const mb=[['E 외향','I 내향'],['N 직관','S 감각'],['T 사고','F 감정'],['J 판단','P 인식']];
+  return `
+  <div class="field"><label for="${p}name">이름 (닉네임 가능)</label><input id="${p}name" maxlength="12" autocomplete="off" placeholder="${partner?'예: 서연':'예: 지훈'}"></div>
+  ${partner?`<div class="field"><label for="${p}rel">나와의 관계</label><select id="${p}rel">${REL.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`:''}
+  <div class="field"><label>생년월일</label>
+    <div style="margin-bottom:8px">${seg('cal',[['S','☀️ 양력'],['L','🌙 음력']])}</div>
+    <div class="ymd"><select id="${p}yy" aria-label="태어난 해">${yrs.join('')}</select><select id="${p}mm" aria-label="태어난 달">${ms}</select><select id="${p}dd" aria-label="태어난 날">${ds}</select></div>
+    <label class="check" id="${p}leapWrap" hidden><input type="checkbox" id="${p}leap">윤달이에요</label>
+  </div>
+  <div class="field"><label for="${p}hour">태어난 시간</label>
+    <select id="${p}hour"><option value="-1">모름 (시주 제외하고 분석)</option>${HOUR_OPTS.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select>
+    <details class="exact"><summary>⏱️ 분 단위 정확한 시각을 알아요</summary><input type="time" id="${p}time" aria-label="정확한 출생 시각"></details>
+    <p class="hint">시각은 당시 시계 기준으로 넣으면 서머타임·표준시 차이는 자동 보정됩니다.</p>
+  </div>
+  <div class="field"><label>성별</label>${seg('g',[['M','남성'],['F','여성']])}</div>
+  <div class="field"><label>MBTI</label>
+    <div class="mbti-grid" id="${p}mbtiGrid">${mb.map((pair,i)=>`<div class="seg">${pair.map((t,j)=>`<label><input type="radio" name="${p}m${i}" value="${t[0]}"${j===0?' checked':''}><span>${t}</span></label>`).join('')}</div>`).join('')}</div>
+    ${partner?`<label class="check"><input type="checkbox" id="${p}nombti">MBTI를 몰라요 (사주로만 궁합 보기)</label>`:''}
+  </div>`;
+}
+
+function wireFields(p){
+  const sync=()=>{$(`#${p}leapWrap`).hidden=document.querySelector(`input[name=${p}cal]:checked`).value!=='L'};
+  document.querySelectorAll(`input[name=${p}cal]`).forEach(r=>r.addEventListener('change',sync));
+  const nm=$(`#${p}nombti`);
+  if(nm)nm.addEventListener('change',()=>{$(`#${p}mbtiGrid`).style.opacity=nm.checked?.35:1;$(`#${p}mbtiGrid`).querySelectorAll('input').forEach(i=>i.disabled=nm.checked)});
+  sync();
+}
+
+function readPerson(p){
+  const val=s=>$(`#${p}${s}`).value;
+  const radio=n=>document.querySelector(`input[name=${p}${n}]:checked`).value;
+  const cal=radio('cal'),y=+val('yy'),m=+val('mm'),d=+val('dd'),leap=cal==='L'&&$(`#${p}leap`).checked;
+  let sol;
+  if(cal==='L'){
+    if(!dangiFmt())return {error:'이 브라우저는 음력 변환을 지원하지 않아요. 양력으로 입력해 주세요.'};
+    sol=lunarToSolar(y,m,d,leap);
+    if(!sol)return {error:`음력 ${y}년 ${leap?'윤':''}${m}월 ${d}일은 달력에 없는 날짜예요. 윤달 여부와 30일 여부를 확인해 주세요.`};
+  }else{
+    if(d>daysIn(y,m))return {error:`${y}년 ${m}월은 ${daysIn(y,m)}일까지 있어요.`};
+    sol={y,m,d};
+  }
+  const today=new Date();
+  if(ymdNum(sol.y,sol.m,sol.d)>ymdNum(today.getFullYear(),today.getMonth()+1,today.getDate()))return {error:'미래 날짜는 입력할 수 없어요.'};
+  const t=val('time'),h=+val('hour');
+  const clockMin=t?(+t.slice(0,2))*60+(+t.slice(3,5)):(h>=0?HOUR_MID[h]:null);
+  const noM=$(`#${p}nombti`)&&$(`#${p}nombti`).checked;
+  const mbti=noM?'':[0,1,2,3].map(i=>radio('m'+i)).join('');
+  const lun=cal==='S'?toLunar(sol.y,sol.m,sol.d):null;
+  return {name:val('name').trim(),cal,leap,inY:y,inM:m,inD:d,...sol,clockMin,exact:!!t,hourSel:h,time:t,
+    gender:radio('g'),mbti,seed:`${sol.y}-${sol.m}-${sol.d}${mbti}`,rel:$(`#${p}rel`)?val('rel'):null,lun};
+}
+
+function dateLine(R){
+  const s=`양력 ${R.y}.${R.m}.${R.d}`;
+  if(R.cal==='L')return `음력 ${R.inY}.${R.leap?'윤':''}${R.inM}.${R.inD} → ${s}`;
+  return R.lun?`${s} (음력 ${R.lun.y}.${R.lun.leap?'윤':''}${R.lun.m}.${R.lun.d})`:s;
+}
+
+function showErr(form,msg){
+  let e=form.querySelector('.err');
+  if(!e){e=document.createElement('p');e.className='err';e.setAttribute('role','alert');form.prepend(e)}
+  e.textContent=msg;e.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function clearErr(form){const e=form.querySelector('.err');if(e)e.remove()}
+
+/* ---------- 궁합 ---------- */
+const HAP={0:5,5:0,1:6,6:1,2:7,7:2,3:8,8:3,4:9,9:4};
+const YUK={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
+const SAM=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
+function stemRel(a,b){
+  if(HAP[a]===b)return[100,'천간합','일간끼리 합(合)이 들어 처음부터 묘하게 끌리는 사이'];
+  const ea=STEM_EL[a],eb=STEM_EL[b];
+  if(GEN[ea]===eb||GEN[eb]===ea)return[86,'상생','한쪽이 다른 쪽을 자연스럽게 밀어주고 키워주는 사이'];
+  if(ea===eb)return[72,'같은 기운','생각의 결이 비슷해 말이 잘 통하지만, 고집이 부딪히면 둘 다 안 물러섬'];
+  return[56,'상극','서로에게 자극이 되는 사이. 성장엔 좋지만 말투 하나가 상처가 되기 쉬움'];
+}
+function branchRel(a,b,what){
+  if(YUK[a]===b)return[100,'육합',`${what}이 육합(六合). 함께 있으면 편안하고 손발이 잘 맞음`];
+  if(a!==b&&SAM.some(g=>g.includes(a)&&g.includes(b)))return[90,'삼합',`${what}이 삼합(三合). 같은 목표를 향해 뭉치는 힘이 큼`];
+  if(a===b)return[74,'같은 지지',`${what}이 같아 생활 리듬과 취향이 닮음`];
+  if(Math.abs(a-b)===6)return[42,'충',`${what}이 충(沖). 생활 습관과 타이밍에서 부딪히기 쉬움`];
+  return[66,'무난','특별한 충돌도 끌림도 없는 무난한 관계'];
+}
+function mbtiRel(a,b){
+  if(!a||!b)return null;
+  if(MBTI_MATCH[a].includes(b)||MBTI_MATCH[b].includes(a))return[96,'찰떡 조합',`${a}와 ${b}는 서로의 빈칸을 채우는 대표 궁합`];
+  const s=55+(a[1]===b[1]?18:0)+(a[0]!==b[0]?10:4)+(a[2]===b[2]?8:5)+(a[3]!==b[3]?6:4);
+  const t=a[1]===b[1]?'관심사와 대화 방식(N/S)이 같아 이야기가 잘 통함':'한 명은 사실(S), 한 명은 가능성(N)을 보는 사이. 설명 방식을 맞춰야 함';
+  return[s,a===b?'거울형':(a[1]===b[1]?'대화형':'보완형'),t];
+}
+function elemRel(A,B){
+  const fill=B.sPct[A.yong]+A.sPct[B.yong];
+  const sc=Math.round(Math.max(40,Math.min(100,45+fill*110)));
+  const txt=fill>=.4?`서로에게 부족한 기운(${A.yong}·${B.yong})을 채워주는 관계. 같이 있으면 충전되는 느낌`
+    :fill>=.2?`한쪽이 다른 쪽의 부족한 기운을 일부 채워주는 관계`
+    :`둘 다 필요한 기운(${A.yong}·${B.yong})이 상대에게 적어, 각자의 충전 시간을 존중해야 하는 관계`;
+  return[sc,fill>=.4?'상호 보완':fill>=.2?'부분 보완':'독립형',txt];
+}
+const W={
+  lover:{elem:.25,stem:.2,day:.15,year:.1,mbti:.3},spouse:{elem:.25,stem:.2,day:.2,year:.1,mbti:.25},
+  parent:{elem:.3,stem:.2,day:.1,year:.15,mbti:.25},child:{elem:.3,stem:.2,day:.1,year:.15,mbti:.25},sibling:{elem:.3,stem:.2,day:.1,year:.15,mbti:.25},
+  friend:{elem:.25,stem:.2,day:.1,year:.1,mbti:.35},coworker:{elem:.25,stem:.2,day:.1,year:.1,mbti:.35}
+};
+function compat(A,B,rel){
+  const C={
+    elem:['오행 보완',...elemRel(A,B)],
+    stem:['일간 관계',...stemRel(A.dmStem,B.dmStem)],
+    day:[rel==='lover'||rel==='spouse'?'배우자궁(일지)':'일지 관계',...branchRel(A.P.day[1],B.P.day[1],'일지')],
+    year:['띠 궁합',...branchRel(A.P.year[1],B.P.year[1],`${ANIMAL[A.P.year[1]]}띠와 ${ANIMAL[B.P.year[1]]}띠`)],
+  };
+  const m=mbtiRel(A.mbti,B.mbti);if(m)C.mbti=['MBTI 궁합',...m];
+  const w=W[rel];let tot=0,ws=0;
+  for(const k in C){tot+=C[k][1]*w[k];ws+=w[k]}
+  return {C,score:Math.round(tot/ws)};
+}
+function grade(score,rel){
+  const fam=['parent','child','sibling'].includes(rel),work=rel==='coworker'||rel==='friend';
+  if(score>=90)return fam?'찰떡 가족':work?'환상의 콤비':'천생연분';
+  if(score>=82)return fam?'든든한 한 팀':work?'믿고 맡기는 사이':'아주 잘 맞는 궁합';
+  if(score>=72)return '잘 맞는 편';
+  if(score>=62)return '노력하면 빛나는 궁합';
+  return '서로를 키우는 성장 궁합';
+}
+function relTips(A,B,rel){
+  const nA=A.name||'나',nB=B.name||'상대';
+  const tf=A.mbti&&B.mbti&&A.mbti[2]!==B.mbti[2];
+  const ei=A.mbti&&B.mbti&&A.mbti[0]!==B.mbti[0];
+  const tips=[];
+  const tr=jointPick(DATA.abroad,A,B,'abroad'),dm=jointPick(DATA.travel,A,B,'travel'),hb=jointPick(DATA.hobby,A,B,'hobby'),sp=jointPick(DATA.sport,A,B,'sport'),fd=jointPick(DATA.food,A,B,'food');
+  if(rel==='lover'||rel==='spouse'){
+    tips.push(['✈️ 둘에게 꼭맞는 해외여행',`${tr[0][5]} ${tr[0][0]} 또는 ${tr[1][5]} ${tr[1][0]}`]);
+    tips.push(['🗺️ 주말 데이트 코스',`${dm[0][5]} ${dm[0][0]} + ${fd[0][5]} ${fd[0][0]}`]);
+    tips.push(['💬 다툼 줄이는 법',tf?'한 명은 해결책, 한 명은 공감을 원해요. 싸울 땐 "공감 1분 → 해결책" 순서를 약속하세요.':ei?'한 명은 말로, 한 명은 혼자 정리하며 풉니다. 30분 냉각 시간을 서로 허락하세요.':'둘 다 비슷한 방식으로 감정을 다뤄 오해는 적지만, 같은 지점에서 동시에 폭발할 수 있어요. 먼저 말 꺼내는 순번을 정해두세요.']);
+  }else if(['parent','child','sibling'].includes(rel)){
+    tips.push(['🏡 함께하면 좋은 활동',`${hb[0][0]}, ${sp[0][0]}`]);
+    tips.push(['🍲 가족 외식 메뉴',`${fd[0][5]} ${fd[0][0]}, ${fd[1][5]} ${fd[1][0]}`]);
+    tips.push(['🗣️ 대화법',tf?'한쪽은 논리, 한쪽은 마음을 먼저 봅니다. 조언하기 전에 "그랬구나" 한마디를 먼저.':ei?'말로 푸는 쪽과 혼자 삭이는 쪽. 대화를 재촉하지 말고 산책하며 나란히 걷는 대화를 추천해요.':'소통 방식이 닮아 편하지만, 서로 당연하게 여기기 쉬워요. 고마운 건 말로 꺼내 주세요.']);
+    tips.push(['🎁 선물 컬러',`${nB}에게는 ${EL_INFO[B.yong].colors[0][1]}, ${nA}에게는 ${EL_INFO[A.yong].colors[0][1]}`]);
+  }else if(rel==='friend'){
+    tips.push(['✈️ 같이 떠나기 좋은 여행지',`${tr[0][5]} ${tr[0][0]}, ${dm[0][5]} ${dm[0][0]}`]);
+    tips.push(['🎯 같이 하면 좋은 취미',`${hb[0][0]}, ${sp[0][0]}`]);
+    tips.push(['🍻 단골 만들 메뉴',`${fd[0][5]} ${fd[0][0]}`]);
+  }else{
+    const rA=rank(DATA.role,A,'role')[0].it[0],rB=rank(DATA.role,B,'role')[0].it[0];
+    tips.push(['🧩 역할 분담',`${nA}: ${rA} / ${nB}: ${rB}`]);
+    tips.push(['📝 피드백 방식',tf?'한 명은 직설, 한 명은 배려형. 피드백은 문서로 먼저 주고 대화는 그다음에.':'피드백 스타일이 비슷해 오해가 적어요. 대신 서로 맞장구만 치다 리스크를 놓치지 않게 체크리스트를 쓰세요.']);
+    tips.push(['☕ 친해지는 한 잔',`${jointPick(DATA.cafe,A,B,'cafe')[0][0]}`]);
+  }
+  return tips;
+}
+
+const CARE={
+  elem:'서로 필요한 기운이 달라요. 혼자 충전하는 시간과 함께 충전하는 시간을 의식적으로 나눠 보세요.',
+  stem:'표현 방식이 다르게 전달될 수 있어요. 중요한 얘기는 결론보다 의도를 먼저 말해 주세요.',
+  day:'생활 리듬(수면·식사·주말 계획)을 미리 맞춰두면 부딪힐 일이 크게 줄어요.',
+  year:'자라온 환경과 가치관 차이는 미리 대화로 확인해 두는 게 좋아요.',
+  mbti:'관심사가 엇갈릴 땐 상대가 좋아하는 것부터 먼저 물어봐 주세요.'
+};
+function renderCompat(A,B){
+  const {C,score}=compat(A,B,B.rel);
+  const g=grade(score,B.rel);
+  const keys=Object.keys(C);
+  const best=keys.reduce((a,b)=>C[b][1]>C[a][1]?b:a),worst=keys.reduce((a,b)=>C[b][1]<C[a][1]?b:a);
+  const relName=REL.find(r=>r[0]===B.rel)[1];
+  const who=(R,fallback)=>`<div><div class="avatar" role="img" aria-label="${DM[R.dmStem][0]}">${DM_EMOJI[R.dmStem]}</div><div class="who">${R.name||fallback}<small>${STEM_H[R.dmStem]}일간 · ${R.mbti||'MBTI 모름'}</small></div></div>`;
+  const rows=keys.map(k=>`<div class="comp-row"><b>${C[k][0]}</b><div class="bar-track"><div class="fill" style="width:${C[k][1]}%"></div></div><span style="font-weight:800;text-align:right">${C[k][1]}</span><em>${C[k][2]} · ${C[k][3]}</em></div>`).join('');
+  const tips=relTips(A,B,B.rel);
+  $('#compatResult').innerHTML=`
+  <section class="card persona" style="margin-top:16px"><span class="tag">${relName}</span>
+    <div class="duo" style="margin-top:14px">${who(A,'나')}<div class="heart" aria-hidden="true">💗</div>${who(B,'상대')}</div>
+    <div class="score-big">${score}<small>점</small></div>
+    <h2 style="margin-top:6px">${g}</h2>
+  </section>
+  <section class="card">
+    <h3 style="font-size:16.5px">📊 궁합 세부 점수</h3>${rows}
+    ${!C.mbti?'<p class="hint" style="margin-top:10px">MBTI를 모르면 사주 4개 항목만으로 계산합니다.</p>':''}
+    <div class="duo-box">
+      <div class="good"><b>👍 이 관계의 강점 · ${C[best][0]}</b>${C[best][3]}</div>
+      <div class="care"><b>🙏 신경 쓰면 좋은 점 · ${C[worst][0]}</b>${C[worst][1]<66?C[worst][3]+'. ':''}${CARE[worst]}</div>
+    </div>
+  </section>
+  <section class="card">
+    <h3 style="font-size:16.5px;margin-bottom:6px">💡 우리에게 꼭맞는 처방</h3>
+    ${tips.map(([t,v],i)=>`<div class="runner"${i===0?' style="border:0;margin-top:0"':''}><b>${t}</b><span>${v}</span></div>`).join('')}
+  </section>
+  <div class="actions"><button type="button" class="primary" id="copyC">📋 궁합 결과 복사</button><button type="button" id="againC">↺ 다른 사람과 보기</button></div>`;
+  $('#copyC').onclick=()=>{
+    const txt=`[사주×MBTI 궁합] ${A.name||'나'} × ${B.name||'상대'} (${relName.replace(/^\S+\s/,'')})\n${score}점 · ${g}\n`+keys.map(k=>`${C[k][0]} ${C[k][1]} (${C[k][2]})`).join(' / ')+`\n— 온갖취업문제연구소`;
+    navigator.clipboard.writeText(txt).then(()=>toast('궁합 결과를 복사했어요'),()=>toast('복사 권한이 없어 실패했어요'));
+  };
+  $('#againC').onclick=()=>$('#pf').scrollIntoView({behavior:'smooth'});
+  $('#compatResult').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- 초기화 ---------- */
+let ME=null;
+$('#meFields').innerHTML=personFields('a',false);
+$('#pFields').innerHTML=personFields('p',true);
+wireFields('a');wireFields('p');
+
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=readPerson('a');
+  if(inp.error){showErr($('#f'),inp.error);return}
+  clearErr($('#f'));
+  try{localStorage.setItem('sajuMbti2',JSON.stringify({name:inp.name,cal:inp.cal,leap:inp.leap,y:inp.inY,m:inp.inM,d:inp.inD,hour:inp.hourSel,time:inp.time,gender:inp.gender,mbti:inp.mbti}))}catch(err){}
+  ME=analyze(inp);
+  render(ME);
+  $('#compat').hidden=false;
+  $('#compatResult').innerHTML='';
+});
+$('#pf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=readPerson('p');
+  if(inp.error){showErr($('#pf'),inp.error);return}
+  clearErr($('#pf'));
+  renderCompat(ME,analyze(inp));
+});
+
+// 임베드·샌드박스 환경에서는 localStorage 접근 자체가 예외를 던짐
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem('sajuMbti2')||'null')}catch(err){}
+if(saved){
+  $('#aname').value=saved.name;$('#ayy').value=saved.y;$('#amm').value=saved.m;$('#add').value=saved.d;
+  $('#ahour').value=saved.hour;$('#atime').value=saved.time||'';$('#aleap').checked=saved.leap;
+  document.querySelector(`input[name=acal][value=${saved.cal}]`).checked=true;
+  document.querySelector(`input[name=ag][value=${saved.gender}]`).checked=true;
+  [...saved.mbti].forEach((c,i)=>document.querySelector(`input[name=am${i}][value=${c}]`).checked=true);
+  wireFields('a');
+}
+</script>
+</body>
+</html>
