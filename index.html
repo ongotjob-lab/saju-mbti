@@ -62,6 +62,8 @@ form.card,.card{background:var(--paper);border-radius:var(--radius);padding:22px
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--ink-700)}
 .field input,.field select{width:100%;min-height:50px;border:2px solid var(--ink-200);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:#fdfcff;color:var(--ink-900)}
+.field select{appearance:none;-webkit-appearance:none;padding:0 22px 0 10px;background:#fdfcff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center;text-overflow:ellipsis}
+.field select.empty{color:var(--ink-500)}
 .field input:focus,.field select:focus{outline:none;border-color:var(--brand-primary);background:var(--paper)}
 .seg{display:flex;gap:8px}
 .seg label{flex:1;margin:0}
@@ -130,8 +132,9 @@ button.go:hover{transform:translateY(-2px)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .chip{font-size:12px;background:#f5f2ff;color:var(--brand-primary);border-radius:99px;padding:2px 9px;font-weight:700}
 .runner{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:10px 2px 0;border-top:1px dashed var(--ink-200);margin-top:10px}
-.runner b{font-weight:700;white-space:nowrap;flex:none}
-.runner span:last-child{color:var(--ink-500);text-align:right;font-size:13px}
+.runner b{font-weight:700;flex:0 1 auto;min-width:0}
+.runner span:last-child{color:var(--ink-500);text-align:right;font-size:13px;flex:1 1 50%}
+@media (max-width:420px){.runner{flex-direction:column;align-items:flex-start;gap:2px}.runner span:last-child{text-align:left}}
 .runner .em{font-size:20px;margin-right:6px}
 .sw{display:flex;gap:8px}
 .sw div{flex:1;text-align:center;font-size:12px;color:var(--ink-700);font-weight:700}
@@ -139,7 +142,16 @@ button.go:hover{transform:translateY(-2px)}
 .tips{display:grid;gap:8px}
 .tips li{list-style:none;background:#faf8ff;border-left:4px solid var(--brand-accent);border-radius:10px;padding:10px 12px;font-size:14px}
 .tips li b{color:var(--brand-primary);display:block}
-.ymd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.ymd{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
+.date-prev{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--brand-primary);min-height:1.6em}
+.date-prev.bad{color:#b4234a}
+.hero-cta{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:16px;background:var(--paper);color:var(--brand-primary);font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.hero-cta small{font-weight:700;color:var(--ink-500);margin-left:8px;font-size:13px}
+.qnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:16px -16px 0;padding:8px 16px;background:rgba(251,249,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);scrollbar-width:none}
+.qnav::-webkit-scrollbar{display:none}
+.qnav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:var(--paper);border:1.5px solid var(--ink-200);color:var(--ink-700);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.qnav a.hot{background:linear-gradient(135deg,var(--brand-primary),var(--brand-accent));border-color:transparent;color:var(--paper)}
+[id^=sec-],#compat{scroll-margin-top:70px}
 .field label.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink-700);cursor:pointer;margin-top:4px}
 .field label.check[hidden]{display:none}
 .check input{width:20px;height:20px;accent-color:var(--brand-primary)}
@@ -230,6 +242,7 @@ details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--
   <div class="eyebrow">온갖취업문제연구소 · SAJU × MBTI LAB</div>
   <h1>타고난 사주에 <em>지금의 MBTI</em>를 섞으면, 진짜 내가 보입니다</h1>
   <p>생년월일시로 뽑은 여덟 글자와 MBTI를 한 그래프에 겹쳐, 나에게 꼭맞는 회사·직업·사람·취향까지 한 번에 찾아드립니다.</p>
+  <a class="hero-cta" href="#f">무료로 내 리포트 보기 ↓<small>1분이면 끝</small></a>
   <div class="diff">
     <div><span>🔮</span><p><b>겹쳐 보는 오행</b>사주와 MBTI를 같은 축에 올려 일치도를 숫자로</p></div>
     <div><span>💼</span><p><b>커리어 특화</b>공기업·사기업·직업·면접 전략까지</p></div>
@@ -249,7 +262,7 @@ details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--
   <h2 class="sec-title">💞 궁합 체크 — 우리 얼마나 잘 맞을까?</h2>
   <p class="sec-sub">연인, 배우자, 가족, 친구, 동료까지. 상대 정보를 넣으면 사주와 MBTI를 함께 비교합니다.</p>
   <form class="card" id="pf">
-    <h2 class="form-title">🫶 상대방 정보</h2>
+    <h2 class="form-title">💌 상대방 정보</h2>
     <div id="pFields"></div>
     <button class="go" type="submit">궁합 결과 보기</button>
   </form>
@@ -428,7 +441,42 @@ abroad:[
  ['캐나다 밴프','목수','IN','','에메랄드 호수와 로키산맥','🛶'],
  ['튀르키예 카파도키아','토화','NP','','열기구 위에서 보는 일출','🎈'],
  ['뉴질랜드 퀸스타운','목수','ST','','액티비티 천국에서 한계 돌파','🏞️'],
- ['모로코 마라케시','화토','EN','','색과 향이 넘치는 사막 도시','🐪']
+ ['모로코 마라케시','화토','EN','','색과 향이 넘치는 사막 도시','🐪'],
+ ['일본 도쿄','금화','EJ','','끝없는 볼거리와 정확한 도시 리듬','🗼'],
+ ['일본 후쿠오카','토화','ES','','가볍게 다녀오는 미식·온천 주말 여행','♨️'],
+ ['일본 오키나와','수화','IP','','에메랄드 바다 드라이브','🌊'],
+ ['홍콩','금화','ET','','빅토리아 피크 야경과 딤섬','🌃'],
+ ['베트남 하롱베이','수토','IN','','바다 위 기암괴석 사이 크루즈','🛳️'],
+ ['베트남 푸꾸옥','수화','SP','','리조트에서 아무것도 안 하는 휴가','🏝️'],
+ ['태국 방콕','화금','EP','','사원과 야시장, 쇼핑의 끝판왕','🍹'],
+ ['필리핀 보홀','수목','SP','','초콜릿 힐과 안경원숭이, 바다 스노클링','🐒'],
+ ['몰디브','수목','ISF','','수상 빌라에서 보내는 완벽한 휴식','🐚'],
+ ['인도 바라나시','토화','INF','','갠지스강의 삶과 죽음이 주는 깊은 울림','🔥'],
+ ['네팔 안나푸르나','목토','ISTP','','히말라야 트레킹으로 나를 시험하기','🏔️'],
+ ['아랍에미리트 두바이','금화','ETJ','','초고층 전망대와 사막 사파리','🏜️'],
+ ['튀르키예 이스탄불','화토','EN','','동서양이 섞인 모스크와 바자르','🕌'],
+ ['이집트 카이로','토화','NT','','피라미드 앞에서 느끼는 시간의 스케일','🐫'],
+ ['요르단 페트라','토화','INT','','붉은 바위 협곡 속 고대 도시','🏺'],
+ ['영국 런던','금화','ENT','','박물관과 뮤지컬, 클래식한 대도시','💂'],
+ ['체코 프라하','금토','IS','','동화 같은 구시가지 야경','🏰'],
+ ['오스트리아 할슈타트','수목','IF','','호숫가 그림엽서 마을','🛶'],
+ ['크로아티아 두브로브니크','수토','SF','','성벽과 아드리아해의 붉은 지붕','⛵'],
+ ['포르투갈 리스본','화목','ENP','','트램과 노을, 에그타르트','🚋'],
+ ['이탈리아 베네치아','수화','NF','','곤돌라 타고 미로 같은 물의 도시','🎭'],
+ ['이탈리아 아말피 해안','수화','EF','','절벽 마을과 레몬 향 해안도로','🍋'],
+ ['노르웨이 트롬쇠','수금','INT','','북극권에서 오로라 사냥','🌌'],
+ ['미국 하와이','수화','ESF','','서핑과 화산, 무지개의 섬','🌺'],
+ ['미국 라스베이거스','화금','ESTP','','쇼와 네온, 오감 과부하 여행','🎰'],
+ ['미국 그랜드캐니언','토금','IST','','압도적인 협곡 앞에서 작아지는 경험','🏜️'],
+ ['캐나다 퀘벡','토금','IF','','북미 속 유럽, 겨울 축제의 성곽 도시','🍁'],
+ ['멕시코 칸쿤','수화','ESP','','카리브해 올인클루시브 휴양','🍹'],
+ ['페루 마추픽추','토금','INT','','구름 위 잉카 유적에 서는 순간','🦙'],
+ ['볼리비아 우유니','수금','INF','','하늘을 비추는 소금 사막','✨'],
+ ['아르헨티나 파타고니아','목수','ISTP','','빙하와 설산, 세상 끝 트레킹','🐧'],
+ ['브라질 리우데자네이루','화수','ESP','비','예수상과 코파카바나 해변','🎉'],
+ ['호주 멜버른','화목','ENF','','골목 카페와 그레이트 오션 로드','☕'],
+ ['탄자니아 세렝게티','목토','NP','','야생동물 대이동을 눈앞에서','🦁'],
+ ['남아공 케이프타운','수토','EN','','테이블마운틴과 희망봉 드라이브','🐧']
 ],
 monthstay:[
  ['태국 치앙마이','목토','IP','식인','디지털노마드의 성지. 느린 리듬과 카페 작업 환경이 최고','🐘'],
@@ -450,7 +498,101 @@ monthstay:[
  ['캐나다 밴쿠버','목수','IS','인','바다·산·도시의 균형. 어학 공부 겸 체류에 인기','🌲'],
  ['멕시코 멕시코시티','화토','ENP','식재','컬러풀한 동네와 미식, 중남미 노마드 출발점','🌮'],
  ['필리핀 세부','수화','ES','인','어학원과 바다. 영어 공부와 휴양을 한 번에','🐠'],
- ['아이슬란드 레이캬비크','수금','INT','인','오로라 시즌의 극한 고요 속 몰입','🌌']
+ ['아이슬란드 레이캬비크','수금','INT','인','오로라 시즌의 극한 고요 속 몰입','🌌'],
+ ['일본 도쿄','금화','EJ','관','전시·맛집·쇼핑이 끝없는 루틴형 대도시','🗼'],
+ ['일본 교토','토목','IN','인','사찰 산책과 조용한 골목, 생각 정리용 한 달','⛩️'],
+ ['일본 오사카','화토','ES','재','먹고 웃는 활기, 간사이 어디든 당일치기','🍜'],
+ ['일본 삿포로','수금','IS','인','여름엔 선선하고 겨울엔 설경. 계절이 확실한 도시','❄️'],
+ ['대만 타이난','토화','ISF','인','대만의 경주 같은 옛 도시, 골목마다 노포 미식','🏮'],
+ ['대만 가오슝','수화','ESP','식','항구 도시의 여유와 예술 특구 산책','⚓'],
+ ['홍콩','금화','ETJ','재관','압축된 금융 도시의 속도감과 야경','🌃'],
+ ['중국 상하이','금화','ETJ','재관','동서양이 섞인 비즈니스 메트로폴리스','🏙️'],
+ ['중국 청두','화토','ISP','','판다와 훠궈, 느긋한 찻집 문화','🐼'],
+ ['싱가포르','금화','STJ','관재','깨끗하고 안전한 정돈된 도시 국가','🦁'],
+ ['베트남 호치민','화금','ETP','재','오토바이 물결 속 역동적인 상업 도시','🛵'],
+ ['베트남 하노이','토목','ISF','인','호수와 오래된 거리, 쌀국수 한 그릇의 일상','🍲'],
+ ['베트남 호이안','토화','INF','식','등불 켜진 옛 마을, 자전거로 도는 하루','🏮'],
+ ['베트남 나트랑','수화','EP','재','해변 휴양과 착한 물가','🦀'],
+ ['태국 방콕','화금','EP','재','미식·쇼핑·나이트라이프가 24시간','🍹'],
+ ['태국 푸켓','수화','ESP','비','섬 휴양과 무에타이 캠프','🥊'],
+ ['태국 끄라비','수목','ISP','','석회암 절벽과 에메랄드빛 바다','🧗'],
+ ['라오스 루앙프라방','목토','INF','인','탁발 행렬과 메콩강, 세상에서 가장 느린 아침','🛶'],
+ ['캄보디아 시엠립','토화','INT','인','앙코르와트를 동네 산책하듯 걷는 유적 도시','🏯'],
+ ['말레이시아 코타키나발루','수목','ISP','','키나발루산과 섬 호핑, 자연형 체류','⛰️'],
+ ['인도네시아 족자카르타','토목','INF','인','보로부두르와 전통 예술, 학생 도시의 활기','🎎'],
+ ['인도네시아 발리 짱구','화수','ENP','식재','서핑과 코워킹, 노마드 커뮤니티의 중심','🏄'],
+ ['스리랑카 갈레','수토','INF','','성곽 마을과 인도양 서핑','🌴'],
+ ['인도 고아','화수','ENP','식','해변과 요가, 자유로운 히피 감성','🥥'],
+ ['인도 리시케시','목수','INF','인','요가의 수도, 갠지스 강가에서 수련하는 한 달','🧘'],
+ ['네팔 포카라','목수','ISP','인','히말라야를 보며 호숫가에서 쉬는 한 달','🏕️'],
+ ['몽골 울란바토르','토금','ISTP','비','초원 투어의 베이스캠프, 광활한 자유','🐎'],
+ ['우즈베키스탄 사마르칸트','토화','INT','인','실크로드의 푸른 돔과 시장','🕌'],
+ ['카자흐스탄 알마티','목금','IST','','톈산산맥 아래 녹음 가득한 도시','🍎'],
+ ['아랍에미리트 두바이','금화','ETJ','재관','초고층과 사막, 비즈니스 허브의 스케일','🏜️'],
+ ['튀르키예 이스탄불','화토','ENF','식재','두 대륙을 잇는 도시, 차이 한 잔과 바자르','🧿'],
+ ['튀르키예 안탈리아','수화','ESP','재','지중해 해변과 고대 유적의 휴양지','🏖️'],
+ ['스페인 마드리드','화금','ETJ','재','미술관과 타파스, 밤이 긴 수도','🖼️'],
+ ['스페인 세비야','화토','ESF','식','플라멩코와 오렌지 나무, 뜨거운 안달루시아','🍊'],
+ ['스페인 발렌시아','화수','ESP','','해변과 파에야, 살기 좋은 지중해 도시','🥘'],
+ ['스페인 말라가','수화','ISP','인','1년 내내 햇살, 은퇴자와 노마드가 사랑하는 해안','☀️'],
+ ['스페인 그라나다','토목','INF','인','알함브라 궁전 아래 골목과 타파스','🌙'],
+ ['스페인 라스팔마스','수목','ENP','식','유럽의 하와이, 서핑하는 노마드 커뮤니티','🌋'],
+ ['포르투갈 마데이라','목수','INP','','대서양 꽃섬의 트레킹과 노마드 빌리지','🌸'],
+ ['포르투갈 라고스','수화','ESP','비','황금빛 절벽 해안과 서핑','🐚'],
+ ['이탈리아 로마','토화','ESJ','관','걷는 곳마다 2천 년 역사, 젤라토 한 컵','🍦'],
+ ['이탈리아 피렌체','화토','ISF','식','르네상스 미술 속 하루, 요리 클래스까지','🎨'],
+ ['이탈리아 밀라노','금화','ETJ','재','패션·디자인 산업의 심장','👠'],
+ ['이탈리아 볼로냐','토화','ESF','인','유럽에서 가장 오래된 대학과 미식의 도시','🍝'],
+ ['이탈리아 팔레르모','화토','ENP','','거친 매력의 시장과 시칠리아 햇살','🍋'],
+ ['프랑스 파리','화목','ENF','식','미술관·카페·공원, 매일이 영화 장면','🥐'],
+ ['프랑스 니스','수화','ESF','식','코트다쥐르 해변 산책과 근교 소도시 여행','⛵'],
+ ['프랑스 리옹','토화','IS','재','미식의 수도, 파리보다 여유로운 생활','🧀'],
+ ['프랑스 보르도','목토','ISF','','와인 산지 한가운데의 우아한 강변 도시','🍾'],
+ ['영국 런던','금화','ENT','관재','무료 박물관과 세계 문화가 모이는 도시','💂'],
+ ['영국 에든버러','금수','INT','인','고성과 언덕, 문학 도시의 서늘한 낭만','📚'],
+ ['아일랜드 더블린','목수','ENF','식','펍 음악과 문학, 영어권 어학연수 명소','🍀'],
+ ['네덜란드 암스테르담','수목','ENP','식','운하와 자전거, 개방적이고 창의적인 도시','🚲'],
+ ['덴마크 코펜하겐','수금','ISJ','관','휘게 라이프와 자전거 도시의 균형','🧜'],
+ ['스웨덴 스톡홀름','수금','INTJ','관','섬 위에 지은 디자인 도시','⛴️'],
+ ['노르웨이 베르겐','수목','IN','인','피오르 입구, 비와 무지개의 항구 도시','🏞️'],
+ ['핀란드 헬싱키','수금','IT','인','사우나와 미니멀 디자인, 고요한 북유럽','🧖'],
+ ['오스트리아 빈','금토','ISJ','인관','클래식 음악과 카페, 살기 좋은 도시 단골 1위','🎻'],
+ ['스위스 루체른','금수','ISJ','관','호수와 알프스, 정돈된 고급 휴식','🏔️'],
+ ['독일 뮌헨','토금','ESJ','관','맥주 정원과 알프스 근교, 질서 있는 대도시','🍺'],
+ ['폴란드 크라쿠프','토금','IS','인','중세 광장과 착한 물가, 숨은 유럽 보석','🥟'],
+ ['크로아티아 두브로브니크','수토','ISF','','성벽 위에서 보는 아드리아해','🛡️'],
+ ['크로아티아 스플리트','수화','ENP','식','로마 궁전 안에 사는 해변 도시','🐬'],
+ ['그리스 아테네','토화','ENT','인','철학의 도시, 유적과 섬 여행의 출발점','🏛️'],
+ ['그리스 크레타','수토','ISP','','올리브 섬의 느린 시골과 해변','🌿'],
+ ['몰타 발레타','수토','ESJ','인','영어 어학연수와 지중해, 작고 안전한 섬나라','🏝️'],
+ ['에스토니아 탈린','금수','INTJ','관','디지털 국가의 중세 구시가지','💻'],
+ ['슬로베니아 류블랴나','목수','ISF','인','초록빛 작은 수도, 블레드 호수가 코앞','🐉'],
+ ['미국 뉴욕','화금','ENTJ','재관','야망과 자극의 도시, 매일이 네트워킹','🗽'],
+ ['미국 로스앤젤레스','화수','ESP','식','햇살과 해변, 엔터테인먼트 산업의 중심','🎬'],
+ ['미국 샌프란시스코','금수','INT','재식','테크 산업의 심장, 언덕과 안개','🌁'],
+ ['미국 포틀랜드','목수','INFP','식','숲과 커피, 개성 넘치는 소도시 감성','🍩'],
+ ['미국 호놀룰루','수화','ESF','','와이키키와 서핑, 미국 안의 휴양지','🤙'],
+ ['미국 오스틴','화목','ENP','식재','라이브 음악과 스타트업의 도시','🎸'],
+ ['미국 보스턴','금토','INTJ','인','하버드·MIT의 학구적인 분위기','🎓'],
+ ['캐나다 토론토','금목','ESJ','관재','다문화 대도시, 어학과 커리어 탐색','🍁'],
+ ['캐나다 몬트리올','화토','ENF','식','북미 속 프랑스, 페스티벌의 도시','🥯'],
+ ['멕시코 오악사카','토화','INF','식인','전통 공예와 미식의 고장','🌶️'],
+ ['멕시코 툴룸','수목','ENFP','식','카리브해 정글 속 요가와 해변','🐢'],
+ ['콜롬비아 메데진','목화','ENP','재','영원한 봄의 도시, 남미 노마드의 성지','🌷'],
+ ['아르헨티나 부에노스아이레스','화토','ENF','식','탱고와 스테이크, 남미의 파리','💃'],
+ ['페루 쿠스코','토금','INT','인','마추픽추로 가는 고산 잉카 도시','🦙'],
+ ['브라질 리우데자네이루','화수','ESP','','해변과 삼바, 뜨거운 에너지','🎉'],
+ ['칠레 산티아고','금토','ISTJ','관','안데스를 품은 남미의 정돈된 도시','🗻'],
+ ['코스타리카 산타테레사','목수','ISP','','정글과 서핑, 푸라 비다 라이프','🦜'],
+ ['호주 시드니','화수','ESJ','재','바다와 도시가 만나는 여유, 워홀 성지','🦘'],
+ ['호주 브리즈번','화목','ESP','','따뜻한 날씨와 느긋한 도시, 골드코스트 근접','🐨'],
+ ['호주 퍼스','수목','ISP','','세상에서 가장 외딴 대도시의 평온','🌅'],
+ ['뉴질랜드 오클랜드','목수','ISJ','','화산섬 도시와 요트, 안전한 영어권','🥝'],
+ ['뉴질랜드 퀸스타운','목수','ESTP','비','번지점프와 스키, 액티비티 천국','🎿'],
+ ['남아공 케이프타운','수토','ENP','비','테이블마운틴과 와이너리, 대자연의 도시','🐧'],
+ ['모로코 마라케시','화토','ENF','식','색과 향이 넘치는 메디나 골목','🐪'],
+ ['이집트 다합','수화','ISP','비','홍해 다이빙과 착한 물가, 숨은 노마드 마을','🐡'],
+ ['탄자니아 잔지바르','수화','ESF','','향신료 섬과 인도양 해변','🐠']
 ],
 food:[
  ['봄나물 비빔밥','목','S','','쌉싸름한 초록 기운 충전','🥗'],
@@ -559,27 +701,34 @@ function sunLon(jdUT){
   return mod(L0+C-0.00569-0.00478*Math.sin(om),360);
 }
 
-let DANGI=null;
-function dangiFmt(){
-  if(DANGI!==null)return DANGI;
-  for(const ca of['dangi','chinese']){
-    try{const f=new Intl.DateTimeFormat('ko-KR-u-ca-'+ca,{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric'});
-      if(f.resolvedOptions().calendar===ca){DANGI=f;return f}}catch(e){}
-  }
-  DANGI=false;return false;
-}
+// 음력 표: ICU 단기력(ko-KR-u-ca-dangi)에서 뽑은 1900~2100년 데이터.
+// 브라우저 내장 음력(Intl)은 구형 안드로이드·인앱 브라우저에서 빠져 있는 경우가 있어 직접 내장한다.
+// 값 = (30일인 달 비트마스크 << 4) | 윤달 번호, 달 순서는 윤달 포함 실제 순서.
+const LUN_Y0=1900,LUN_BASE=Date.UTC(1900,0,31),DAY_MS=864e5;
+const LUN=('204o,n4w,1aa8,1yg5,jw0,xio,1vfo,h40,zv4,21pe,n4w,2dsm,z80,wj4,1mt1,xqo,h40,102a,10uo,2ecn,16w0,15jk,2b4l,ti8,8k0,1wic,lkw,1768,2lgi,1a1s,15k6,ga8,wog,1n51,yao,lkw,1ac3,n0w,1zcn,xf4,gc0,wqe,tsg,102o,2edg,10sg,zo0,2bzm,xg0,1uwn,gcw,xqo,1vol,17a8,1740,2kk3,1600,2c0o,xgg,gv4,xue,y8g,lk0,1aac,1aa8,195s,13s3,xio,1vfr,h40,zv4,21ph,n4w,mkw,1ygk,wj4,1n08,8gg,h4g,102e,1768,16w0,2dsk,15jk,2b4q,wo0,8kg,1wie,lkw,1768,2lgl,1a1s,15k0,wo3,wog,1n54,zvk,lkw,1aqd,n0w,ks0,1uus,gc0,wq8,1vhe,asg,2edz,10sg,zo0,2bzp,xg0,gcw,wr7,xqo,1wh5,ie8,174g,2kk5,1600,xg0,1uxg,gv4,xu8,1wgy,lk0,1aae,1aa8,195s,13s5,13u8,gww,y8j,1028,21pn,n4w,z80,1ygm,wj4,er4,gxh,h5c,1028,2eci,16w0,2k47,15jk,wk0,1tcl,8kg,i1c,176b,17kg,2lgo,1a1s,15k0,wo6,wog,fa8,l78,llc,1aq8,1a1v,ks0,1uwn,gc0,wq8,1vhh,h40,ztc,21lg,zo0,2bzs,xg0,gcw,xqu,xu8,hwg,10t0,174g,1600,2c0j,13rk,1uxz,gv4,xu8,1wkl,lk0,1aa8,2nqc,jvk,13so,141c,gww,y8m,1028,n4w,1aac,z80,jw0,1t2r,er4').split(',').map(v=>parseInt(v,36));
+const LUN_MONTHS=LUN.map(v=>{const leap=v&15,out=[];
+  for(let k=0;k<(leap?13:12);k++)out.push({m:!leap||k<leap?k+1:(k===leap?leap:k),leap:!!leap&&k===leap,len:(v>>(4+k))&1?30:29});
+  return out});
+const LUN_START=[];LUN_MONTHS.reduce((acc,ms,i)=>{LUN_START[i]=acc;return acc+ms.reduce((a,x)=>a+x.len,0)},0);
 function toLunar(y,m,d){
-  const f=dangiFmt();if(!f)return null;
-  const p={};f.formatToParts(new Date(Date.UTC(y,m-1,d,3))).forEach(x=>p[x.type]=x.value);
-  const mo=String(p.month);
-  return {y:+(p.relatedYear||parseInt(p.year)),m:parseInt(mo.replace(/\D/g,'')),d:parseInt(p.day),leap:/윤|bis/.test(mo)};
+  let n=Math.round((Date.UTC(y,m-1,d)-LUN_BASE)/DAY_MS);
+  if(n<0)return null;
+  let i=LUN_START.length-1;while(i>=0&&LUN_START[i]>n)i--;
+  if(i<0||i>=LUN_MONTHS.length)return null;
+  n-=LUN_START[i];
+  for(const x of LUN_MONTHS[i]){if(n<x.len)return {y:LUN_Y0+i,m:x.m,d:n+1,leap:x.leap};n-=x.len}
+  return null;
 }
 function lunarToSolar(y,m,d,leap){
-  for(let k=0;k<80;k++){
-    const t=new Date(Date.UTC(y,m-1,d+k));
-    const L=toLunar(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());
-    if(!L)return null;
-    if(L.y===y&&L.m===m&&L.d===d&&L.leap===leap)return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};
+  const i=y-LUN_Y0;if(i<0||i>=LUN_MONTHS.length)return null;
+  let n=LUN_START[i];
+  for(const x of LUN_MONTHS[i]){
+    if(x.m===m&&x.leap===leap){
+      if(d>x.len)return null;
+      const t=new Date(LUN_BASE+(n+d-1)*DAY_MS);
+      return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};
+    }
+    n+=x.len;
   }
   return null;
 }
@@ -688,7 +837,8 @@ function scoreItem(it,R,key){
       if(e===R.mDom){s+=.8}
     }
     const hit=[...ml].filter(c=>R.mbti.includes(c));
-    s+=hit.length*.9;if(hit.length)why.push(`MBTI ${hit.join('·')}`);
+    // 글자 수로 나눠 MBTI 최대 가점을 1.8로 통일: 4글자로 적힌 항목이 매번 상위를 독식하던 쏠림 방지
+    s+=hit.length*1.8/(ml.length||1);if(hit.length)why.push(`MBTI ${hit.join('·')}`);
     for(const g of gs)if(R.topGroups.includes(g)){s+=1;why.push(GROUP_NAME[g]);break}
     s+=hash(R.seed+key+n)*.7;
     return {it,s,why:[...new Set(why)]};
@@ -855,12 +1005,12 @@ function fortuneHTML(R){
   const yMonths=F.months.filter(o=>o.y===Y.ty);
   const best=[...yMonths].sort((a,b)=>b.score-a.score).slice(0,3).sort((a,b)=>a.m-b.m);
   const worst=[...yMonths].sort((a,b)=>a.score-b.score).slice(0,2).sort((a,b)=>a.m-b.m);
-  const cats=[['💼 직업·합격','career'],['💰 재물','money'],['💘 연애·인연','love'],['🩺 건강','health'],['📚 학업·자격증','study']];
+  const cats=[['💼 직업·합격','career'],['💰 재물','money'],['💘 연애·인연','love'],['💪 건강','health'],['📚 학업·자격증','study']];
   const bar=(l,v)=>`<div class="comp-row"><b>${l}</b><div class="bar-track"><div class="fill" style="width:${v}%"></div></div><span style="font-weight:800;text-align:right">${v}</span></div>`;
   const note=relNote(Y.rel,'올해');
   const sel=F.months.findIndex(o=>o.now);
   return `
-  <h2 class="sec-title">📅 ${Y.ty} ${yName}(${STEM_H[Y.stem]}${BR_H[Y.branch]}年) 연간 운세</h2>
+  <h2 class="sec-title" id="sec-year">📅 ${Y.ty} ${yName}(${STEM_H[Y.stem]}${BR_H[Y.branch]}年) 연간 운세</h2>
   <p class="sec-sub">${EL_ADJ[STEM_EL[Y.stem]]} ${ANIMAL[Y.branch]}의 해 · 상반기 ${STEM_H[Y.stem]}(${Y.gs}) / 하반기 ${BR_H[Y.branch]}(${Y.gb})</p>
   <section class="card year">
     <div class="gauge"><div class="ring" style="--p:${Y.score}" role="img" aria-label="연간 총운 ${Y.score}점"><div>${Y.score}</div></div>
@@ -876,7 +1026,7 @@ function fortuneHTML(R){
     <div class="runner"><b>🧯 조심할 달</b><span>${worst.map(o=>`${o.m}월`).join(' · ')}</span></div>
   </section>
 
-  <h2 class="sec-title">🗓️ 월간 운세</h2>
+  <h2 class="sec-title" id="sec-month">🗓️ 월간 운세</h2>
   <p class="sec-sub">달을 누르면 상세 운세와 행운의 날이 나옵니다. 월의 기운은 절기(절입일) 기준으로 바뀝니다.</p>
   <section class="card">
     <div class="mchart" role="tablist" aria-label="월 선택">${F.months.map((o,i)=>`<button type="button" role="tab" class="mbar${o.now?' now':''}" data-i="${i}" aria-selected="${i===sel}" aria-label="${o.y}년 ${o.m}월 ${o.score}점"><span class="v">${o.score}</span><i style="height:${Math.max(8,(o.score-30)*1.4)}px"></i><span class="l">${o.now?'이번달':(o.y!==Y.ty?`${String(o.y).slice(2)}.`:'')+o.m+'월'}</span></button>`).join('')}</div>
@@ -889,7 +1039,7 @@ function monthDetailHTML(R,o){
   const k=mod(o.branch-2,12);
   const L=dayLuck(R,o.y,o.m);
   const note=relNote(o.rel,'이달');
-  const mini=[['💼','직업',o.career],['💰','재물',o.money],['💘','연애',o.love],['🩺','건강',o.health]];
+  const mini=[['💼','직업',o.career],['💰','재물',o.money],['💘','연애',o.love],['💪','건강',o.health]];
   return `<div class="mhead"><div><small>${o.y}년 ${o.m}월${o.now?' · 이번 달':''}</small><h3>${STEM_H[o.stem]}${BR_H[o.branch]}월 · ${GOD[o.gb].kw}</h3><small>${o.m}월 ${st}일 ${TERM_NAME[k].split('(')[0]}부터 이 달의 기운</small></div><div class="mscore">${o.score}<small>점</small></div></div>
   <div class="mini">${mini.map(([e,l,v])=>`<div><span aria-hidden="true">${e}</span>${l}<b>${v}</b></div>`).join('')}</div>
   <p style="font-size:14.5px;margin-top:12px">${GOD[o.gb].month} ${o.gs!==o.gb?`겉으로는 ${o.gs}의 기운이 더해져 ${GOD[o.gs].kw.split(/[과와] /)[0]}의 흐름도 함께 옵니다.`:''}</p>
@@ -961,12 +1111,13 @@ function render(R){
   R.tops=tops;
 
   $('#result').innerHTML=`
+  <nav class="qnav" aria-label="리포트 바로가기"><a href="#sec-pillar">📜 원국</a><a href="#sec-cross">🔮 크로스</a><a href="#sec-year">📅 올해 운세</a><a href="#sec-month">🗓️ 월간</a><a href="#sec-series">✨ 꼭맞는 18</a><a href="#compat" class="hot">💞 궁합 보기</a></nav>
   <section class="card persona"><span class="tag">${STEM_H[R.dmStem]}${STEM_K[R.dmStem]}일간 × ${R.mbti}</span>
     <div class="avatar" role="img" aria-label="${dmImg}">${DM_EMOJI[R.dmStem]}</div>
     <h2>${nm}<br>${persona}</h2>
     <div class="badges"><span>${ctName}</span><span>일치도 ${R.match}%</span><span>용신 ${EL_EMOJI[R.yong]} ${R.yong}</span></div></section>
 
-  <h2 class="sec-title">📜 사주 원국 여덟 글자</h2>
+  <h2 class="sec-title" id="sec-pillar">📜 사주 원국 여덟 글자</h2>
   <p class="sec-sub">'일주'의 윗글자가 나 자신(일간)입니다.</p>
   <section class="card"><div class="pillars">${pill}</div>
     <dl class="kv" style="margin-top:16px">
@@ -980,7 +1131,7 @@ function render(R){
     ${R.warn?`<div class="warn">⚠️ ${R.warn}</div>`:''}
   </section>
 
-  <h2 class="sec-title">🔮 사주 × MBTI 크로스 분석</h2>
+  <h2 class="sec-title" id="sec-cross">🔮 사주 × MBTI 크로스 분석</h2>
   <p class="sec-sub">타고난 기운(사주)과 지금 쓰고 있는 성격(MBTI)을 같은 오행 축에 겹쳤습니다.</p>
   <section class="card">
     <div class="gauge"><div class="ring" style="--p:${R.match}" role="img" aria-label="일치도 ${R.match}퍼센트"><div>${R.match}%</div></div><div><b style="font-size:18px">${ctName}</b><br><span style="font-size:13.5px;color:var(--ink-500)">사주 주도 기운 ${EL_EMOJI[R.dom]} ${R.dom} · MBTI 주도 기운 ${EL_EMOJI[R.mDom]} ${R.mDom}</span></div></div>
@@ -991,11 +1142,11 @@ function render(R){
 
   ${fortuneHTML(R)}
 
-  <h2 class="sec-title">✨ 나에게 꼭맞는 시리즈</h2>
+  <h2 class="sec-title" id="sec-series">✨ 나에게 꼭맞는 시리즈</h2>
   <p class="sec-sub">BEST 아래 태그는 그 결과가 나온 근거입니다.</p>
   <div class="grid">${cards}</div>
 
-  <div class="actions"><button type="button" id="copy" class="primary">📋 결과 요약 복사</button><button type="button" id="again">↺ 다시 입력</button></div>`;
+  <div class="actions"><button type="button" id="copy" class="primary">📤 결과 공유하기</button><button type="button" id="again">↺ 다시 입력</button></div>`;
   $('#result').style.display='block';
   wireMonthly(R);
   $('#copy').onclick=()=>copySummary(R);
@@ -1015,7 +1166,18 @@ ${R.fortune.Y.ty}년 운세 ${R.fortune.Y.score}점 · ${GOD[R.fortune.Y.gs].kw}
 음식 ${t.food} / 운동 ${t.sport}
 이상형 MBTI ${MBTI_MATCH[R.mbti].join('·')}
 — 온갖취업문제연구소`;
-  navigator.clipboard.writeText(txt).then(()=>toast('요약을 복사했어요'),()=>toast('복사 권한이 없어 실패했어요'));
+  const url=location.href.split('#')[0];
+  if(navigator.share&&url.startsWith('http')){
+    navigator.share({title:'사주×MBTI 리포트',text:txt,url}).catch(e=>{if(e.name!=='AbortError')copyText(txt+'\n'+url)});
+    return;
+  }
+  copyText(url.startsWith('http')?txt+'\n'+url:txt);
+}
+function copyText(txt){
+  const done=()=>toast('요약을 복사했어요. 카톡에 붙여넣어 보세요');
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():toast('복사가 막혀 있어요. 화면을 캡처해 공유해 주세요')};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,legacy);else legacy();
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
 
@@ -1024,34 +1186,54 @@ const HOUR_OPTS=['子시 · 자시 (00:00~01:29)','丑시 · 축시 (01:30~03:29
 const THIS_YEAR=new Date().getFullYear();
 
 function personFields(p,partner){
-  const yrs=[];for(let y=THIS_YEAR;y>=1930;y--)yrs.push(`<option value="${y}"${y===(partner?1996:1995)?' selected':''}>${y}년</option>`);
-  const ms=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}월</option>`).join('');
-  const ds=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}일</option>`).join('');
-  const seg=(name,vals)=>`<div class="seg">${vals.map(([v,t],i)=>`<label><input type="radio" name="${p}${name}" value="${v}"${i===0?' checked':''}><span>${t}</span></label>`).join('')}</div>`;
+  const yrs=['<option value="">연도</option>'];for(let y=THIS_YEAR;y>=1930;y--)yrs.push(`<option value="${y}">${y}년</option>`);
+  const ms='<option value="">월</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}월</option>`).join('');
+  const ds='<option value="">일</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}일</option>`).join('');
+  const seg=(name,vals,pre=true)=>`<div class="seg">${vals.map(([v,t],i)=>`<label><input type="radio" name="${p}${name}" value="${v}"${pre&&i===0?' checked':''}><span>${t}</span></label>`).join('')}</div>`;
   const mb=[['E 외향','I 내향'],['N 직관','S 감각'],['T 사고','F 감정'],['J 판단','P 인식']];
   return `
   <div class="field"><label for="${p}name">이름 (닉네임 가능)</label><input id="${p}name" maxlength="12" autocomplete="off" placeholder="${partner?'예: 서연':'예: 카리나'}"></div>
   ${partner?`<div class="field"><label for="${p}rel">나와의 관계</label><select id="${p}rel">${REL.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`:''}
   <div class="field"><label>생년월일</label>
     <div style="margin-bottom:8px">${seg('cal',[['S','☀️ 양력'],['L','🌙 음력']])}</div>
-    <div class="ymd"><select id="${p}yy" aria-label="태어난 해">${yrs.join('')}</select><select id="${p}mm" aria-label="태어난 달">${ms}</select><select id="${p}dd" aria-label="태어난 날">${ds}</select></div>
+    <div class="ymd"><select id="${p}yy" aria-label="태어난 해" class="empty">${yrs.join('')}</select><select id="${p}mm" aria-label="태어난 달" class="empty">${ms}</select><select id="${p}dd" aria-label="태어난 날" class="empty">${ds}</select></div>
     <label class="check" id="${p}leapWrap" hidden><input type="checkbox" id="${p}leap">윤달이에요</label>
+    <p class="date-prev" id="${p}datePrev" aria-live="polite"></p>
   </div>
   <div class="field"><label for="${p}hour">태어난 시간</label>
     <select id="${p}hour"><option value="-1">모름 (시주 제외하고 분석)</option>${HOUR_OPTS.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select>
     <details class="exact"><summary>⏱️ 분 단위 정확한 시각을 알아요</summary><input type="time" id="${p}time" aria-label="정확한 출생 시각"></details>
     <p class="hint">시각은 당시 시계 기준으로 넣으면 서머타임·표준시 차이는 자동 보정됩니다.</p>
   </div>
-  <div class="field"><label>성별</label>${seg('g',[['M','남성'],['F','여성']])}</div>
-  <div class="field"><label>MBTI</label>
-    <div class="mbti-grid" id="${p}mbtiGrid">${mb.map((pair,i)=>`<div class="seg">${pair.map((t,j)=>`<label><input type="radio" name="${p}m${i}" value="${t[0]}"${j===0?' checked':''}><span>${t}</span></label>`).join('')}</div>`).join('')}</div>
+  <div class="field"><label>성별</label>${seg('g',[['M','남성'],['F','여성']],false)}</div>
+  <div class="field"><label>MBTI <small style="font-weight:600;color:var(--ink-500)">— 네 줄에서 하나씩</small></label>
+    <div class="mbti-grid" id="${p}mbtiGrid">${mb.map((pair,i)=>`<div class="seg">${pair.map((t,j)=>`<label><input type="radio" name="${p}m${i}" value="${t[0]}"><span>${t}</span></label>`).join('')}</div>`).join('')}</div>
     ${partner?`<label class="check"><input type="checkbox" id="${p}nombti">MBTI를 몰라요 (사주로만 궁합 보기)</label>`:''}
   </div>`;
 }
 
+function previewDate(p){
+  const out=$(`#${p}datePrev`),cal=document.querySelector(`input[name=${p}cal]:checked`).value;
+  const y=+$(`#${p}yy`).value,m=+$(`#${p}mm`).value,d=+$(`#${p}dd`).value,leap=cal==='L'&&$(`#${p}leap`).checked;
+  ['yy','mm','dd'].forEach(k=>$(`#${p}${k}`).classList.toggle('empty',!$(`#${p}${k}`).value));
+  out.classList.remove('bad');
+  if(!y||!m||!d){out.textContent=cal==='L'?'🌙 음력 날짜를 고르면 양력으로 바꿔 보여드려요':'';return}
+  if(cal==='L'){
+    const s=lunarToSolar(y,m,d,leap);
+    if(s){out.textContent=`✅ 양력으로는 ${s.y}년 ${s.m}월 ${s.d}일이에요`;return}
+    const yl=LUN[y-LUN_Y0]&15;
+    out.classList.add('bad');
+    out.textContent=leap&&yl!==m?(yl?`⚠️ ${y}년의 윤달은 ${yl}월이에요`:`⚠️ ${y}년에는 윤달이 없어요`):`⚠️ 음력 ${leap?'윤':''}${m}월은 29일까지예요`;
+    return;
+  }
+  if(d>daysIn(y,m)){out.classList.add('bad');out.textContent=`⚠️ ${y}년 ${m}월은 ${daysIn(y,m)}일까지 있어요`;return}
+  const L=toLunar(y,m,d);
+  out.textContent=L?`음력으로는 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일이에요`:'';
+}
 function wireFields(p){
-  const sync=()=>{$(`#${p}leapWrap`).hidden=document.querySelector(`input[name=${p}cal]:checked`).value!=='L'};
+  const sync=()=>{$(`#${p}leapWrap`).hidden=document.querySelector(`input[name=${p}cal]:checked`).value!=='L';previewDate(p)};
   document.querySelectorAll(`input[name=${p}cal]`).forEach(r=>r.addEventListener('change',sync));
+  ['yy','mm','dd','leap'].forEach(k=>$(`#${p}${k}`).addEventListener('change',()=>previewDate(p)));
   const nm=$(`#${p}nombti`);
   if(nm)nm.addEventListener('change',()=>{$(`#${p}mbtiGrid`).style.opacity=nm.checked ? .35 : 1;$(`#${p}mbtiGrid`).querySelectorAll('input').forEach(i=>i.disabled=nm.checked)});
   sync();
@@ -1059,13 +1241,21 @@ function wireFields(p){
 
 function readPerson(p){
   const val=s=>$(`#${p}${s}`).value;
-  const radio=n=>document.querySelector(`input[name=${p}${n}]:checked`).value;
+  const radio=n=>(document.querySelector(`input[name=${p}${n}]:checked`)||{}).value;
   const cal=radio('cal'),y=+val('yy'),m=+val('mm'),d=+val('dd'),leap=cal==='L'&&$(`#${p}leap`).checked;
+  if(!y||!m||!d)return {error:'생년월일의 연도·월·일을 모두 골라 주세요.',focus:!y?'yy':!m?'mm':'dd'};
+  if(!radio('g'))return {error:'성별을 골라 주세요.'};
+  const noMb=$(`#${p}nombti`)&&$(`#${p}nombti`).checked;
+  const miss=noMb?-1:[0,1,2,3].findIndex(i=>!radio('m'+i));
+  if(miss>=0)return {error:`MBTI ${['E/I','N/S','T/F','J/P'][miss]} 줄을 골라 주세요.${$(`#${p}nombti`)?' 모르면 아래 "MBTI를 몰라요"를 체크하세요.':''}`};
   let sol;
   if(cal==='L'){
-    if(!dangiFmt())return {error:'이 브라우저는 음력 변환을 지원하지 않아요. 양력으로 입력해 주세요.'};
     sol=lunarToSolar(y,m,d,leap);
-    if(!sol)return {error:`음력 ${y}년 ${leap?'윤':''}${m}월 ${d}일은 달력에 없는 날짜예요. 윤달 여부와 30일 여부를 확인해 주세요.`};
+    if(!sol){
+      const yl=LUN[y-LUN_Y0]&15;
+      if(leap&&yl!==m)return {error:yl?`음력 ${y}년의 윤달은 ${yl}월이에요. 윤${m}월은 없으니 '윤달이에요' 체크를 확인해 주세요.`:`음력 ${y}년에는 윤달이 없어요. '윤달이에요' 체크를 해제해 주세요.`};
+      return {error:`음력 ${y}년 ${leap?'윤':''}${m}월은 29일까지 있는 달이에요. 날짜를 다시 확인해 주세요.`};
+    }
   }else{
     if(d>daysIn(y,m))return {error:`${y}년 ${m}월은 ${daysIn(y,m)}일까지 있어요.`};
     sol={y,m,d};
@@ -1087,7 +1277,8 @@ function dateLine(R){
   return R.lun?`${s} (음력 ${R.lun.y}.${R.lun.leap?'윤':''}${R.lun.m}.${R.lun.d})`:s;
 }
 
-function showErr(form,msg){
+function showErr(form,msg,focus){
+  if(focus)$(`#${form.id==='f'?'a':'p'}${focus}`).focus({preventScroll:true});
   let e=form.querySelector('.err');
   if(!e){e=document.createElement('p');e.className='err';e.setAttribute('role','alert');form.prepend(e)}
   e.textContent=msg;e.scrollIntoView({behavior:'smooth',block:'center'});
@@ -1232,7 +1423,7 @@ wireFields('a');wireFields('p');
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
   const inp=readPerson('a');
-  if(inp.error){showErr($('#f'),inp.error);return}
+  if(inp.error){showErr($('#f'),inp.error,inp.focus);return}
   clearErr($('#f'));
   try{localStorage.setItem('sajuMbti2',JSON.stringify({name:inp.name,cal:inp.cal,leap:inp.leap,y:inp.inY,m:inp.inM,d:inp.inD,hour:inp.hourSel,time:inp.time,gender:inp.gender,mbti:inp.mbti}))}catch(err){}
   ME=analyze(inp);
@@ -1243,7 +1434,7 @@ $('#f').addEventListener('submit',e=>{
 $('#pf').addEventListener('submit',e=>{
   e.preventDefault();
   const inp=readPerson('p');
-  if(inp.error){showErr($('#pf'),inp.error);return}
+  if(inp.error){showErr($('#pf'),inp.error,inp.focus);return}
   clearErr($('#pf'));
   renderCompat(ME,analyze(inp));
 });
@@ -1257,7 +1448,7 @@ if(saved){
   document.querySelector(`input[name=acal][value=${saved.cal}]`).checked=true;
   document.querySelector(`input[name=ag][value=${saved.gender}]`).checked=true;
   [...saved.mbti].forEach((c,i)=>document.querySelector(`input[name=am${i}][value=${c}]`).checked=true);
-  wireFields('a');
+  $('#aleapWrap').hidden=saved.cal!=='L';previewDate('a');
 }
 </script>
 </body>
