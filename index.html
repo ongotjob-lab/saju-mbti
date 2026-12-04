@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <title>사주×MBTI 나에게 꼭맞는 리포트 | 온갖취업문제연구소</title>
 <!-- 폰트 CDN이 느리거나 막혀도 화면이 먼저 뜨도록 비차단 로드 -->
+<link rel="alternate" hreflang="en" href="?lang=en">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
@@ -14,7 +15,7 @@ window.addEventListener('error',function(){
   var d=document.createElement('div');d.id='jsFail';
   d.setAttribute('role','alert');
   d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#1d1838;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.5';
-  d.textContent='이 브라우저에서 일부 기능이 동작하지 않았어요. 크롬·사파리·삼성인터넷을 최신 버전으로 업데이트하거나, 카카오톡이라면 우측 상단 메뉴의 "다른 브라우저로 열기"를 눌러 주세요.';
+  d.textContent=/[?&]lang=en/.test(location.search)?'Some features did not work in this browser. Please update Chrome or Safari, or open this page in your default browser instead of an in-app browser.':'이 브라우저에서 일부 기능이 동작하지 않았어요. 크롬·사파리·삼성인터넷을 최신 버전으로 업데이트하거나, 카카오톡이라면 우측 상단 메뉴의 "다른 브라우저로 열기"를 눌러 주세요.';
   (document.body||document.documentElement).appendChild(d);
 });
 </script>
@@ -205,6 +206,13 @@ details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--
 .note{font-size:12px;color:var(--ink-500);margin-top:20px;text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink-900);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.lang-bar{display:flex;justify-content:flex-end;margin:-10px -8px 0}
+.lang-sw{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:var(--paper);font-weight:800;font-size:13.5px;text-decoration:none}
+.mbti-grid .seg span{flex-direction:column;line-height:1.15}
+.seg span small{display:block;font-size:11px;font-weight:600;opacity:.8}
+html[lang=en] .bar-row{grid-template-columns:78px 1fr 64px}
+html[lang=en] .comp-row{grid-template-columns:120px 1fr 40px}
+html[lang=en] h1{font-size:25px}
 @media (min-width:640px){
   h1{font-size:34px}
   .diff{grid-template-columns:repeat(3,1fr)}
@@ -215,10 +223,11 @@ details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--
 </style>
 </head>
 <body>
-<noscript><p style="padding:16px;background:#fff0f3;color:#b4234a;font-weight:700">자바스크립트가 꺼져 있어 사주를 계산할 수 없어요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<noscript><p style="padding:16px;background:#fff0f3;color:#b4234a;font-weight:700">자바스크립트가 꺼져 있어 사주를 계산할 수 없어요. 브라우저 설정에서 자바스크립트를 켜 주세요. / Please turn on JavaScript.</p></noscript>
 <div class="wrap">
 
 <header class="hero">
+  <div class="lang-bar"><a class="lang-sw" href="?lang=en" hreflang="en" lang="en">🌐 English</a></div>
   <svg class="hero-art" viewBox="0 0 340 170" role="img" aria-labelledby="artT">
     <title id="artT">목·화·토·금·수 다섯 기운이 MBTI 달을 둘러싼 일러스트</title>
     <g fill="#fff">
@@ -275,6 +284,7 @@ details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--
 <div class="toast" id="toast"></div>
 
 <script>
+const EN=/[?&]lang=en(&|$)/.test(location.search);
 const STEM_H='甲乙丙丁戊己庚辛壬癸', STEM_K='갑을병정무기경신임계';
 const BR_H='子丑寅卯辰巳午未申酉戌亥', BR_K='자축인묘진사오미신유술해';
 const STEM_EL='목목화화토토금금수수';
@@ -1218,10 +1228,10 @@ function calcSaju(inp){
   const {y,m,d}=inp;
   const known=inp.clockMin!=null;
   const clock=known?inp.clockMin:720;
-  const dst=inDST(y,m,d)?60:0;
-  const std=inUTC830(y,m,d)?510:540;
+  const dst=inp.tz?0:(inDST(y,m,d)?60:0);
+  const std=inp.tz?tzOffset(inp.tz,y,m,d,clock):(inUTC830(y,m,d)?510:540);
   const utcMin=clock-dst-std;
-  const solarMin=utcMin+510; // 동경 127.5° 기준 평균태양시
+  const solarMin=utcMin+(inp.tz?Math.round(inp.lng*4):510); // 평균태양시: 한국은 동경 127.5° 기준, 해외는 출생지 경도
   const J0=jdn(y,m,d);
   const lonAt=min=>sunLon(J0-0.5+min/1440);
   const lon=lonAt(utcMin);
@@ -1237,6 +1247,17 @@ function calcSaju(inp){
   if(known){const hb=Math.floor(mod(solarMin+60,1440)/120);hour=[mod((ds%5)*2+hb,10),hb]}
 
   const notes=[];
+  if(EN){
+    const off=x=>`${x<0?'−':'+'}${String(Math.floor(Math.abs(x)/60)).padStart(2,'0')}:${String(Math.abs(x)%60).padStart(2,'0')}`;
+    const sg=x=>`${x<0?'−':'+'}${Math.abs(x)} min`;
+    notes.push(`Solar term: after ${TERM_EN[k]} → ${BR_H[mb]} (${ANIMAL_EN[mb]}) month · sun longitude ${lon.toFixed(2)}°`);
+    if(known){
+      notes.push(inp.tz?`Time: UTC${off(std)} at birth → local solar time ${sg(solarMin-clock)}`
+        :`Time: ${dst?'Korean daylight saving −60 min, ':''}${std===510?'then-standard UTC+08:30 → no correction':'Korea Standard Time → local solar time −30 min'}`);
+      if(dayOffset===1)notes.push('Born after 23:00 solar time → counted as the next day\'s Day pillar');
+      if(dayOffset===-1)notes.push('In local solar time this was the previous evening → previous day\'s Day pillar');
+    }
+  }else{
   notes.push(`절기 기준: ${TERM_NAME[k]} 이후 → ${BR_H[mb]}월 (태양 황경 ${lon.toFixed(2)}°)`);
   if(known){
     const corr=[];
@@ -1245,13 +1266,14 @@ function calcSaju(inp){
     notes.push(`시간 보정: ${corr.join(', ')}`);
     if(dayOffset===1)notes.push('자시(23시 이후) 출생 → 다음 날 일주로 계산');
   }
+  }
   let warn='';
   if(!known){
     const k0=Math.floor(mod(lonAt(0-dst-std)-315,360)/30),k1=Math.floor(mod(lonAt(1440-dst-std)-315,360)/30);
-    if(k0!==k1)warn=`이날은 ${TERM_NAME[k1]} 절입일이라 태어난 시각에 따라 월주가 바뀝니다. 정확한 시간을 넣으면 확정됩니다.`;
+    if(k0!==k1)warn=EN?`A solar term (${TERM_EN[k1]}) begins on this day, so your month pillar depends on your birth time. Add your time of birth to confirm it.`:`이날은 ${TERM_NAME[k1]} 절입일이라 태어난 시각에 따라 월주가 바뀝니다. 정확한 시간을 넣으면 확정됩니다.`;
   }else{
     const gap=Math.min(mod(lon-315,30),30-mod(lon-315,30));
-    if(gap<0.05)warn='절입 시각과 1시간 이내로 붙어 있어 월주 판단이 아주 민감합니다. 출생 기록의 분 단위 시각을 확인해 보세요.';
+    if(gap<0.05)warn=EN?'Your birth time is within an hour of a solar-term change, so the month pillar is very sensitive. Double-check the exact minute on your birth record.':'절입 시각과 1시간 이내로 붙어 있어 월주 판단이 아주 민감합니다. 출생 기록의 분 단위 시각을 확인해 보세요.';
   }
   return {P:{year:[ys,yb],month:[ms,mb],day:[ds,db],hour},notes,warn,lon};
 }
@@ -1312,15 +1334,15 @@ function scoreItem(it,R,key){
   {
     const [n,els,ml,gs]=it;let s=0;const why=[];
     for(const e of els){
-      if(e===R.yong){s+=2.2;why.push(`용신 ${e} 보완`)}
-      if(e===R.dmEl){s+=1.4;why.push(`일간 ${e} 공명`)}
-      if(e===R.lack&&e!==R.yong){s+=1;why.push(`부족한 ${e} 채움`)}
+      if(e===R.yong){s+=2.2;why.push(EN?`Balances with ${EL_EN[e]}`:`용신 ${e} 보완`)}
+      if(e===R.dmEl){s+=1.4;why.push(EN?`Resonates with your ${EL_EN[e]}`:`일간 ${e} 공명`)}
+      if(e===R.lack&&e!==R.yong){s+=1;why.push(EN?`Fills missing ${EL_EN[e]}`:`부족한 ${e} 채움`)}
       if(e===R.mDom){s+=.8}
     }
     const hit=[...ml].filter(c=>R.mbti.includes(c));
     // 글자 수로 나눠 MBTI 최대 가점을 1.8로 통일: 4글자로 적힌 항목이 매번 상위를 독식하던 쏠림 방지
     s+=hit.length*1.8/(ml.length||1);if(hit.length)why.push(`MBTI ${hit.join('·')}`);
-    for(const g of gs)if(R.topGroups.includes(g)){s+=1;why.push(GROUP_NAME[g]);break}
+    for(const g of gs)if(R.topGroups.includes(g)){s+=1;why.push((EN?GROUP_EN:GROUP_NAME)[g]);break}
     // 연예인은 238명이라 비슷한 성향끼리 자리를 뺏어 한 번도 안 뽑히는 인물이 생김 → 무작위 폭을 넓힘
     s+=hash(R.seed+key+n)*(key==='celeb'?1.3:.7);
     return {it,s,why:[...new Set(why)]};
@@ -1347,8 +1369,10 @@ function topBlock(pic,name,desc,chips){
 const DATA_ASOF='2026년 12월',CORP_KEYS=['public','private'];
 function recCard(no,title,top3,key){
   const [a,b,c]=top3;
-  const body=topBlock(a.it[5]||CAT[key][0],a.it[0],a.it[4],a.why)
-   +[b,c].map(x=>`<div class="runner"><b>${x.it[5]?`<span class="em" aria-hidden="true">${x.it[5]}</span>`:''}${x.it[0]}</b><span>${x.it[4]}</span></div>`).join('');
+  const [an_,ad_]=tr(key,a.it);
+  const body=topBlock(a.it[5]||CAT[key][0],an_,ad_,a.why)
+   +[b,c].map(x=>{const [n,d]=tr(key,x.it);return `<div class="runner"><b>${x.it[5]?`<span class="em" aria-hidden="true">${x.it[5]}</span>`:''}${n}</b><span>${d}</span></div>`}).join('');
+  if(EN)return cardShell(no,title,key,body+(['celeb','star'].includes(key)?`<p class="asof">Picked from ${(EN_POOL[key]||DATA[key]).length} people · a just-for-fun match based on public image</p>`:''));
   const asof=CORP_KEYS.includes(key)?`<p class="asof">${DATA[key].length}곳 중에서 골랐어요 · 기업 목록 기준 ${DATA_ASOF}</p>`
    :['celeb','star'].includes(key)?`<p class="asof">${DATA[key].length}명 중에서 골랐어요 · 공개된 활동 이미지 기준의 재미용 매칭이에요</p>`:'';
   return cardShell(no,title,key,body+asof);
@@ -1462,7 +1486,8 @@ function dayLuck(R,y,m){
     if(STEM_EL[s]===R.yong)v+=2;if(BR_EL[b]===R.yong)v+=1;if(STEM_EL[s]===gi)v-=1;
     if(YUK[db]===b)v+=2;else if(db!==b&&SAM.some(g=>g.includes(db)&&g.includes(b)))v+=1;
     if(Math.abs(db-b)===6)v-=4;
-    out.push({d,v,label:`${m}/${d}(${WEEK[new Date(y,m-1,d).getDay()]}) ${STEM_H[s]}${BR_H[b]}`});
+    const wd=new Date(y,m-1,d).getDay();
+    out.push({d,v,label:EN?`${MONTH_EN[m-1]} ${d} (${WEEK_EN[wd]}) ${STEM_H[s]}${BR_H[b]}`:`${m}/${d}(${WEEK[wd]}) ${STEM_H[s]}${BR_H[b]}`});
   }
   const good=[...out].sort((a,b)=>b.v-a.v||a.d-b.d).slice(0,3).sort((a,b)=>a.d-b.d);
   const bad=out.filter(x=>x.v<0).sort((a,b)=>a.v-b.v||a.d-b.d).slice(0,2).sort((a,b)=>a.d-b.d);
@@ -1540,7 +1565,7 @@ function wireMonthly(R){
   const btns=[...document.querySelectorAll('.mbar')];
   const show=i=>{
     btns.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));
-    $('#monthDetail').innerHTML=monthDetailHTML(R,R.fortune.months[i]);
+    $('#monthDetail').innerHTML=(EN?monthDetailEN:monthDetailHTML)(R,R.fortune.months[i]);
   };
   btns.forEach((b,i)=>b.onclick=()=>show(i));
   const cur=Math.max(0,R.fortune.months.findIndex(o=>o.now));
@@ -1549,6 +1574,7 @@ function wireMonthly(R){
 }
 
 function render(R){
+  if(EN)return renderEN(R);
   const PK=[['시주','hour'],['일주','day'],['월주','month'],['년주','year']];
   const ch=(h,k,e)=>`<div class="ch" style="background:${EL_SOFT[e]};color:${EL_COLOR[e]}"><b>${h}</b><small>${k} · ${EL_EMOJI[e]}${e}</small></div>`;
   const pill=PK.map(([lbl,k])=>{
@@ -1662,9 +1688,9 @@ ${R.fortune.Y.ty}년 운세 ${R.fortune.Y.score}점 · ${GOD[R.fortune.Y.gs].kw}
   copyText(url.startsWith('http')?txt+'\n'+url:txt);
 }
 function copyText(txt){
-  const done=()=>toast('요약을 복사했어요. 카톡에 붙여넣어 보세요');
+  const done=()=>toast(EN?'Copied! Paste it anywhere to share':'요약을 복사했어요. 카톡에 붙여넣어 보세요');
   const legacy=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():toast('복사가 막혀 있어요. 화면을 캡처해 공유해 주세요')};
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():toast(EN?'Copy is blocked. Please share a screenshot instead':'복사가 막혀 있어요. 화면을 캡처해 공유해 주세요')};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,legacy);else legacy();
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
@@ -1778,29 +1804,31 @@ const HAP={0:5,5:0,1:6,6:1,2:7,7:2,3:8,8:3,4:9,9:4};
 const YUK={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
 const SAM=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
 function stemRel(a,b){
-  if(HAP[a]===b)return[100,'천간합','일간끼리 합(合)이 들어 처음부터 묘하게 끌리는 사이'];
+  if(HAP[a]===b)return[100,EN?'Stem Harmony':'천간합',EN?'Your Day Masters are in harmony: a mysterious pull from the very start':'일간끼리 합(合)이 들어 처음부터 묘하게 끌리는 사이'];
   const ea=STEM_EL[a],eb=STEM_EL[b];
-  if(GEN[ea]===eb||GEN[eb]===ea)return[86,'상생','한쪽이 다른 쪽을 자연스럽게 밀어주고 키워주는 사이'];
-  if(ea===eb)return[72,'같은 기운','생각의 결이 비슷해 말이 잘 통하지만, 고집이 부딪히면 둘 다 안 물러섬'];
-  return[56,'상극','서로에게 자극이 되는 사이. 성장엔 좋지만 말투 하나가 상처가 되기 쉬움'];
+  if(GEN[ea]===eb||GEN[eb]===ea)return[86,EN?'Supportive':'상생',EN?'One naturally lifts up and grows the other':'한쪽이 다른 쪽을 자연스럽게 밀어주고 키워주는 사이'];
+  if(ea===eb)return[72,EN?'Same Element':'같은 기운',EN?'You think alike and talk easily, but when stubbornness clashes, neither backs down':'생각의 결이 비슷해 말이 잘 통하지만, 고집이 부딪히면 둘 다 안 물러섬'];
+  return[56,EN?'Challenging':'상극',EN?'You push each other: great for growth, but one sharp tone can hurt':'서로에게 자극이 되는 사이. 성장엔 좋지만 말투 하나가 상처가 되기 쉬움'];
 }
 function branchRel(a,b,what){
-  if(YUK[a]===b)return[100,'육합',`${what}이 육합(六合). 함께 있으면 편안하고 손발이 잘 맞음`];
-  if(a!==b&&SAM.some(g=>g.includes(a)&&g.includes(b)))return[90,'삼합',`${what}이 삼합(三合). 같은 목표를 향해 뭉치는 힘이 큼`];
-  if(a===b)return[74,'같은 지지',`${what}이 같아 생활 리듬과 취향이 닮음`];
-  if(Math.abs(a-b)===6)return[42,'충',`${what}이 충(沖). 생활 습관과 타이밍에서 부딪히기 쉬움`];
-  return[66,'무난','특별한 충돌도 끌림도 없는 무난한 관계'];
+  if(YUK[a]===b)return EN?[100,'Six Harmony',`${what} form a Six Harmony: comfortable together and in sync`]:[100,'육합',`${what}이 육합(六合). 함께 있으면 편안하고 손발이 잘 맞음`];
+  if(a!==b&&SAM.some(g=>g.includes(a)&&g.includes(b)))return EN?[90,'Triple Harmony',`${what} form a Triple Harmony: strong power to unite toward one goal`]:[90,'삼합',`${what}이 삼합(三合). 같은 목표를 향해 뭉치는 힘이 큼`];
+  if(a===b)return EN?[74,'Same Branch',`${what} match: similar daily rhythm and taste`]:[74,'같은 지지',`${what}이 같아 생활 리듬과 취향이 닮음`];
+  if(Math.abs(a-b)===6)return EN?[42,'Clash',`${what} clash: easy to bump heads on habits and timing`]:[42,'충',`${what}이 충(沖). 생활 습관과 타이밍에서 부딪히기 쉬움`];
+  return EN?[66,'Neutral','A smooth relationship with no special clash or pull']:[66,'무난','특별한 충돌도 끌림도 없는 무난한 관계'];
 }
 function mbtiRel(a,b){
   if(!a||!b)return null;
-  if(MBTI_MATCH[a].includes(b)||MBTI_MATCH[b].includes(a))return[96,'찰떡 조합',`${a}와 ${b}는 서로의 빈칸을 채우는 대표 궁합`];
+  if(MBTI_MATCH[a].includes(b)||MBTI_MATCH[b].includes(a))return EN?[96,'Perfect Match',`${a} and ${b} fill each other's gaps, a classic pairing`]:[96,'찰떡 조합',`${a}와 ${b}는 서로의 빈칸을 채우는 대표 궁합`];
   const s=55+(a[1]===b[1]?18:0)+(a[0]!==b[0]?10:4)+(a[2]===b[2]?8:5)+(a[3]!==b[3]?6:4);
+  if(EN)return[s,a===b?'Mirror':(a[1]===b[1]?'Talkative':'Complementary'),a[1]===b[1]?'You share interests and a way of talking (N/S), so conversation flows':'One sees facts (S), one sees possibilities (N). Match how you explain things'];
   const t=a[1]===b[1]?'관심사와 대화 방식(N/S)이 같아 이야기가 잘 통함':'한 명은 사실(S), 한 명은 가능성(N)을 보는 사이. 설명 방식을 맞춰야 함';
   return[s,a===b?'거울형':(a[1]===b[1]?'대화형':'보완형'),t];
 }
 function elemRel(A,B){
   const fill=B.sPct[A.yong]+A.sPct[B.yong];
   const sc=Math.round(Math.max(40,Math.min(100,45+fill*110)));
+  if(EN){const [a,b]=[EL_EN[A.yong],EL_EN[B.yong]];return[sc,fill>=.4?'Mutual Balance':fill>=.2?'Partial Balance':'Independent',fill>=.4?`You fill each other's missing energy (${a} · ${b}). Being together feels like recharging`:fill>=.2?'One partly fills the energy the other is missing':a===b?`You both need ${a} energy, and neither has much of it, so respect each other's recharge time`:`You each need energy (${a} · ${b}) the other has little of, so respect each other's recharge time`]}
   const txt=fill>=.4?`서로에게 부족한 기운(${A.yong}·${B.yong})을 채워주는 관계. 같이 있으면 충전되는 느낌`
     :fill>=.2?`한쪽이 다른 쪽의 부족한 기운을 일부 채워주는 관계`
     :`둘 다 필요한 기운(${A.yong}·${B.yong})이 상대에게 적어, 각자의 충전 시간을 존중해야 하는 관계`;
@@ -1813,18 +1841,25 @@ const W={
 };
 function compat(A,B,rel){
   const C={
-    elem:['오행 보완',...elemRel(A,B)],
-    stem:['일간 관계',...stemRel(A.dmStem,B.dmStem)],
-    day:[rel==='lover'||rel==='spouse'?'배우자궁(일지)':'일지 관계',...branchRel(A.P.day[1],B.P.day[1],'일지')],
-    year:['띠 궁합',...branchRel(A.P.year[1],B.P.year[1],`${ANIMAL[A.P.year[1]]}띠와 ${ANIMAL[B.P.year[1]]}띠`)],
+    elem:[EN?'Element balance':'오행 보완',...elemRel(A,B)],
+    stem:[EN?'Day Masters':'일간 관계',...stemRel(A.dmStem,B.dmStem)],
+    day:[rel==='lover'||rel==='spouse'?(EN?'Spouse palace':'배우자궁(일지)'):(EN?'Day Branch':'일지 관계'),...branchRel(A.P.day[1],B.P.day[1],EN?'Your Day Branches':'일지')],
+    year:[EN?'Zodiac signs':'띠 궁합',...branchRel(A.P.year[1],B.P.year[1],EN?(A.P.year[1]===B.P.year[1]?`Your ${ANIMAL_EN[A.P.year[1]]} signs`:`${ANIMAL_EN[A.P.year[1]]} and ${ANIMAL_EN[B.P.year[1]]}`):`${ANIMAL[A.P.year[1]]}띠와 ${ANIMAL[B.P.year[1]]}띠`)],
   };
-  const m=mbtiRel(A.mbti,B.mbti);if(m)C.mbti=['MBTI 궁합',...m];
+  const m=mbtiRel(A.mbti,B.mbti);if(m)C.mbti=[EN?'MBTI':'MBTI 궁합',...m];
   const w=W[rel];let tot=0,ws=0;
   for(const k in C){tot+=C[k][1]*w[k];ws+=w[k]}
   return {C,score:Math.round(tot/ws)};
 }
 function grade(score,rel){
   const fam=['parent','child','sibling'].includes(rel),work=rel==='coworker'||rel==='friend';
+  if(EN){
+    if(score>=90)return fam?'Family soulmates':work?'Dream duo':'Meant to be';
+    if(score>=82)return fam?'A rock-solid team':work?'Trusted partners':'A great match';
+    if(score>=72)return 'A good fit';
+    if(score>=62)return 'Shines with a little effort';
+    return 'A growth match that builds you both';
+  }
   if(score>=90)return fam?'찰떡 가족':work?'환상의 콤비':'천생연분';
   if(score>=82)return fam?'든든한 한 팀':work?'믿고 맡기는 사이':'아주 잘 맞는 궁합';
   if(score>=72)return '잘 맞는 편';
@@ -1867,6 +1902,7 @@ const CARE={
   mbti:'관심사가 엇갈릴 땐 상대가 좋아하는 것부터 먼저 물어봐 주세요.'
 };
 function renderCompat(A,B){
+  if(EN)return renderCompatEN(A,B);
   const {C,score}=compat(A,B,B.rel);
   const g=grade(score,B.rel);
   const keys=Object.keys(C);
@@ -1902,18 +1938,465 @@ function renderCompat(A,B){
   $('#compatResult').scrollIntoView({behavior:'smooth'});
 }
 
+const EN_ITEM={"celeb":{"유재석":["Yoo Jae-suk","Korea's beloved \"nation's MC,\" loved for decades of sincerity and kindness"],"송강호":["Song Kang-ho","Master of effortless, deeply human acting (Parasite)"],"아이유":["IU","Singer-songwriter and actress with a delicate, heartfelt touch"],"박보검":["Park Bo-gum","A smile that is both upright and warm"],"공유":["Gong Yoo","Calm voice, lingering presence (Goblin, Train to Busan)"],"전지현":["Jun Ji-hyun","Owns every scene with sheer charisma"],"김혜수":["Kim Hye-soo","A symbol of confidence and professionalism"],"이병헌":["Lee Byung-hun","Perfectionist acting, down to every glance"],"황정민":["Hwang Jung-min","Carries a whole film on burning energy"],"마동석":["Ma Dong-seok (Don Lee)","A hero who is both reliable and funny"],"윤여정":["Youn Yuh-jung","Oscar winner known for honest, witty one-liners"],"박은빈":["Park Eun-bin","Quiet immersion that completes every character"],"정해인":["Jung Hae-in","Sincere actor with gentle eyes"],"김태리":["Kim Tae-ri","Bold, quirky and deeply skilled"],"손예진":["Son Ye-jin","The gold standard of warm, emotional acting"],"현빈":["Hyun Bin","Textbook restrained charisma (Crash Landing on You)"],"이정재":["Lee Jung-jae","A solid presence built over decades (Squid Game)"],"정우성":["Jung Woo-sung","Principled choices and a classic aura"],"김고은":["Kim Go-eun","Free-spirited range across every genre"],"조정석":["Jo Jung-suk","All-round entertainer: acting, singing and comedy"],"차은우":["Cha Eun-woo (ASTRO)","Neat visuals and steady self-discipline"],"송혜교":["Song Hye-kyo","Elegant yet strong (The Glory)"],"한효주":["Han Hyo-joo","Clear, kind and approachable"],"김수현":["Kim Soo-hyun","Paints subtle shades of emotion"],"박서준":["Park Seo-joon","Friendly energy, an icon of youth"],"수지":["Suzy","Actress and singer who keeps growing"],"한지민":["Han Ji-min","Warm image and a positive influence"],"이성민":["Lee Sung-min","A veteran who radiates trust"],"라미란":["Ra Mi-ran","Big laughs with deep empathy"],"류준열":["Ryu Jun-yeol","Free spirit with a photographer's eye"],"전도연":["Jeon Do-yeon","Cannes-winning depth of emotion"],"최민식":["Choi Min-sik","Explosive focus (Oldboy)"],"하정우":["Ha Jung-woo","Actor, director and painter in one"],"이제훈":["Lee Je-hoon","Meticulous preparation, every role"],"김지원":["Kim Ji-won","Graceful on the outside, firm inside"],"박보영":["Park Bo-young","Lovely and resilient at once"],"김남길":["Kim Nam-gil","Playful and serious in equal measure"],"박정민":["Park Jung-min","A thoughtful actor who also writes"],"송중기":["Song Joong-ki","Soft face, decisive heart"],"남궁민":["Namkoong Min","An icon of discipline and preparation"],"김희애":["Kim Hee-ae","Grace and professionalism"],"유해진":["Yoo Hae-jin","Down-to-earth with hidden depth"],"차승원":["Cha Seung-won","Takes cooking as seriously as acting"],"고윤정":["Go Youn-jung","A newcomer with a mysterious aura"],"RM":["RM (BTS)","A reflective leader who loves books and art"],"지민":["Jimin (BTS)","Delicate emotional expression on stage"],"정국":["Jungkook (BTS)","The \"golden maknae\" who masters anything fast"],"진":["Jin (BTS)","A master of playful self-branding"],"제니":["Jennie (BLACKPINK)","An icon moving between stage and fashion"],"로제":["Rosé (BLACKPINK)","A one-of-a-kind emotional voice"],"장원영":["Jang Won-young (IVE)","Positive energy and rock-solid self-belief"],"카리나":["Karina (aespa)","Fierce on stage, surprisingly chill off it"],"태연":["Taeyeon (Girls' Generation)","The model of unshakable vocals"],"임영웅":["Lim Young-woong","A sincere voice that bridges generations"],"싸이":["PSY","Turns any stage into a party"],"박진영":["J.Y. Park","Producer with principles and passion"],"이효리":["Lee Hyo-ri","Honest and free-spirited lifestyle"],"성시경":["Sung Si-kyung","Velvet voice and witty knowledge"],"이찬혁":["Lee Chan-hyuk (AKMU)","Turns quirky imagination into art"],"지드래곤":["G-Dragon (BIGBANG)","Genre-crossing creator and trendsetter"],"선미":["Sunmi","Builds her own world on stage"],"이준호":["Lee Jun-ho (2PM)","Diligence that topped both music and drama"],"도경수":["Doh Kyung-soo (D.O., EXO)","Quiet focus as actor and singer"],"엄정화":["Uhm Jung-hwa","The original diva, reinvented every era"],"가수 비":["Rain","A world star proven by relentless practice"],"청하":["Chungha","A soloist with softness and power"],"이무진":["Lee Mu-jin","Turns everyday life into songs"],"강호동":["Kang Ho-dong","Leads every show with strength and heart"],"신동엽":["Shin Dong-yup","Unbeatable wit and timing"],"이영자":["Lee Young-ja","Sincere about food and about people"],"박나래":["Park Na-rae","Born for the stage, never afraid to be silly"],"김숙":["Kim Sook","Straight talk and steady grit"],"송은이":["Song Eun-i","A host who plans and builds the show"],"장도연":["Jang Do-yeon","Calm hosting with surprise punchlines"],"전현무":["Jun Hyun-moo","A hard-working multi-player host"],"조세호":["Jo Se-ho","A warm mood-maker who connects people"],"이수근":["Lee Soo-geun","A genius of improv comedy"],"기안84":["Kian84","Webtoon artist living in his own unfiltered world"],"백종원":["Paik Jong-won","Chef-entrepreneur who changes the game on site"],"서장훈":["Seo Jang-hoon","Icon of principles and tidiness"],"김연아":["Yuna Kim","Calm under the biggest pressure"],"손흥민":["Son Heung-min","A world-class smile built on hard work"],"김연경":["Kim Yeon-koung","Leadership proven by skill"],"이민호":["Lee Min-ho","A glamorous Hallyu leading man"],"지창욱":["Ji Chang-wook","Does action and romance with his whole body"],"박해일":["Park Hae-il","Quiet face, deep inner world"],"설경구":["Sol Kyung-gu","Pushes forward with steady grit"],"조인성":["Jo In-sung","Famous for loyalty and kindness"],"소지섭":["So Ji-sub","A man of few words and deep mood"],"강동원":["Gang Dong-won","A unique aura across genres"],"장동건":["Jang Dong-gun","A classic star who stayed on top"],"김우빈":["Kim Woo-bin","An icon of positivity and resilience"],"이종석":["Lee Jong-suk","A romance master with fine emotions"],"박형식":["Park Hyung-sik","Bright, upright energy"],"안보현":["Ahn Bo-hyun","Climbed step by step through hard work"],"변우석":["Byeon Woo-seok","Bloomed late and shines brighter (Lovely Runner)"],"송강":["Song Kang","Calm and gentle rising star"],"이동욱":["Lee Dong-wook","Witty talk and a refined aura"],"진선규":["Jin Seon-kyu","Shining sincerely after long years unknown"],"정경호":["Jung Kyung-ho","Moves between playful and warm"],"유연석":["Yoo Yeon-seok","Kind and intelligent image"],"주지훈":["Ju Ji-hoon","Bold charisma with humor"],"류승룡":["Ryu Seung-ryong","Explosive comedy with real weight"],"김윤석":["Kim Yoon-seok","Master of razor-sharp tension"],"유승호":["Yoo Seung-ho","Sincere since his child-actor days"],"여진구":["Yeo Jin-goo","Upright and warm young actor"],"서강준":["Seo Kang-joon","A neat, romantic presence"],"이준기":["Lee Joon-gi","Does his own action scenes"],"강하늘":["Kang Ha-neul","Brightens any set with good energy"],"박희순":["Park Hee-soon","Mature charisma, a true scene-stealer"],"조승우":["Jo Seung-woo","Owns both musical stages and screens"],"이서진":["Lee Seo-jin","Cool on the outside, secretly caring"],"지진희":["Ji Jin-hee","A gentle, steady gentleman"],"엄태구":["Um Tae-goo","Shy voice, intense acting"],"구교환":["Koo Kyo-hwan","Quirky, original actor-director"],"이도현":["Lee Do-hyun","A rising star with wide emotional range"],"안효섭":["Ahn Hyo-seop","Soft and sincere"],"고수":["Go Soo","Deep, serious eyes"],"김래원":["Kim Rae-won","Straightforward, manly charm"],"위하준":["Wi Ha-joon","Sleek, restrained action (Squid Game)"],"손석구":["Son Suk-ku","Natural, everyday delivery"],"임시완":["Im Si-wan","Meticulous like a model student"],"이준혁":["Lee Jun-hyuk","Cool-headed yet caring"],"김태희":["Kim Tae-hee","A byword for diligence"],"한가인":["Han Ga-in","Candid, easygoing charm"],"이영애":["Lee Young-ae","Calm and graceful dignity"],"김하늘":["Kim Ha-neul","Clear, comforting romance"],"서현진":["Seo Hyun-jin","Master of relatable acting"],"공효진":["Gong Hyo-jin","Natural style, effortlessly lovable"],"김서형":["Kim Seo-hyung","Cool, piercing charisma"],"염정아":["Yum Jung-ah","Fun and strong-willed"],"문소리":["Moon So-ri","Intelligent and solid"],"정유미":["Jung Yu-mi","Lovely in small everyday moments"],"한소희":["Han So-hee","Free spirit, intense acting"],"신민아":["Shin Min-a","Bright smile, positive influence"],"이하늬":["Honey Lee","Born for the stage, full of energy"],"오나라":["Oh Na-ra","Cheerful and skilled"],"천우희":["Chun Woo-hee","Firm, immersive acting"],"박신혜":["Park Shin-hye","A steady favorite for years"],"문가영":["Moon Ga-young","A bookish, thoughtful actress"],"김유정":["Kim Yoo-jung","Bright energy since childhood"],"이세영":["Lee Se-young","Diligence built step by step"],"신혜선":["Shin Hye-sun","Easygoing and funny, a skilled actress"],"김다미":["Kim Da-mi","Intense and mysterious newcomer"],"전여빈":["Jeon Yeo-been","Indie-film sensibility with a different texture"],"정은지":["Jung Eun-ji (Apink)","Dialect charm and a refreshing voice"],"박소담":["Park So-dam","Strong resilience (Parasite)"],"임윤아":["YoonA (Girls' Generation)","Bright, hard-working actress and singer"],"노윤서":["Roh Yoon-seo","A fresh, clear newcomer"],"김혜윤":["Kim Hye-yoon","Bubbly energy (Lovely Runner)"],"신세경":["Shin Se-kyung","Calm with a clear taste of her own"],"배두나":["Bae Doona","A unique aura loved worldwide"],"이나영":["Lee Na-young","Quiet, mysterious aura"],"김선영":["Kim Sun-young","The most real \"mom\" on screen"],"전미도":["Jeon Mi-do","Expressive depth from the musical stage"],"이적":["Lee Juck","A reflective singer-songwriter and writer"],"윤종신":["Yoon Jong-shin","A creator who releases a song every month"],"박효신":["Park Hyo-shin","A craftsman voice chasing perfection"],"이소라":["Lee So-ra","Songs that feel like a confession"],"백지영":["Baek Z-young","Queen of breakup ballads"],"거미":["Gummy","Soulful, emotional vocals"],"에일리":["Ailee","Explosive power vocals"],"장범준":["Jang Beom-june","The voice of every cherry-blossom spring"],"폴킴":["Paul Kim","A voice that gently soaks in"],"헤이즈":["Heize","A tone that holds everyday feelings"],"윤하":["Younha","A singer whose persistence made a comeback hit"],"이승철":["Lee Seung-chul","Live-vocal perfection, a strict pro"],"조용필":["Cho Yong-pil","The \"King of Singers\" across generations"],"송가인":["Song Ga-in","Korea's beloved trot voice"],"장윤정":["Jang Yoon-jeong","The trot queen who lights up stages"],"영탁":["Young Tak","Trot singer with humor and songwriting skills"],"이찬원":["Lee Chan-won","A diligent, knowledgeable trot singer"],"슈가":["SUGA (BTS)","Cool exterior, a producer's hidden passion"],"제이홉":["j-hope (BTS)","Bright energy, the dance leader"],"뷔":["V (BTS)","An artistic free soul"],"지수":["Jisoo (BLACKPINK)","Easygoing laugh, elegant visuals"],"리사":["Lisa (BLACKPINK)","Dance skills that command global stages"],"나연":["Nayeon (TWICE)","Bright, sweet stage charm"],"쯔위":["Tzuyu (TWICE)","Calm and hard-working"],"안유진":["An Yu-jin (IVE)","A leader who shines on stage and variety shows"],"김채원":["Kim Chae-won (LE SSERAFIM)","A calm, steady leader"],"윈터":["Winter (aespa)","Clear voice and diligence"],"소연":["Soyeon (i-dle)","A producer-type leader who writes the songs"],"화사":["Hwasa (MAMAMOO)","Confident, free-spirited stage"],"솔라":["Solar (MAMAMOO)","An energetic vocalist who loves challenges"],"태양":["Taeyang (BIGBANG)","A serious music craftsman"],"키":["Key (SHINee)","Sharp sense for fashion and variety"],"태민":["Taemin (SHINee)","A performer exploring stage art"],"백현":["Baekhyun (EXO)","Fun personality, solid vocals"],"방찬":["Bang Chan (Stray Kids)","A producer-leader who looks after his members"],"마크":["Mark (NCT)","Known for his hard-working passion"],"보아":["BoA","Professional since a very young age"],"박재범":["Jay Park","An artist-entrepreneur who paved his own way"],"지코":["Zico","A rapper-producer who designs the game"],"크러쉬":["Crush","Smooth R&B mood"],"이영지":["Lee Young-ji","Honest, fiery rapper energy"],"비비":["BIBI","A free-spirited, expressive artist"],"권정열":["Kwon Jung-yeol (10CM)","Witty lyrics and a tender voice"],"최정훈":["Choi Jung-hoon (Jannabi)","Retro-mood band vocalist"],"안지영":["Ahn Ji-young (BOL4)","A sweet, girlish singer-songwriter"],"김종국":["Kim Jong-kook","The symbol of self-discipline (Running Man)"],"연준":["Yeonjun (TXT)","A performer with beautiful dance lines"],"김성주":["Kim Sung-joo","A steady, reliable host"],"이경규":["Lee Kyung-kyu","The godfather who designs variety shows"],"박미선":["Park Mi-sun","A trusted everyday entertainer"],"김준현":["Kim Joon-hyun","A comedian serious about food and laughs"],"문세윤":["Moon Se-yoon","Quick wit, eating shows and impressions"],"양세형":["Yang Se-hyung","A comedian with razor-sharp wit"],"양세찬":["Yang Se-chan","A kind mood-maker with great reactions"],"이용진":["Lee Yong-jin","Lightning-fast comic thinking"],"홍진경":["Hong Jin-kyung","A fun entertainer-entrepreneur"],"안영미":["Ahn Young-mi","Fearless stage energy"],"정형돈":["Jeong Hyeong-don","Shy and sincere at once"],"노홍철":["Noh Hong-chul","An endlessly positive free spirit"],"지석진":["Ji Suk-jin","Steady persistence (Running Man)"],"김종민":["Kim Jong-min","Loved for his pure heart"],"이광수":["Lee Kwang-soo","The \"giraffe\" who turns betrayal into laughs"],"송지효":["Song Ji-hyo","Easygoing, plain-spoken charm"],"탁재훈":["Tak Jae-hoon","A master of sly wordplay"],"김희철":["Kim Hee-chul (Super Junior)","A variety genius who never holds back"],"붐":["Boom","A host who lifts the tension"],"박경림":["Park Kyung-lim","A host who connects everyone"],"김신영":["Kim Shin-young","Quick talk from radio to stage"],"장성규":["Jang Sung-kyu","A quick-witted former announcer"],"데프콘":["Defconn","A down-to-earth rapper-turned-host"],"추성훈":["Choo Sung-hoon","Tough fighter with a boyish smile"],"김병만":["Kim Byung-man","A pioneer who throws himself into the wild"],"김민경":["Kim Min-kyung","A comedian with surprising athletic skills"],"이은지":["Lee Eun-ji","Fearless everyday comedy"],"하하":["HaHa","A loyal mood-maker who cares for family"],"박지성":["Park Ji-sung","The icon of quiet dedication"],"류현진":["Ryu Hyun-jin","A pitcher with calm composure"],"안정환":["Ahn Jung-hwan","A football legend with a great tongue"],"박세리":["Se Ri Pak","The pioneering golf queen"],"추신수":["Choo Shin-soo","A major-leaguer proven by consistency"],"이강인":["Lee Kang-in","A young talent with creative play"],"박태환":["Park Tae-hwan","A swimming hero with strong will"],"황희찬":["Hwang Hee-chan","Bull-like attacking drive"]},"star":{"톰 행크스":["Tom Hanks","The actor everyone trusts"],"레오나르도 디카프리오":["Leonardo DiCaprio","Serious about both films and the planet"],"키아누 리브스":["Keanu Reeves","A humble star known for quiet kindness"],"톰 크루즈":["Tom Cruise","Endless challenge, does his own stunts"],"메릴 스트리프":["Meryl Streep","The textbook of acting"],"엠마 왓슨":["Emma Watson","Smart and principled"],"엠마 스톤":["Emma Stone","Fun and delicate at once"],"스칼렛 요한슨":["Scarlett Johansson","Strength and charm together"],"나탈리 포트만":["Natalie Portman","A Harvard-educated, intelligent actress"],"앤 해서웨이":["Anne Hathaway","Warm and graceful charm"],"줄리아 로버츠":["Julia Roberts","The queen of rom-coms with a big laugh"],"산드라 블록":["Sandra Bullock","Loved for her warmth and humor"],"휴 잭맨":["Hugh Jackman","A gentleman of stage and action"],"라이언 레이놀즈":["Ryan Reynolds","Witty talker with marketing smarts"],"라이언 고슬링":["Ryan Gosling","Says it all with mood, not words"],"로버트 다우니 주니어":["Robert Downey Jr.","An icon of wit and charisma"],"크리스 에반스":["Chris Evans","A symbol of decent leadership"],"크리스 헴스워스":["Chris Hemsworth","Healthy energy and humor"],"톰 홀랜드":["Tom Holland","Boyish passion and sincerity"],"젠데이아":["Zendaya","A young icon with calm confidence"],"티모시 샬라메":["Timothée Chalamet","A young actor with delicate sensibility"],"마고 로비":["Margot Robbie","Actress and producer who builds the game"],"베네딕트 컴버배치":["Benedict Cumberbatch","An actor who radiates intelligence"],"조지 클루니":["George Clooney","A gentleman of ease and class"],"덴젤 워싱턴":["Denzel Washington","Firm conviction in every role"],"모건 프리먼":["Morgan Freeman","A voice that alone earns trust"],"드웨인 존슨":["Dwayne Johnson","An icon of positivity and hard work"],"제니퍼 로렌스":["Jennifer Lawrence","Honest, unfiltered charm"],"플로렌스 퓨":["Florence Pugh","Bold and full of life"],"시얼샤 로넌":["Saoirse Ronan","Calm, deep-eyed actress"],"페드로 파스칼":["Pedro Pascal","The internet's favorite caring \"dad\""],"매튜 매커너히":["Matthew McConaughey","A laid-back free spirit"],"케이트 블란쳇":["Cate Blanchett","Overwhelming screen presence"],"니콜 키드먼":["Nicole Kidman","Elegance that never stops taking risks"],"오드리 헵번":["Audrey Hepburn","Timeless grace and kindness"],"짐 캐리":["Jim Carrey","A comedy genius who uses his whole body"],"잭 블랙":["Jack Black","A cheerful actor with rock spirit"],"로완 앳킨슨":["Rowan Atkinson","Mr. Bean, funny without a word"],"키라 나이틀리":["Keira Knightley","A classic beauty of period films"],"다니엘 래드클리프":["Daniel Radcliffe","The wizard who grew up sincerely"],"킬리언 머피":["Cillian Murphy","Piercing eyes, restrained acting"],"오스틴 버틀러":["Austin Butler","Total immersion in every role"],"안야 테일러조이":["Anya Taylor-Joy","Mysterious and sharp"],"헨리 카빌":["Henry Cavill","A diligent hero who also loves gaming"],"양자경":["Michelle Yeoh","Broke stereotypes all the way to the top"],"성룡":["Jackie Chan","An action craftsman who takes every hit"],"기무라 타쿠야":["Takuya Kimura","Japan's defining top star of an era"],"아야세 하루카":["Haruka Ayase","Gentle and friendly Japanese actress"],"양조위":["Tony Leung","Says everything with one look"],"주걸륜":["Jay Chou","A Mandopop artist who composes and directs"],"테일러 스위프트":["Taylor Swift","A strategist who writes her life into songs"],"아리아나 그란데":["Ariana Grande","High notes and a lovely stage"],"비욘세":["Beyoncé","Queen of perfectionist performance"],"아델":["Adele","A deep voice that moves hearts"],"에드 시런":["Ed Sheeran","Won the world with one guitar"],"브루노 마스":["Bruno Mars","A retro-groove showman"],"빌리 아일리시":["Billie Eilish","An artist with a color all her own"],"두아 리파":["Dua Lipa","Confident dance-pop"],"해리 스타일스":["Harry Styles","A free-styled pop icon"],"레이디 가가":["Lady Gaga","A stage artist who breaks every frame"],"올리비아 로드리고":["Olivia Rodrigo","A new generation singing honest feelings"],"사브리나 카펜터":["Sabrina Carpenter","Witty lyrics and stage"],"위켄드":["The Weeknd","Dark, sleek R&B"],"크리스 마틴":["Chris Martin (Coldplay)","A warm-hearted band frontman"],"셀레나 고메즈":["Selena Gomez","An icon of honesty and persistence"],"찰리 푸스":["Charlie Puth","A perfect-pitch music genius"],"숀 멘데스":["Shawn Mendes","A pure-hearted singer-songwriter"],"엘튼 존":["Elton John","A legend of flamboyance and warmth"],"폴 매카트니":["Paul McCartney","A master who writes songs for life"],"마돈나":["Madonna","The queen of pop who keeps reinventing"],"리한나":["Rihanna","A star who won both music and beauty business"],"시아":["Sia","Speaks with her voice instead of her face"],"존 레전드":["John Legend","Soft piano ballads"],"앨리샤 키스":["Alicia Keys","Piano and soul in harmony"],"프레디 머큐리":["Freddie Mercury","The legendary king of the stage"],"요네즈 켄시":["Kenshi Yonezu","A Japanese artist who composes and draws"],"에미넴":["Eminem","A rap craftsman of relentless effort"],"샘 스미스":["Sam Smith","A voice that never hides feelings"],"라나 델 레이":["Lana Del Rey","A dreamy, cinematic singer"],"저스틴 팀버레이크":["Justin Timberlake","An entertainer who sings and dances"],"리오넬 메시":["Lionel Messi","Quiet humility and genius"],"크리스티아누 호날두":["Cristiano Ronaldo","The symbol of fierce self-discipline"],"마이클 조던":["Michael Jordan","The embodiment of the will to win"],"르브론 제임스":["LeBron James","A leader who stayed on top for years"],"스테픈 커리":["Stephen Curry","The shooter who changed the game"],"로저 페더러":["Roger Federer","Tennis royalty of grace and class"],"라파엘 나달":["Rafael Nadal","Never-give-up fighting spirit"],"세리나 윌리엄스":["Serena Williams","Tennis queen of power and will"],"우사인 볼트":["Usain Bolt","The cheerful lightning-bolt celebration"],"오타니 쇼헤이":["Shohei Ohtani","The two-way star who planned his dreams"],"킬리안 음바페":["Kylian Mbappé","Fast and clever, the next king"],"엘링 홀란":["Erling Haaland","Ice-cold in front of goal"],"시몬 바일스":["Simone Biles","The gymnastics queen who defies gravity"],"스즈키 이치로":["Ichiro Suzuki","The symbol of keeping the same routine"],"오프라 윈프리":["Oprah Winfrey","A host who moved the world with empathy"],"고든 램지":["Gordon Ramsay","A strict chef with a sincere heart"],"제이미 올리버":["Jamie Oliver","A chef championing healthy food"],"데이비드 애튼버러":["David Attenborough","The voice that tells nature's stories"]},"job":{"마케팅 전략가":["Marketing Strategist","Reads the market and designs the game"],"브랜드 매니저":["Brand Manager","Gives a brand its personality and story"],"데이터 분석가":["Data Analyst","Finds the next move inside the numbers"],"UX 리서처":["UX Researcher","Uncovers the real reason behind what users say"],"HR·인사담당자":["HR Specialist","The organization's gardener who hires and grows people"],"커리어 코치":["Career Coach","Sees other people's potential first"],"회계사·세무사":["Accountant / Tax Advisor","A job where being right is the top skill"],"소프트웨어 개발자":["Software Developer","Builds the world with logic"],"PD·콘텐츠 크리에이터":["Producer / Content Creator","Designs fun for a living"],"영업·세일즈 리더":["Sales Leader","Turns relationships into numbers"],"변호사·노무사":["Lawyer","Protects people with logic"],"교사·교수":["Teacher / Professor","Plants knowledge in people"],"간호사·의료인":["Nurse / Healthcare Worker","Cares for people up close"],"공무원·행정가":["Public Servant","Quietly keeps the system running"],"디자이너":["Designer","Makes invisible feelings visible"],"상품기획 MD":["Merchandiser","Spots what will sell before anyone else"],"스타트업 창업가":["Startup Founder","Creates a game that never existed"],"연구원":["Researcher","Chases one question to the very end"],"경영 컨설턴트":["Management Consultant","Solves other people's problems with structure"],"작가·에디터":["Writer / Editor","Polishes thoughts into sentences"],"상담심리사":["Counselor / Therapist","Translates the language of the heart"],"물류·SCM 매니저":["Supply Chain Manager","Designs the flow and clears bottlenecks"],"스포츠·피트니스 코치":["Fitness Coach","Motivates people through movement"],"요리사·푸드 디렉터":["Chef / Food Director","Creates memories through taste"]},"hobby":{"러닝 크루":["Running club","The energy of running together keeps you going"],"독서 모임":["Book club","Grow deeper by sharing ideas"],"솔로 캠핑":["Solo camping","Recharge with campfires and forest air"],"보드게임":["Board games","A healthy outlet for strategy and competition"],"도자기 공방":["Pottery class","Clear your head with clay in your hands"],"필름 카메라":["Film photography","The joy of making every shot count"],"요가·명상":["Yoga & meditation","A routine to gather scattered energy"],"악기 배우기":["Learning an instrument","Practice turning feelings into sound"],"베이킹":["Baking","Precise measuring, sweet results"],"블로그 글쓰기":["Blogging","A hobby where your thoughts become assets"],"반려식물 키우기":["Growing houseplants","The joy of watching something grow each day"],"스트릿 댄스":["Street dance","Self-expression through your body"],"체스·바둑":["Chess / Go","Sharpen focus through strategy"],"전시회 투어":["Gallery hopping","Fill up your inner library of senses"],"DIY 목공":["DIY woodworking","The satisfaction of finishing with your hands"],"와인·위스키 테이스팅":["Wine & whisky tasting","The fun of putting taste into words"]},"food":{"봄나물 비빔밥":["Spring-greens bibimbap","Recharge with bittersweet green energy"],"유자 소바":["Yuzu soba","Bright citrus to unblock your energy"],"쌈밥 정식":["Korean lettuce-wrap set (ssambap)","Wrap care into fresh green leaves"],"떡볶이":["Tteokbokki","When you need a mood switch, go red and spicy"],"토마토 파스타":["Tomato pasta","Red energy and warmth"],"양꼬치":["Lamb skewers","Fire and spices for an energy boost"],"단호박죽":["Sweet pumpkin porridge","A gentle yellow comfort for the stomach"],"불고기 정식":["Bulgogi set","Sweet, hearty and grounding"],"감자탕":["Pork-bone stew (gamjatang)","A bowl that fills you to the bone"],"평양냉면":["Pyongyang cold noodles","Mild but deep, good for clearing your mind"],"마라탕":["Malatang","Spicy enough to wake you right up"],"삼계탕":["Ginseng chicken soup (samgyetang)","A white broth to restore your strength"],"장어덮밥":["Grilled eel rice bowl","Dark, rich energy to store stamina"],"미역국":["Seaweed soup (miyeokguk)","Ocean energy that warms the heart"],"초밥 오마카세":["Sushi omakase","The art of neatness and focus"],"검은콩국수":["Black-bean cold noodles","Nutty, cool taste of Water energy"]},"sport":{"수영":["Swimming","Your thoughts settle under water"],"러닝":["Running","When your heart races, your mood lifts"],"필라테스":["Pilates","Strong core, strong mind"],"클라이밍":["Climbing","Solve problems one hold at a time"],"요가":["Yoga","Sync your body and your breath"],"테니스":["Tennis","Burn your competitive spirit the healthy way"],"등산":["Hiking","The solid feeling of reaching the summit"],"크로스핏":["CrossFit","The thrill of stacking new records"],"복싱":["Boxing","Punch your stress away"],"골프":["Golf","The complete art of mental control"],"배드민턴":["Badminton","Easygoing sweat together"],"로드 사이클":["Road cycling","Freedom cutting through the wind"],"댄스 피트니스":["Dance fitness","Energy that explodes with music"],"서핑":["Surfing","Patience for the wave, then the thrill"],"태극권·기공":["Tai chi / Qigong","Strength inside slowness"]},"role":{"비전 제시형 리더":["Visionary Leader","Tells the team where to go first"],"실행 총괄 PM":["Execution PM","Owns schedule and resources to the end"],"아이디어 뱅크":["Idea Bank","Flips the table when a meeting gets stuck"],"데이터 브레인":["Data Brain","Persuades with evidence, not gut feeling"],"분위기 메이커":["Mood Maker","Raises the team's temperature"],"갈등 조정자":["Mediator","Listens to both sides"],"품질 수호자":["Quality Guardian","Never misses the last 1%"],"외부 네트워커":["External Networker","Brings opportunities in from outside"],"조용한 해결사":["Quiet Fixer","Clears problems without a word"]},"pet":{"골든 리트리버":["Golden Retriever","The ultimate sweetheart for happy walks"],"고양이":["Cat","A roommate who respects your space"],"웰시코기":["Welsh Corgi","An energetic, adorable mood-maker"],"거북이":["Turtle","Slow but a lifelong companion"],"앵무새":["Parrot","A fun friend who talks back"],"푸들":["Poodle","A smart, tidy partner"],"열대어 수조":["Tropical fish tank","Meditation just by watching"],"시바견":["Shiba Inu","An independent, proud comrade"],"토끼":["Rabbit","Quiet, delicate bond"]},"scent":{"시트러스 (베르가못)":["Citrus (bergamot)","A fresh scent to start the morning"],"우디 (샌달우드)":["Woody (sandalwood)","Calm and grounded impression"],"머스크":["Musk","Understated sophistication"],"플로럴 (로즈)":["Floral (rose)","A warm, radiant presence"],"아쿠아 마린":["Aquatic marine","Cool, free air"],"앰버·바닐라":["Amber & vanilla","A cozy, enveloping trail"],"그린 티":["Green tea","Clear, clean focus"],"스모키 레더":["Smoky leather","Charismatic depth"],"라벤더":["Lavender","A night scent that releases tension"]},"cafe":{"아인슈페너":["Einspänner","A duet of creamy and bitter"],"말차 라떼":["Matcha latte","A cup of green energy"],"콜드브루":["Cold brew","Deep, calm, focused flavor"],"딸기 라떼":["Strawberry latte","Turns your mood pink"],"고구마 라떼":["Sweet potato latte","Hearty, sweet comfort"],"아이스 아메리카노":["Iced Americano","The taste of no-nonsense efficiency"],"유자 에이드":["Yuzu ade","Zingy and refreshing"],"흑임자 라떼":["Black sesame latte","Nutty, rising Water energy"],"플랫화이트":["Flat white","Strong and precise"]},"abroad":{"일본 교토":["Kyoto, Japan","Clear your mind in quiet gardens and temples"],"일본 오사카":["Osaka, Japan","Eat, laugh and chat your way through"],"일본 홋카이도":["Hokkaido, Japan","Hot springs in snowy silence"],"베트남 다낭":["Da Nang, Vietnam","Balance of beach rest and activities"],"태국 치앙마이":["Chiang Mai, Thailand","Where you learn to live slowly"],"인도네시아 발리":["Bali, Indonesia","Island of nature and spirit"],"싱가포르":["Singapore","Neat energy of a future city"],"대만 타이베이":["Taipei, Taiwan","Night markets and warm people"],"미국 뉴욕":["New York, USA","A city that recharges ambition"],"프랑스 파리":["Paris, France","The art city that wakes your senses"],"이탈리아 피렌체":["Florence, Italy","Renaissance art and great food"],"스페인 바르셀로나":["Barcelona, Spain","Gaudí and Mediterranean passion"],"스위스 인터라켄":["Interlaken, Switzerland","Reset your mind before the mighty Alps"],"아이슬란드":["Iceland","Auroras and extreme landscapes expand your thinking"],"핀란드 헬싱키":["Helsinki, Finland","Nordic neatness and sauna"],"그리스 산토리니":["Santorini, Greece","White and blue, the island of perfect photos"],"몽골 초원":["Mongolian steppe","Freedom on an endless horizon"],"호주 시드니":["Sydney, Australia","Easygoing where sea meets city"],"캐나다 밴프":["Banff, Canada","Emerald lakes and the Rockies"],"튀르키예 카파도키아":["Cappadocia, Türkiye","Sunrise from a hot-air balloon"],"뉴질랜드 퀸스타운":["Queenstown, New Zealand","Push your limits in an adventure paradise"],"모로코 마라케시":["Marrakech, Morocco","A desert city overflowing with color and scent"],"일본 도쿄":["Tokyo, Japan","Endless sights and a precise city rhythm"],"일본 후쿠오카":["Fukuoka, Japan","An easy weekend of food and hot springs"],"일본 오키나와":["Okinawa, Japan","Driving along an emerald sea"],"홍콩":["Hong Kong","Victoria Peak night views and dim sum"],"베트남 하롱베이":["Ha Long Bay, Vietnam","Cruising among limestone towers at sea"],"베트남 푸꾸옥":["Phu Quoc, Vietnam","A resort holiday of doing nothing"],"태국 방콕":["Bangkok, Thailand","Temples, night markets and the ultimate shopping"],"필리핀 보홀":["Bohol, Philippines","Chocolate Hills, tarsiers and snorkeling"],"몰디브":["Maldives","Perfect rest in an overwater villa"],"인도 바라나시":["Varanasi, India","Life and death on the Ganges, a deep resonance"],"네팔 안나푸르나":["Annapurna, Nepal","Test yourself on a Himalayan trek"],"아랍에미리트 두바이":["Dubai, UAE","Sky-high views and desert safari"],"튀르키예 이스탄불":["Istanbul, Türkiye","Mosques and bazaars where East meets West"],"이집트 카이로":["Cairo, Egypt","Feel the scale of time before the pyramids"],"요르단 페트라":["Petra, Jordan","An ancient city inside red rock canyons"],"영국 런던":["London, UK","Museums, musicals and a classic metropolis"],"체코 프라하":["Prague, Czechia","Fairy-tale old town at night"],"오스트리아 할슈타트":["Hallstatt, Austria","A postcard village by the lake"],"크로아티아 두브로브니크":["Dubrovnik, Croatia","City walls and red roofs on the Adriatic"],"포르투갈 리스본":["Lisbon, Portugal","Trams, sunsets and egg tarts"],"이탈리아 베네치아":["Venice, Italy","A maze of water by gondola"],"이탈리아 아말피 해안":["Amalfi Coast, Italy","Cliff villages and lemon-scented roads"],"노르웨이 트롬쇠":["Tromsø, Norway","Aurora hunting in the Arctic"],"미국 하와이":["Hawaii, USA","Islands of surf, volcanoes and rainbows"],"미국 라스베이거스":["Las Vegas, USA","Shows and neon, a full sensory overload"],"미국 그랜드캐니언":["Grand Canyon, USA","Feeling small before a mighty canyon"],"캐나다 퀘벡":["Québec City, Canada","Europe in North America, a winter-festival fortress"],"멕시코 칸쿤":["Cancún, Mexico","All-inclusive rest on the Caribbean"],"페루 마추픽추":["Machu Picchu, Peru","Standing on Inca ruins above the clouds"],"볼리비아 우유니":["Uyuni, Bolivia","A salt flat that mirrors the sky"],"아르헨티나 파타고니아":["Patagonia, Argentina","Glaciers and peaks, trekking at the end of the world"],"브라질 리우데자네이루":["Rio de Janeiro, Brazil","Christ the Redeemer and Copacabana"],"호주 멜버른":["Melbourne, Australia","Laneway cafés and the Great Ocean Road"],"탄자니아 세렝게티":["Serengeti, Tanzania","The great migration before your eyes"],"남아공 케이프타운":["Cape Town, South Africa","Table Mountain and the Cape of Good Hope drive"]},"monthstay":{"태국 치앙마이":["Chiang Mai, Thailand","The digital-nomad mecca with slow rhythm and great cafés"],"인도네시아 발리 우붓":["Ubud, Bali","Yoga, meditation and coworking in one village"],"베트남 다낭":["Da Nang, Vietnam","Beachfront stays and easy flights, a safe first month abroad"],"말레이시아 쿠알라룸푸르":["Kuala Lumpur, Malaysia","English-friendly big city with great infrastructure"],"말레이시아 페낭":["Penang, Malaysia","Sea, street food and old lanes for a quiet long stay"],"대만 타이베이":["Taipei, Taiwan","Safe, delicious and easy city living"],"일본 후쿠오카":["Fukuoka, Japan","A tidy routine city near sea and hot springs"],"일본 오키나와":["Okinawa, Japan","Slow island time and beach walks for burnout recovery"],"포르투갈 리스본":["Lisbon, Portugal","Europe's nomad hub with hilly lanes and Atlantic sunsets"],"포르투갈 포르투":["Porto, Portugal","Wine and riverside, calmer than Lisbon"],"스페인 바르셀로나":["Barcelona, Spain","Beaches, art and late dinners to recharge"],"헝가리 부다페스트":["Budapest, Hungary","Thermal baths, night views and affordable Europe"],"체코 프라하":["Prague, Czechia","An old town where every walk is a painting"],"독일 베를린":["Berlin, Germany","Startups and art, free and experimental"],"조지아 트빌리시":["Tbilisi, Georgia","Wine, mountains and baths, easy for long stays"],"호주 멜버른":["Melbourne, Australia","The café capital, a month of art and coffee"],"캐나다 밴쿠버":["Vancouver, Canada","Sea, mountains and city in balance"],"멕시코 멕시코시티":["Mexico City, Mexico","Colorful neighborhoods and food, Latin America's nomad gateway"],"필리핀 세부":["Cebu, Philippines","Language schools and beaches in one go"],"아이슬란드 레이캬비크":["Reykjavík, Iceland","Deep focus in the silence of aurora season"],"일본 도쿄":["Tokyo, Japan","A routine-lover's metropolis of endless exhibits and food"],"일본 교토":["Kyoto, Japan","A month of temple walks and quiet lanes"],"일본 오사카":["Osaka, Japan","Lively food city with day trips across Kansai"],"일본 삿포로":["Sapporo, Japan","Cool summers and snowy winters"],"대만 타이난":["Tainan, Taiwan","Taiwan's old capital with heritage food in every lane"],"대만 가오슝":["Kaohsiung, Taiwan","Harbor-city ease and art-district walks"],"홍콩":["Hong Kong","The speed and night views of a compact finance city"],"중국 상하이":["Shanghai, China","A business metropolis where East meets West"],"중국 청두":["Chengdu, China","Pandas, hot pot and laid-back teahouses"],"싱가포르":["Singapore","A clean, safe and orderly city-state"],"베트남 호치민":["Ho Chi Minh City, Vietnam","A dynamic commercial city in a sea of scooters"],"베트남 하노이":["Hanoi, Vietnam","Lakes, old streets and daily pho"],"베트남 호이안":["Hoi An, Vietnam","A lantern-lit old town explored by bike"],"베트남 나트랑":["Nha Trang, Vietnam","Beach rest at friendly prices"],"태국 방콕":["Bangkok, Thailand","Food, shopping and nightlife around the clock"],"태국 푸켓":["Phuket, Thailand","Island rest and Muay Thai camps"],"태국 끄라비":["Krabi, Thailand","Limestone cliffs and emerald sea"],"라오스 루앙프라방":["Luang Prabang, Laos","Alms processions and the Mekong, the world's slowest mornings"],"캄보디아 시엠립":["Siem Reap, Cambodia","Walk Angkor Wat like your own neighborhood"],"말레이시아 코타키나발루":["Kota Kinabalu, Malaysia","Mount Kinabalu and island hopping"],"인도네시아 족자카르타":["Yogyakarta, Indonesia","Borobudur, traditional arts and student energy"],"인도네시아 발리 짱구":["Canggu, Bali","Surfing, coworking and the heart of the nomad community"],"스리랑카 갈레":["Galle, Sri Lanka","A fortress town and Indian Ocean surf"],"인도 고아":["Goa, India","Beaches, yoga and a free hippie spirit"],"인도 리시케시":["Rishikesh, India","The yoga capital, a month of practice by the Ganges"],"네팔 포카라":["Pokhara, Nepal","A lakeside month facing the Himalayas"],"몽골 울란바토르":["Ulaanbaatar, Mongolia","Base camp for steppe tours and vast freedom"],"우즈베키스탄 사마르칸트":["Samarkand, Uzbekistan","Silk Road blue domes and bazaars"],"카자흐스탄 알마티":["Almaty, Kazakhstan","A green city beneath the Tian Shan mountains"],"아랍에미리트 두바이":["Dubai, UAE","Skyscrapers, desert and the scale of a business hub"],"튀르키예 이스탄불":["Istanbul, Türkiye","The city of two continents, tea and bazaars"],"튀르키예 안탈리아":["Antalya, Türkiye","Mediterranean beaches and ancient ruins"],"스페인 마드리드":["Madrid, Spain","Museums, tapas and long nights"],"스페인 세비야":["Seville, Spain","Flamenco, orange trees and hot Andalusia"],"스페인 발렌시아":["Valencia, Spain","Beaches, paella and easy Mediterranean living"],"스페인 말라가":["Málaga, Spain","Sunshine all year, loved by retirees and nomads"],"스페인 그라나다":["Granada, Spain","Lanes and tapas beneath the Alhambra"],"스페인 라스팔마스":["Las Palmas, Spain","Europe's Hawaii with a surfing nomad scene"],"포르투갈 마데이라":["Madeira, Portugal","Atlantic flower island with trails and a nomad village"],"포르투갈 라고스":["Lagos, Portugal","Golden cliffs and surf"],"이탈리아 로마":["Rome, Italy","2,000 years of history on every walk, plus gelato"],"이탈리아 피렌체":["Florence, Italy","Days inside Renaissance art, cooking classes included"],"이탈리아 밀라노":["Milan, Italy","The heart of fashion and design"],"이탈리아 볼로냐":["Bologna, Italy","Europe's oldest university and a food capital"],"이탈리아 팔레르모":["Palermo, Italy","Gritty markets and Sicilian sunshine"],"프랑스 파리":["Paris, France","Museums, cafés and parks, every day a movie scene"],"프랑스 니스":["Nice, France","Riviera walks and day trips to small towns"],"프랑스 리옹":["Lyon, France","France's food capital, calmer than Paris"],"프랑스 보르도":["Bordeaux, France","An elegant riverside city in wine country"],"영국 런던":["London, UK","Free museums and world cultures in one city"],"영국 에든버러":["Edinburgh, UK","Castles, hills and literary romance"],"아일랜드 더블린":["Dublin, Ireland","Pub music and literature"],"네덜란드 암스테르담":["Amsterdam, Netherlands","Canals, bikes and open creativity"],"덴마크 코펜하겐":["Copenhagen, Denmark","Hygge life in a cycling city"],"스웨덴 스톡홀름":["Stockholm, Sweden","A design city built on islands"],"노르웨이 베르겐":["Bergen, Norway","Gateway to the fjords, rain and rainbows"],"핀란드 헬싱키":["Helsinki, Finland","Saunas, minimal design and Nordic calm"],"오스트리아 빈":["Vienna, Austria","Classical music, cafés and top livability"],"스위스 루체른":["Lucerne, Switzerland","Lakes, Alps and polished rest"],"독일 뮌헨":["Munich, Germany","Beer gardens and the Alps nearby"],"폴란드 크라쿠프":["Kraków, Poland","Medieval square and friendly prices, a hidden gem"],"크로아티아 두브로브니크":["Dubrovnik, Croatia","The Adriatic from the city walls"],"크로아티아 스플리트":["Split, Croatia","A beach city living inside a Roman palace"],"그리스 아테네":["Athens, Greece","City of philosophy and gateway to the islands"],"그리스 크레타":["Crete, Greece","Slow olive-island villages and beaches"],"몰타 발레타":["Valletta, Malta","English schools and the Mediterranean in a small, safe island"],"에스토니아 탈린":["Tallinn, Estonia","A medieval old town in a digital nation"],"슬로베니아 류블랴나":["Ljubljana, Slovenia","A small green capital near Lake Bled"],"미국 뉴욕":["New York, USA","A city of ambition, networking every day"],"미국 로스앤젤레스":["Los Angeles, USA","Sunshine, beaches and the entertainment capital"],"미국 샌프란시스코":["San Francisco, USA","The heart of tech, hills and fog"],"미국 포틀랜드":["Portland, USA","Forests, coffee and quirky small-city vibes"],"미국 호놀룰루":["Honolulu, USA","Waikiki and surfing"],"미국 오스틴":["Austin, USA","Live music and startups"],"미국 보스턴":["Boston, USA","The academic air of Harvard and MIT"],"캐나다 토론토":["Toronto, Canada","A multicultural city for language and career exploring"],"캐나다 몬트리올":["Montréal, Canada","France in North America, the festival city"],"멕시코 오악사카":["Oaxaca, Mexico","Traditional crafts and great food"],"멕시코 툴룸":["Tulum, Mexico","Yoga and beaches in a Caribbean jungle"],"콜롬비아 메데진":["Medellín, Colombia","City of eternal spring, a nomad favorite"],"아르헨티나 부에노스아이레스":["Buenos Aires, Argentina","Tango and steak, the Paris of South America"],"페루 쿠스코":["Cusco, Peru","The high Inca city on the way to Machu Picchu"],"브라질 리우데자네이루":["Rio de Janeiro, Brazil","Beaches, samba and hot energy"],"칠레 산티아고":["Santiago, Chile","An orderly city embraced by the Andes"],"코스타리카 산타테레사":["Santa Teresa, Costa Rica","Jungle, surf and pura vida life"],"호주 시드니":["Sydney, Australia","Where sea meets city, a working-holiday classic"],"호주 브리즈번":["Brisbane, Australia","Warm weather, easygoing city near the Gold Coast"],"호주 퍼스":["Perth, Australia","The calm of the world's most remote big city"],"뉴질랜드 오클랜드":["Auckland, New Zealand","Volcanic city of sails, safe and English-speaking"],"뉴질랜드 퀸스타운":["Queenstown, New Zealand","Bungee, skiing and an adventure paradise"],"남아공 케이프타운":["Cape Town, South Africa","Table Mountain, wineries and wild nature"],"모로코 마라케시":["Marrakech, Morocco","Medina lanes overflowing with color and scent"],"이집트 다합":["Dahab, Egypt","Red Sea diving and a hidden nomad village"],"탄자니아 잔지바르":["Zanzibar, Tanzania","Spice island and Indian Ocean beaches"]}};
+/* ---------- English edition (?lang=en) ---------- */
+const EL_EN={목:'Wood',화:'Fire',토:'Earth',금:'Metal',수:'Water'};
+const EL_ADJ_EN={목:'Green',화:'Red',토:'Yellow',금:'White',수:'Black'};
+const STEM_EN=i=>`${i%2?'Yin':'Yang'} ${EL_EN[STEM_EL[i]]}`;
+const ANIMAL_EN=['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+const MONTH_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WEEK_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const TERM_EN=['Start of Spring','Awakening of Insects','Clear and Bright','Start of Summer','Grain in Ear','Minor Heat','Start of Autumn','White Dew','Cold Dew','Start of Winter','Major Snow','Minor Cold'];
+const GROUP_EN={비:'Self · Drive',식:'Output · Expression',재:'Wealth · Results',관:'Power · Structure',인:'Resource · Learning'};
+const NICK_EN={INTJ:'Architect',INTP:'Logician',ENTJ:'Commander',ENTP:'Debater',INFJ:'Advocate',INFP:'Mediator',ENFJ:'Protagonist',ENFP:'Campaigner',ISTJ:'Logistician',ISFJ:'Defender',ESTJ:'Executive',ESFJ:'Consul',ISTP:'Virtuoso',ISFP:'Adventurer',ESTP:'Entrepreneur',ESFP:'Entertainer'};
+const DM_EN=[
+ ['a Great Tree','Energy that grows straight up. Once the cause feels right you move first, and you rarely change direction. Your only weak spot: not knowing how to bend.'],
+ ['a Wildflower','You bloom even between rocks. You find your way through people and reshape yourself to fit any situation. Soft on the outside, tough on the inside.'],
+ ['the Sun','You shine openly wherever you are. The more attention you get, the brighter you glow, and honesty is your best weapon. When you burn out, you burn out fast, so pace yourself.'],
+ ['a Candle','Warmth and focus that light up one person deeply. Quiet outside, but your passion lasts. You shine in the details.'],
+ ['a Great Mountain','A steady weight that rarely shakes, so people lean on you. Great at mediating and embracing others, though it takes you a while to move.'],
+ ['Fertile Soil','A practical grower of people and projects. Grounded and open to everything. Just don\'t forget your own share while caring for others.'],
+ ['a Rock','An icon of decisiveness and loyalty. When you believe something is right, you cut through and push ahead. A reformer at heart, though your words can get sharp.'],
+ ['a Jewel','A delicate perfectionist who shines brighter the more you are polished. High taste, high standards. You grow fast where you are recognized.'],
+ ['the Ocean','Big, free-flowing energy. Wise and embracing, strongest on a big stage. Without a direction your energy scatters, so you need a clear goal.'],
+ ['Gentle Rain','An intuitive strategist who quietly soaks in and changes the world. Deeply sensitive and good at reading hearts. Your influence is big even when unseen.']
+];
+const EL_INFO_EN={
+ 목:{colors:['Forest Green','Sage','Teal'],dir:'East',item:'a wooden journal or a potted plant',stress:'A forest walk, repotting a plant, or signing up for a new class',partner:'Someone who reaches out first to try new things with you',taste:'Sour'},
+ 화:{colors:['Vermilion','Coral','Sunset Orange'],dir:'South',item:'a red lipstick or a warm mood lamp',stress:'A sweaty workout, karaoke, or a long chat with friends',partner:'Someone expressive with big reactions',taste:'Bitter & smoky'},
+ 토:{colors:['Camel','Mustard','Beige'],dir:'Center (close to home)',item:'a ceramic mug or leather goods',stress:'Cooking, tidying one drawer, or a cup of warm grain tea',partner:'Someone steady who keeps their promises',taste:'Sweet'},
+ 금:{colors:['Gunmetal','Off-white','Champagne Gold'],dir:'West',item:'a metal watch or silver accessories',stress:'Decluttering, a sauna, or planning your day on paper',partner:'Someone with clear boundaries who decides firmly',taste:'Spicy'},
+ 수:{colors:['Navy','Charcoal Black','Deep Sky'],dir:'North',item:'a black fountain pen or an insulated tumbler',stress:'A warm bath, music alone, or journaling before bed',partner:'Someone who reads your heart without words',taste:'Salty'}
+};
+const GOD_EN={
+ 비견:{n:'Companion',kw:'Independence & Rivalry',year:'A time to grow your own game with your own strength. Peers and rivals with similar goals multiply, so decide early who to team up with and who to compete with.',month:'A good month to take the lead. Share roles instead of carrying it all, and results grow.',do:'Start a project under your own name',dont:'Refusing help out of pride'},
+ 겁재:{n:'Rival',kw:'Competition & Spending',year:'Opportunity and competition both run high. Money comes in and goes out easily, so think twice about big purchases, lending, or co-signing.',month:'A competitive month. Guard your wallet and win with skill.',do:'Enter a pitch or competition',dont:'Impulse buying, lending money'},
+ 식신:{n:'Talent',kw:'Talent & Ease',year:'Results follow when you do what you love. Spend time on planning, content, and building expertise that brings out your talent.',month:'Ideas flow freely. Perfect for updating your portfolio or blog.',do:'Publish your portfolio or content',dont:'Only doing what is comfortable'},
+ 상관:{n:'Rebel',kw:'Expression & Change',year:'Your words and ideas become weapons, but clashes with bosses and institutions come easily. If you think about changing jobs, decide with a checklist, not emotions.',month:'You will have a lot to say. Pause one beat before speaking in meetings.',do:'Show what makes you different in interviews',dont:'Blunt words to your boss, quitting in anger'},
+ 편재:{n:'Windfall',kw:'Expansion & Opportunity',year:'Your reach and network expand, and money flows bigger. More side-income offers arrive, but the shinier the offer, the more it needs checking.',month:'People and chances gather. Say yes to meetings, be careful with contracts.',do:'Networking and outside meetings',dont:'Saying yes to unchecked offers'},
+ 정재:{n:'Steady Wealth',kw:'Stability & Harvest',year:'What you built steadily comes back honestly. The best year for salary talks, saving habits, and solid routines.',month:'Diligence turns into numbers. Organize your results before reviews.',do:'Prepare your salary and results records',dont:'Hoping for luck instead of effort'},
+ 편관:{n:'Pressure',kw:'Pressure & Breakthrough',year:'Responsibility and stress grow, but if you hold on you level up. Taking care of your body and mind decides this year.',month:'Work piles up and tension rises. Keep only your top three priorities.',do:'Face the hardest task head-on',dont:'Overwork and too little sleep'},
+ 정관:{n:'Recognition',kw:'Recognition & Position',year:'Organizations notice you. Strong luck for exams, promotions, and belonging, so go for applications and reviews.',month:'A month of evaluation and recognition. Push on applications, interviews, and promotions.',do:'Submit applications, go to interviews',dont:'Ignoring rules, missing deadlines'},
+ 편인:{n:'Intuition',kw:'Intuition & Shift',year:'New fields, study, and certificates call to you. Your thoughts multiply, so set a deadline first.',month:'Your instincts sharpen. Great for starting something new, as long as it doesn\'t stay in your head.',do:'Sign up for a new course',dont:'Overthinking and delaying'},
+ 정인:{n:'Mentor',kw:'Learning & Helpers',year:'Helpful people appear and learning brings luck. A good flow for study, certificates, mentoring, and signing documents.',month:'Helpful people are around. Reach out first and ask for advice.',do:'Contact a mentor or senior',dont:'Trying to solve everything alone'}
+};
+const MBTI_TWIST_EN={
+ 관:m=>m[3]==='J'?'This flow favors J types who like clear rules. Just don\'t hold principles so tightly that you miss chances.':'Rules and deadlines increase. For P types, keeping one deadline calendar changes how others see you.',
+ 인:m=>m[0]==='I'?'A study flow made for deep-diving I types. Fix one hour of learning every day.':'E types grow twice as fast through study groups. Teaching others is learning too.',
+ 식:m=>m[0]==='E'?'Chances come through speaking and presenting. The more stages an E type steps on, the bigger the luck.':'I types quietly gain influence through writing and content. Try a blog or a newsletter.',
+ 재:m=>m[2]==='T'?'Great for proving results with numbers. T types should set their success metrics in advance.':'Caring for people comes back as opportunity. F types should practice saying no, too.',
+ 비:m=>m[1]==='N'?'You will want to build something new. N types should test it as a side project first.':'Win with proven methods. The S-type eye for detail makes the difference.'
+};
+const REL_EN=[['lover','💑 Partner / Crush'],['spouse','💍 Spouse'],['parent','👨‍👩‍👧 Parent'],['child','👶 Child'],['sibling','🧑‍🤝‍🧑 Sibling'],['friend','🤝 Friend'],['coworker','💼 Coworker']];
+const CARE_EN={
+  elem:'You need different energies. Consciously split time to recharge alone and time to recharge together.',
+  stem:'Your ways of expressing can land differently. For important talks, share your intention before your conclusion.',
+  day:'Align daily rhythms (sleep, meals, weekend plans) early and you will clash far less.',
+  year:'Talk early about differences in upbringing and values.',
+  mbti:'When interests diverge, ask about what they love first.'
+};
+// [지역, 표시명, IANA 시간대, 경도] — 한국은 기존 보정 규칙(서머타임·UTC+8:30)을 그대로 쓰도록 시간대 없이 둠
+const PLACES=[
+ ['Korea','South Korea',null,127.5],
+ ['Americas','USA · New York / East','America/New_York',-74.0],['Americas','USA · Chicago / Central','America/Chicago',-87.6],['Americas','USA · Denver / Mountain','America/Denver',-105.0],
+ ['Americas','USA · Phoenix (Arizona)','America/Phoenix',-112.1],['Americas','USA · Los Angeles / Pacific','America/Los_Angeles',-118.2],['Americas','USA · Anchorage','America/Anchorage',-149.9],['Americas','USA · Honolulu','Pacific/Honolulu',-157.9],
+ ['Americas','Canada · Toronto','America/Toronto',-79.4],['Americas','Canada · Vancouver','America/Vancouver',-123.1],['Americas','Mexico · Mexico City','America/Mexico_City',-99.1],
+ ['Americas','Brazil · São Paulo','America/Sao_Paulo',-46.6],['Americas','Argentina · Buenos Aires','America/Argentina/Buenos_Aires',-58.4],['Americas','Chile · Santiago','America/Santiago',-70.7],
+ ['Americas','Colombia · Bogotá','America/Bogota',-74.1],['Americas','Peru · Lima','America/Lima',-77.0],
+ ['Europe','UK · London','Europe/London',-0.1],['Europe','Ireland · Dublin','Europe/Dublin',-6.3],['Europe','France · Paris','Europe/Paris',2.4],['Europe','Germany · Berlin','Europe/Berlin',13.4],
+ ['Europe','Spain · Madrid','Europe/Madrid',-3.7],['Europe','Italy · Rome','Europe/Rome',12.5],['Europe','Netherlands · Amsterdam','Europe/Amsterdam',4.9],['Europe','Sweden · Stockholm','Europe/Stockholm',18.1],
+ ['Europe','Poland · Warsaw','Europe/Warsaw',21.0],['Europe','Türkiye · Istanbul','Europe/Istanbul',29.0],['Europe','Russia · Moscow','Europe/Moscow',37.6],
+ ['Middle East & Africa','Egypt · Cairo','Africa/Cairo',31.2],['Middle East & Africa','Nigeria · Lagos','Africa/Lagos',3.4],['Middle East & Africa','South Africa · Johannesburg','Africa/Johannesburg',28.0],
+ ['Middle East & Africa','UAE · Dubai','Asia/Dubai',55.3],['Middle East & Africa','Saudi Arabia · Riyadh','Asia/Riyadh',46.7],
+ ['Asia','India · New Delhi','Asia/Kolkata',77.2],['Asia','India · Mumbai','Asia/Kolkata',72.9],['Asia','Pakistan · Karachi','Asia/Karachi',67.0],['Asia','Bangladesh · Dhaka','Asia/Dhaka',90.4],
+ ['Asia','Kazakhstan · Almaty','Asia/Almaty',76.9],['Asia','Uzbekistan · Tashkent','Asia/Tashkent',69.2],['Asia','Mongolia · Ulaanbaatar','Asia/Ulaanbaatar',106.9],
+ ['Asia','Thailand · Bangkok','Asia/Bangkok',100.5],['Asia','Vietnam · Hanoi','Asia/Ho_Chi_Minh',105.8],['Asia','Vietnam · Ho Chi Minh City','Asia/Ho_Chi_Minh',106.7],
+ ['Asia','Malaysia · Kuala Lumpur','Asia/Kuala_Lumpur',101.7],['Asia','Singapore','Asia/Singapore',103.8],['Asia','Indonesia · Jakarta','Asia/Jakarta',106.8],['Asia','Philippines · Manila','Asia/Manila',121.0],
+ ['Asia','China · Beijing','Asia/Shanghai',116.4],['Asia','China · Shanghai','Asia/Shanghai',121.5],['Asia','Hong Kong','Asia/Hong_Kong',114.2],['Asia','Taiwan · Taipei','Asia/Taipei',121.5],
+ ['Asia','Japan · Tokyo','Asia/Tokyo',139.7],['Asia','Japan · Osaka','Asia/Tokyo',135.5],
+ ['Oceania','Australia · Sydney','Australia/Sydney',151.2],['Oceania','Australia · Melbourne','Australia/Melbourne',145.0],['Oceania','Australia · Brisbane','Australia/Brisbane',153.0],
+ ['Oceania','Australia · Perth','Australia/Perth',115.9],['Oceania','New Zealand · Auckland','Pacific/Auckland',174.8]
+];
+
+// 해당 시간대에서 그 날짜·시각의 UTC 오프셋(분). 브라우저 내장 tz 데이터로 과거 서머타임까지 반영
+function tzOffset(tz,y,m,d,min){
+  const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+  const wall=t=>{const p={};f.formatToParts(new Date(t)).forEach(x=>{p[x.type]=x.value});return Date.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute)};
+  const target=Date.UTC(y,m-1,d,0,min);
+  let t=target;
+  for(let i=0;i<3;i++)t=target-(wall(t)-t);
+  return Math.round((wall(t)-t)/60000);
+}
+function placeOf(v){
+  if(v==='device'){
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,y=new Date().getFullYear();
+    const std=Math.min(tzOffset(tz,y,1,15,720),tzOffset(tz,y,7,15,720));
+    return {tz,lng:std/4,label:`This device's time zone (${tz})`};
+  }
+  const p=PLACES[+v];
+  return {tz:p[2],lng:p[3],label:p[1]};
+}
+// 해외 팬에게 낯선 국내 예능·트로트 인물은 영어판 K-스타 후보에서 제외
+const EN_SKIP=new Set(['강호동','신동엽','이영자','박나래','김숙','송은이','장도연','전현무','조세호','이수근','서장훈','김성주','이경규','박미선','김준현','문세윤','양세형','양세찬','이용진','홍진경','안영미','정형돈','노홍철','탁재훈','붐','박경림','김신영','장성규','데프콘','김병만','김민경','이은지','송가인','장윤정','영탁','이찬원']);
+const EN_POOL={};
+function tr(key,it){const t=EN&&EN_ITEM[key]&&EN_ITEM[key][it[0]];return t||[it[0],it[4]]}
+const an=w=>(/^[AEIOU]/.test(w)?'an ':'a ')+w;
+const pillEN=e=>`<span class="pill" style="background:${EL_SOFT[e]};color:${EL_COLOR[e]}">${EL_EMOJI[e]} ${EL_HANJA[e]} ${EL_EN[e]}</span>`;
+
+function crossTypeEN(R){
+  const s=EL_EN[R.dom],m=EL_EN[R.mDom],y=EL_EN[R.yong];
+  if(R.dom===R.mDom)return['Synergy type',`Your inborn nature (${s}) and your current personality (${m}) point the same way. Your strengths are vivid, but so are your blind spots, so consciously add ${y} energy to stay balanced.`];
+  if(GEN[R.dom]===R.mDom)return['Blooming type',`Your saju's ${s} energy naturally blossomed into a ${m}-leaning MBTI. Nothing is put on: people meet the real you, and first impressions match reality.`];
+  if(GEN[R.mDom]===R.dom)return['Rooted type',`Your current ${m} side keeps feeding your inborn ${s} energy. You get stronger with every experience, the kind of person who gets better after thirty.`];
+  if(CTRL[R.dom]===R.mDom)return['Restrained type',`The ${s} energy inside keeps your outward ${m} side in check. You are much tougher than you look, and you shine in a crisis.`];
+  return['Plot-twist type',`Your outward ${m} side presses down your inborn ${s} energy. People often say you are full of surprises, and wearing a social mask too long drains you. Alone time to recharge is a must.`];
+}
+function relNoteEN(rel,unit){
+  if(rel.includes('chung'))return `${unit} clashes with your Day Branch. Moves, job changes, or transfers come easily, so review big decisions carefully and look after your condition.`;
+  if(rel.includes('hap'))return `${unit} forms a Six Harmony with your Day Branch. Good connections and collaborators are coming in.`;
+  if(rel.includes('sam'))return `${unit} joins your Day Branch in a Triple Harmony, great for teaming up with people who share your goals.`;
+  return '';
+}
+
+function personFieldsEN(p,partner){
+  const yrs=['<option value="">Year</option>'];for(let y=THIS_YEAR;y>=1930;y--)yrs.push(`<option value="${y}">${y}</option>`);
+  const ms='<option value="">Month</option>'+MONTH_FULL.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+  const ds='<option value="">Day</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+  const hrs=Array.from({length:24},(_,h)=>{const hh=String(h).padStart(2,'0');return `<option value="${h}">${h%12||12} ${h<12?'AM':'PM'} (${hh}:00–${hh}:59)</option>`}).join('');
+  const groups=[...new Set(PLACES.map(x=>x[0]))];
+  const places='<option value="">Choose a city in your birth time zone</option>'+groups.map(g=>`<optgroup label="${g}">${PLACES.map((x,i)=>x[0]===g?`<option value="${i}">${x[1]}</option>`:'').join('')}</optgroup>`).join('')
+    +'<optgroup label="Other"><option value="device">Not listed: use this device\'s time zone</option></optgroup>';
+  const seg=(name,vals)=>`<div class="seg">${vals.map(([v,t])=>`<label><input type="radio" name="${p}${name}" value="${v}"><span>${t}</span></label>`).join('')}</div>`;
+  const mb=[[['E','Extravert'],['I','Introvert']],[['N','Intuitive'],['S','Sensing']],[['T','Thinking'],['F','Feeling']],[['J','Judging'],['P','Perceiving']]];
+  return `
+  <div class="field"><label for="${p}name">Name (nickname is fine)</label><input id="${p}name" maxlength="16" autocomplete="off" placeholder="${partner?'e.g. Alex':'e.g. Jamie'}"></div>
+  ${partner?`<div class="field"><label for="${p}rel">Your relationship</label><select id="${p}rel">${REL_EN.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`:''}
+  <div class="field"><label>Date of birth</label>
+    <div class="ymd"><select id="${p}yy" aria-label="Birth year" class="empty">${yrs.join('')}</select><select id="${p}mm" aria-label="Birth month" class="empty">${ms}</select><select id="${p}dd" aria-label="Birth day" class="empty">${ds}</select></div>
+    <p class="date-prev" id="${p}datePrev" aria-live="polite"></p>
+  </div>
+  <div class="field"><label for="${p}place">Place of birth</label>
+    <select id="${p}place" class="empty">${places}</select>
+    <p class="hint">Saju uses local solar time, so we convert your birth time with that city's time-zone history (daylight saving included).</p>
+  </div>
+  <div class="field"><label for="${p}hour">Time of birth</label>
+    <select id="${p}hour"><option value="-1">I don't know (skip the hour pillar)</option>${hrs}</select>
+    <details class="exact"><summary>⏱️ I know the exact minute</summary><input type="time" id="${p}time" aria-label="Exact birth time"></details>
+  </div>
+  <div class="field"><label>Gender</label>${seg('g',[['M','Male'],['F','Female']])}</div>
+  <div class="field"><label>MBTI <small style="font-weight:600;color:var(--ink-500)">— one from each row</small></label>
+    <div class="mbti-grid" id="${p}mbtiGrid">${mb.map((pair,i)=>`<div class="seg">${pair.map(([l,w])=>`<label><input type="radio" name="${p}m${i}" value="${l}"><span>${l}<small>${w}</small></span></label>`).join('')}</div>`).join('')}</div>
+    ${partner?`<label class="check"><input type="checkbox" id="${p}nombti">I don't know their MBTI (saju only)</label>`:''}
+  </div>`;
+}
+function previewDateEN(p){
+  const out=$(`#${p}datePrev`),y=+$(`#${p}yy`).value,m=+$(`#${p}mm`).value,d=+$(`#${p}dd`).value;
+  ['yy','mm','dd','place'].forEach(k=>$(`#${p}${k}`).classList.toggle('empty',!$(`#${p}${k}`).value));
+  out.classList.remove('bad');out.textContent='';
+  if(!y||!m||!d)return;
+  if(d>daysIn(y,m)){out.classList.add('bad');out.textContent=`⚠️ ${MONTH_FULL[m-1]} ${y} only has ${daysIn(y,m)} days`;return}
+  out.textContent=`✅ ${MONTH_FULL[m-1]} ${d}, ${y}`;
+}
+function wireFieldsEN(p){
+  ['yy','mm','dd','place'].forEach(k=>$(`#${p}${k}`).addEventListener('change',()=>previewDateEN(p)));
+  const nm=$(`#${p}nombti`);
+  if(nm)nm.addEventListener('change',()=>{$(`#${p}mbtiGrid`).style.opacity=nm.checked?.35:1;$(`#${p}mbtiGrid`).querySelectorAll('input').forEach(i=>i.disabled=nm.checked)});
+}
+function readPersonEN(p){
+  const val=s=>$(`#${p}${s}`).value;
+  const radio=n=>(document.querySelector(`input[name=${p}${n}]:checked`)||{}).value;
+  const y=+val('yy'),m=+val('mm'),d=+val('dd');
+  if(!y||!m||!d)return {error:'Please choose the year, month, and day of birth.',focus:!y?'yy':!m?'mm':'dd'};
+  if(d>daysIn(y,m))return {error:`${MONTH_FULL[m-1]} ${y} only has ${daysIn(y,m)} days.`,focus:'dd'};
+  const today=new Date();
+  if(ymdNum(y,m,d)>ymdNum(today.getFullYear(),today.getMonth()+1,today.getDate()))return {error:'Future dates are not allowed.',focus:'yy'};
+  if(val('place')==='')return {error:'Please choose your place of birth (or any city in the same time zone).',focus:'place'};
+  if(!radio('g'))return {error:'Please choose a gender.'};
+  const noMb=$(`#${p}nombti`)&&$(`#${p}nombti`).checked;
+  const miss=noMb?-1:[0,1,2,3].findIndex(i=>!radio('m'+i));
+  if(miss>=0)return {error:`Please pick one in the MBTI ${['E/I','N/S','T/F','J/P'][miss]} row.${$(`#${p}nombti`)?' Not sure? Tick "I don\'t know their MBTI".':''}`};
+  let P;
+  try{P=placeOf(val('place'));if(P.tz)tzOffset(P.tz,y,m,d,720)}catch(err){return {error:'This browser cannot read time-zone data. Please update your browser or pick "South Korea".',focus:'place'}}
+  const t=val('time'),h=+val('hour');
+  const clockMin=t?(+t.slice(0,2))*60+(+t.slice(3,5)):(h>=0?h*60+30:null);
+  const mbti=noMb?'':[0,1,2,3].map(i=>radio('m'+i)).join('');
+  return {name:val('name').trim(),cal:'S',leap:false,inY:y,inM:m,inD:d,y,m,d,clockMin,exact:!!t,hourSel:h,time:t,
+    gender:radio('g'),mbti,seed:`${y}-${m}-${d}${mbti}`,rel:$(`#${p}rel`)?val('rel'):null,lun:null,
+    tz:P.tz,lng:P.lng,placeLabel:P.label,place:val('place')};
+}
+
+function partnerEN(R){
+  const hap=HAP[R.dmStem],yb=R.P.year[1];
+  const sam=SAM.find(g=>g.includes(yb)).filter(x=>x!==yb);
+  const mm=MBTI_MATCH[R.mbti],y=EL_EN[R.yong];
+  return topBlock('💞',mm.join(' · '),`${EL_INFO_EN[R.yong].partner}. Someone carrying the <b>${y}</b> energy you lack brings balance to your life.`,[`MBTI match ${mm[0]}`,`${y} energy`])
+  +`<div class="runner"><b><span class="em" aria-hidden="true">🔗</span>Stem harmony</b><span>A mysterious pull toward ${STEM_H[hap]} ${STEM_EN(hap)} Day Masters</span></div>
+  <div class="runner"><b><span class="em" aria-hidden="true">🐾</span>Best zodiac signs</b><span>${sam.map(x=>ANIMAL_EN[x]).join(' · ')} (Triple Harmony), ${ANIMAL_EN[YUK[yb]]} (Six Harmony)</span></div>`;
+}
+function colorEN(R){
+  const c=EL_INFO[R.yong].colors,n=EL_INFO_EN[R.yong].colors;
+  const avoid=EL.find(e=>CTRL[e]===R.yong);
+  return `<div class="sw">${c.map(([h],i)=>`<div><i style="background:${h}"></i>${n[i]}<br><small>${h}</small></div>`).join('')}</div>
+  <div class="runner"><b><span class="em" aria-hidden="true">👔</span>How to use it</b><span>A tie, scarf, or notebook cover on interview, pitch, or first-date days</span></div>
+  <div class="runner"><b><span class="em" aria-hidden="true">${EL_EMOJI[R.dmEl]}</span>Your born color</b><span>${EL_EN[R.dmEl]} · ${EL_INFO_EN[R.dmEl].colors[0]}</span></div>
+  <div class="runner"><b><span class="em" aria-hidden="true">🚫</span>Avoid on big days</b><span>${EL_EN[avoid]} tones (${EL_INFO_EN[avoid].colors[0]})</span></div>`;
+}
+
+function fortuneEN(R){
+  const F=buildFortune(R);R.fortune=F;
+  const Y=F.Y,G=GOD_EN;
+  const yMonths=F.months.filter(o=>o.y===Y.ty);
+  const best=[...yMonths].sort((a,b)=>b.score-a.score).slice(0,3).sort((a,b)=>a.m-b.m);
+  const worst=[...yMonths].sort((a,b)=>a.score-b.score).slice(0,2).sort((a,b)=>a.m-b.m);
+  const cats=[['💼 Career','career'],['💰 Money','money'],['💘 Love','love'],['💪 Health','health'],['📚 Study','study']];
+  const bar=(l,v)=>`<div class="comp-row"><b>${l}</b><div class="bar-track"><div class="fill" style="width:${v}%"></div></div><span style="font-weight:800;text-align:right">${v}</span></div>`;
+  const note=relNoteEN(Y.rel,'This year\'s energy');
+  const sel=F.months.findIndex(o=>o.now);
+  return `
+  <h2 class="sec-title" id="sec-year">📅 ${Y.ty} Yearly Fortune</h2>
+  <p class="sec-sub">${STEM_H[Y.stem]}${BR_H[Y.branch]} · Year of the ${EL_ADJ_EN[STEM_EL[Y.stem]]} ${ANIMAL_EN[Y.branch]} · first half ${STEM_H[Y.stem]} (${G[Y.gs].n}) / second half ${BR_H[Y.branch]} (${G[Y.gb].n})</p>
+  <section class="card year">
+    <div class="gauge"><div class="ring" style="--p:${Y.score}" role="img" aria-label="Overall ${Y.score} out of 100"><div>${Y.score}</div></div>
+      <div><small style="color:var(--ink-500);font-weight:700">${Y.ty} overall</small><br><b style="font-size:19px;line-height:1.35">${G[Y.gs].kw} → ${G[Y.gb].kw}</b></div></div>
+    ${cats.map(([l,k])=>bar(l,Y[k])).join('')}
+    <div class="duo-box">
+      <div class="good"><b>🌱 First half · ${G[Y.gs].n} energy</b>${G[Y.gs].year}</div>
+      <div class="good" style="background:#eef3ff"><b>🍂 Second half · ${G[Y.gb].n} energy</b>${G[Y.gb].year}</div>
+      ${note?`<div class="care"><b>🔁 Wild card of the year</b>${note}</div>`:''}
+      <div style="background:#f5f0ff"><b>🧬 One line for ${R.mbti} this year</b>${MBTI_TWIST_EN[groupOf(R.dmEl,Y.se)](R.mbti)}</div>
+    </div>
+    <div class="runner"><b>🍀 Lucky months</b><span>${best.map(o=>MONTH_FULL[o.m-1]).join(' · ')}</span></div>
+    <div class="runner"><b>🧯 Careful months</b><span>${worst.map(o=>MONTH_FULL[o.m-1]).join(' · ')}</span></div>
+  </section>
+
+  <h2 class="sec-title" id="sec-month">🗓️ Monthly Fortune</h2>
+  <p class="sec-sub">Tap a month for details and lucky days. Each month's energy switches on its solar-term date.</p>
+  <section class="card">
+    <div class="mchart" role="tablist" aria-label="Choose a month">${F.months.map((o,i)=>`<button type="button" role="tab" class="mbar${o.now?' now':''}" data-i="${i}" aria-selected="${i===sel}" aria-label="${MONTH_FULL[o.m-1]} ${o.y}, ${o.score} points"><span class="v">${o.score}</span><i style="height:${Math.max(8,(o.score-30)*1.4)}px"></i><span class="l">${o.now?'Now':(o.y!==Y.ty?`'${String(o.y).slice(2)} `:'')+MONTH_EN[o.m-1]}</span></button>`).join('')}</div>
+    <div id="monthDetail"></div>
+  </section>`;
+}
+function monthDetailEN(R,o){
+  const st=termStart(o.y,o.m,o.branch),k=mod(o.branch-2,12),L=dayLuck(R,o.y,o.m),G=GOD_EN;
+  const note=relNoteEN(o.rel,'This month\'s energy');
+  const mini=[['💼','Career',o.career],['💰','Money',o.money],['💘','Love',o.love],['💪','Health',o.health]];
+  return `<div class="mhead"><div><small>${MONTH_FULL[o.m-1]} ${o.y}${o.now?' · this month':''}</small><h3>${STEM_H[o.stem]}${BR_H[o.branch]} month · ${G[o.gb].kw}</h3><small>This energy starts on ${MONTH_EN[o.m-1]} ${st} (${TERM_EN[k]})</small></div><div class="mscore">${o.score}<small>pts</small></div></div>
+  <div class="mini">${mini.map(([e,l,v])=>`<div><span aria-hidden="true">${e}</span>${l}<b>${v}</b></div>`).join('')}</div>
+  <p style="font-size:14.5px;margin-top:12px">${G[o.gb].month}${o.gs!==o.gb?` On the surface, ${G[o.gs].n} energy adds a touch of ${G[o.gs].kw.split(' & ')[0].toLowerCase()}.`:''}</p>
+  ${note?`<div class="warn">🔁 ${note}</div>`:''}
+  <div class="runner"><b>✅ Good to do</b><span>${G[o.gb].do}</span></div>
+  <div class="runner"><b>⛔ Better to avoid</b><span>${G[o.gb].dont}</span></div>
+  <div class="runner"><b>🍀 Lucky days</b><span>${L.good.map(x=>x.label).join('<br>')}</span></div>
+  ${L.bad.length?`<div class="runner"><b>⚠️ Careful days</b><span>${L.bad.map(x=>x.label).join('<br>')}</span></div>`:''}`;
+}
+
+function renderEN(R){
+  const PK=[['Hour','hour'],['Day','day'],['Month','month'],['Year','year']];
+  const ch=(h,sub,e)=>`<div class="ch" style="background:${EL_SOFT[e]};color:${EL_COLOR[e]}"><b>${h}</b><small>${sub}</small></div>`;
+  const pill=PK.map(([lbl,k])=>{
+    const p=R.P[k];
+    if(!p)return `<div class="pillar"><div class="lbl">${lbl}</div><div class="ch unknown"><b>?</b><small>unknown</small></div><div class="ch unknown"><b>?</b><small>unknown</small></div></div>`;
+    return `<div class="pillar ${k==='day'?'day':''}"><div class="lbl">${lbl}${k==='day'?' (you)':''}</div>${ch(STEM_H[p[0]],`${p[0]%2?'Yin':'Yang'} ${EL_EMOJI[STEM_EL[p[0]]]}${EL_EN[STEM_EL[p[0]]]}`,STEM_EL[p[0]])}${ch(BR_H[p[1]],`${ANIMAL_EN[p[1]]} ${EL_EMOJI[BR_EL[p[1]]]}`,BR_EL[p[1]])}</div>`;
+  }).join('');
+  const bars=EL.map(e=>`<div class="bar-row"><b style="color:${EL_COLOR[e]}">${EL_EMOJI[e]} ${EL_EN[e]}</b>
+    <div class="bar-track"><div class="bar-saju" style="width:${R.sPct[e]*100}%;background:${EL_COLOR[e]}"></div><div class="bar-mbti" style="width:${R.mPct[e]*100}%"></div></div>
+    <span style="font-size:13px;color:var(--ink-500)">${R.cnt[e]} · ${Math.round(R.mPct[e]*100)}%</span></div>`).join('');
+  const [img,desc]=DM_EN[R.dmStem];
+  const [ctName,ctDesc]=crossTypeEN(R);
+  const persona=`${an(NICK_EN[R.mbti])} with the soul of ${img}`;
+  R.persona=persona;R.ctName=ctName;
+  const Y=EL_INFO_EN[R.yong],yEl=EL_EN[R.yong];
+
+  const tops={};let no=0;
+  EN_POOL.celeb=DATA.celeb.filter(it=>!EN_SKIP.has(it[0]));
+  const rec=(title,key)=>{const r=rank(EN_POOL[key]||DATA[key],R,key);tops[key]=tr(key,r[0].it)[0];return recCard(++no,title,r,key)};
+  const cards=[
+   rec('Your K-Star match','celeb'),
+   rec('Your global star match','star'),
+   cardShell(++no,'Your ideal partner','partner',partnerEN(R)),
+   rec('Your dream job','job'),
+   rec('Your role on a team','role'),
+   rec('Your next trip','abroad'),
+   rec('Your one-month stay city','monthstay'),
+   cardShell(++no,'Your colors','color',colorEN(R)),
+   rec('Your hobby','hobby'),
+   rec('Your workout','sport'),
+   rec('Your comfort food','food'),
+   rec('Your café order','cafe'),
+   rec('Your pet','pet'),
+   rec('Your signature scent','scent'),
+   cardShell(++no,'Your stress reset','stress',topBlock(EL_EMOJI[R.yong],`${yEl} recharge`,Y.stress,[`Balances with ${yEl}`])),
+   cardShell(++no,'Your lucky set','lucky',
+     `<div class="runner" style="border:0;margin:0;padding-top:0"><b><span class="em" aria-hidden="true">🔢</span>Lucky numbers</b><span>${EL_INFO[R.yong].num}</span></div>
+     <div class="runner"><b><span class="em" aria-hidden="true">🧭</span>Lucky direction</b><span>${Y.dir} (for your desk, trips, or a move)</span></div>
+     <div class="runner"><b><span class="em" aria-hidden="true">🎁</span>Lucky item</b><span>${Y.item}</span></div>
+     <div class="runner"><b><span class="em" aria-hidden="true">👅</span>Craving taste</b><span>${Y.taste}</span></div>`)
+  ].join('');
+  R.tops=tops;
+  const timeTxt=R.clockMin!=null?` · born ${R.exact?R.time:`${String(R.hourSel).padStart(2,'0')}:00–${String(R.hourSel).padStart(2,'0')}:59`}`:' · time unknown';
+
+  $('#result').innerHTML=`
+  <nav class="qnav" aria-label="Jump to"><a href="#sec-pillar">📜 Pillars</a><a href="#sec-cross">🔮 Cross</a><a href="#sec-year">📅 This year</a><a href="#sec-month">🗓️ Monthly</a><a href="#sec-series">✨ ${no} matches</a><a href="#compat" class="hot">💞 Compatibility</a></nav>
+  <section class="card persona"><span class="tag">${STEM_H[R.dmStem]} ${STEM_EN(R.dmStem)} Day Master × ${R.mbti}</span>
+    <div class="avatar" role="img" aria-label="${img}">${DM_EMOJI[R.dmStem]}</div>
+    <h2>${R.name?`${R.name}, you are`:'You are'}<br>${persona}</h2>
+    <div class="badges"><span>${ctName}</span><span>Match ${R.match}%</span><span>Key element ${EL_EMOJI[R.yong]} ${yEl}</span></div></section>
+
+  <h2 class="sec-title" id="sec-pillar">📜 Your Four Pillars</h2>
+  <p class="sec-sub">Saju reads eight characters from your birth year, month, day, and hour. The top character of the Day pillar is you: your Day Master.</p>
+  <section class="card"><div class="pillars">${pill}</div>
+    <dl class="kv" style="margin-top:16px">
+      <dt>Day Master</dt><dd><span class="pill" style="background:${EL_SOFT[R.dmEl]};color:${EL_COLOR[R.dmEl]}">${EL_EMOJI[R.dmEl]} ${STEM_H[R.dmStem]} ${img}</span></dd>
+      <dt>Strength</dt><dd>${R.strong?'Strong: plenty of your own energy, so you need an outlet':'Gentle: you grow big when the right support arrives'}</dd>
+      <dt>Key element</dt><dd>${pillEN(R.yong)} <small style="color:var(--ink-500)">the energy that balances you (Yongsin)</small></dd>
+      <dt>Strongest Ten Gods</dt><dd>${GROUP_EN[R.topGroups[0]]}, ${GROUP_EN[R.topGroups[1]]}</dd>
+    </dl>
+    <p style="margin-top:14px;font-size:14.5px">${desc}</p>
+    <div class="basis"><b>🔭 How we calculated</b><ul><li>${MONTH_FULL[R.m-1]} ${R.d}, ${R.y}${timeTxt} · ${R.placeLabel}</li>${R.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>
+    ${R.warn?`<div class="warn">⚠️ ${R.warn}</div>`:''}
+  </section>
+
+  <h2 class="sec-title" id="sec-cross">🔮 Saju × MBTI Cross Analysis</h2>
+  <p class="sec-sub">Your inborn energy (saju) and the personality you use now (MBTI), placed on the same Five Elements scale.</p>
+  <section class="card">
+    <div class="gauge"><div class="ring" style="--p:${R.match}" role="img" aria-label="Match ${R.match} percent"><div>${R.match}%</div></div><div><b style="font-size:18px">${ctName}</b><br><span style="font-size:13.5px;color:var(--ink-500)">Saju leads with ${EL_EMOJI[R.dom]} ${EL_EN[R.dom]} · MBTI leads with ${EL_EMOJI[R.mDom]} ${EL_EN[R.mDom]}</span></div></div>
+    <figure><div class="bars">${bars}</div>
+    <figcaption class="legend"><span><i style="background:var(--brand-primary)"></i>Saju element ratio</span><span><i style="background:var(--brand-accent)"></i>MBTI as elements</span></figcaption></figure>
+    <p style="margin-top:14px;font-size:14.5px">${ctDesc}</p>
+  </section>
+
+  ${fortuneEN(R)}
+
+  <h2 class="sec-title" id="sec-series">✨ Your Match Series</h2>
+  <p class="sec-sub">The tags under BEST show why each pick came up for you.</p>
+  <div class="grid">${cards}</div>
+
+  <div class="actions"><button type="button" id="copy" class="primary">📤 Share my result</button><button type="button" id="again">↺ Start over</button></div>`;
+  $('#result').style.display='block';
+  wireMonthly(R);
+  $('#copy').onclick=()=>copySummaryEN(R);
+  $('#again').onclick=()=>{$('#f').scrollIntoView({behavior:'smooth'})};
+  $('#result').scrollIntoView({behavior:'smooth'});
+}
+
+function copySummaryEN(R){
+  const t=R.tops;
+  const txt=`[Saju × MBTI Report] ${R.name?R.name+' · ':''}${R.persona}
+${STEM_H[R.dmStem]} ${STEM_EN(R.dmStem)} Day Master × ${R.mbti} | ${R.ctName} · ${R.match}% match
+Key element ${EL_EN[R.yong]} | Lucky color ${EL_INFO_EN[R.yong].colors[0]}
+${R.fortune.Y.ty} fortune ${R.fortune.Y.score}/100 · ${GOD_EN[R.fortune.Y.gs].kw}
+K-Star ${t.celeb} / Global star ${t.star}
+Job ${t.job} / Trip ${t.abroad} / One-month stay ${t.monthstay}
+Food ${t.food} / Workout ${t.sport}
+Ideal MBTI ${MBTI_MATCH[R.mbti].join(' · ')}
+— Saju × MBTI Lab`;
+  const url=location.href.split('#')[0];
+  if(navigator.share&&url.startsWith('http')){
+    navigator.share({title:'Saju × MBTI Report',text:txt,url}).catch(e=>{if(e.name!=='AbortError')copyText(txt+'\n'+url)});
+    return;
+  }
+  copyText(url.startsWith('http')?txt+'\n'+url:txt);
+}
+
+function relTipsEN(A,B,rel){
+  const nA=A.name||'You',nB=B.name||'them';
+  const tf=A.mbti&&B.mbti&&A.mbti[2]!==B.mbti[2],ei=A.mbti&&B.mbti&&A.mbti[0]!==B.mbti[0];
+  const pick=(key,n)=>jointPick(DATA[key],A,B,key).slice(0,n).map(it=>`${it[5]?it[5]+' ':''}${tr(key,it)[0]}`);
+  const tips=[];
+  if(rel==='lover'||rel==='spouse'){
+    tips.push(['✈️ A trip for two',pick('abroad',2).join(' or ')]);
+    tips.push(['🗺️ Date idea',`${pick('hobby',1)[0]} + ${pick('food',1)[0]}`]);
+    tips.push(['💬 Fewer fights',tf?'One of you wants solutions, the other wants empathy. In a fight, agree on "one minute of empathy, then solutions."':ei?'One talks it out, the other sorts it out alone. Allow each other a 30-minute cool-down.':'You handle emotions the same way, so fewer misunderstandings, but you may blow up at the same moment. Decide who speaks first.']);
+  }else if(['parent','child','sibling'].includes(rel)){
+    tips.push(['🏡 Things to do together',`${pick('hobby',1)[0]}, ${pick('sport',1)[0]}`]);
+    tips.push(['🍲 Family meal',pick('food',2).join(', ')]);
+    tips.push(['🗣️ How to talk',tf?'One looks at logic, the other at feelings first. Say "I hear you" before giving advice.':ei?'One talks things out, the other processes alone. Don\'t rush; try talking side by side on a walk.':'You communicate alike, so it feels easy, but it\'s easy to take each other for granted. Say thank you out loud.']);
+    tips.push(['🎁 Gift colors',`${EL_INFO_EN[B.yong].colors[0]} for ${nB}, ${EL_INFO_EN[A.yong].colors[0]} for ${nA==='You'?'you':nA}`]);
+  }else if(rel==='friend'){
+    tips.push(['✈️ A trip together',pick('abroad',2).join(', ')]);
+    tips.push(['🎯 A hobby together',`${pick('hobby',1)[0]}, ${pick('sport',1)[0]}`]);
+    tips.push(['🍻 Your go-to dish',pick('food',1)[0]]);
+  }else{
+    const rA=tr('role',rank(DATA.role,A,'role')[0].it)[0],rB=tr('role',rank(DATA.role,B,'role')[0].it)[0];
+    tips.push(['🧩 Who does what',`${nA}: ${rA} / ${B.name||'Them'}: ${rB}`]);
+    tips.push(['📝 Feedback style',tf?'One is direct, one is considerate. Give feedback in writing first, then talk.':'Similar feedback styles mean fewer misunderstandings, but don\'t just agree and miss risks. Use a checklist.']);
+    tips.push(['☕ A coffee to bond over',pick('cafe',1)[0]]);
+  }
+  return tips;
+}
+function renderCompatEN(A,B){
+  const {C,score}=compat(A,B,B.rel);
+  const g=grade(score,B.rel),keys=Object.keys(C);
+  const best=keys.reduce((a,b)=>C[b][1]>C[a][1]?b:a),worst=keys.reduce((a,b)=>C[b][1]<C[a][1]?b:a);
+  const relName=REL_EN.find(r=>r[0]===B.rel)[1];
+  const who=(R,fb)=>`<div><div class="avatar" role="img" aria-label="${DM_EN[R.dmStem][0]}">${DM_EMOJI[R.dmStem]}</div><div class="who">${R.name||fb}<small>${STEM_H[R.dmStem]} Day Master · ${R.mbti||'MBTI unknown'}</small></div></div>`;
+  const rows=keys.map(k=>`<div class="comp-row"><b>${C[k][0]}</b><div class="bar-track"><div class="fill" style="width:${C[k][1]}%"></div></div><span style="font-weight:800;text-align:right">${C[k][1]}</span><em>${C[k][2]} · ${C[k][3]}</em></div>`).join('');
+  const tips=relTipsEN(A,B,B.rel);
+  $('#compatResult').innerHTML=`
+  <section class="card persona" style="margin-top:16px"><span class="tag">${relName}</span>
+    <div class="duo" style="margin-top:14px">${who(A,'You')}<div class="heart" aria-hidden="true">💗</div>${who(B,'Them')}</div>
+    <div class="score-big">${score}<small>pts</small></div>
+    <h2 style="margin-top:6px">${g}</h2>
+  </section>
+  <section class="card">
+    <h3 style="font-size:16.5px">📊 Score breakdown</h3>${rows}
+    ${!C.mbti?'<p class="hint" style="margin-top:10px">Without MBTI, we use the four saju items only.</p>':''}
+    <div class="duo-box">
+      <div class="good"><b>👍 Your strength · ${C[best][0]}</b>${C[best][3]}</div>
+      <div class="care"><b>🙏 Worth watching · ${C[worst][0]}</b>${C[worst][1]<66?C[worst][3]+'. ':''}${CARE_EN[worst]}</div>
+    </div>
+  </section>
+  <section class="card">
+    <h3 style="font-size:16.5px;margin-bottom:6px">💡 Made-for-us tips</h3>
+    ${tips.map(([t,v],i)=>`<div class="runner"${i===0?' style="border:0;margin-top:0"':''}><b>${t}</b><span>${v}</span></div>`).join('')}
+  </section>
+  <div class="actions"><button type="button" class="primary" id="copyC">📋 Copy our result</button><button type="button" id="againC">↺ Try someone else</button></div>`;
+  $('#copyC').onclick=()=>copyText(`[Saju × MBTI Compatibility] ${A.name||'Me'} × ${B.name||'Them'} (${relName.replace(/^\S+\s/,'')})\n${score} pts · ${g}\n`+keys.map(k=>`${C[k][0]} ${C[k][1]} (${C[k][2]})`).join(' / ')+`\n— Saju × MBTI Lab`);
+  $('#againC').onclick=()=>$('#pf').scrollIntoView({behavior:'smooth'});
+  $('#compatResult').scrollIntoView({behavior:'smooth'});
+}
+
+function applyStaticEN(){
+  document.documentElement.lang='en';
+  document.title='Saju × MBTI Report: Korean Four Pillars meets MBTI | Find your K-Star match';
+  $('#artT').textContent='Five elements orbiting the MBTI moon';
+  $('.lang-sw').href=location.pathname;$('.lang-sw').setAttribute('hreflang','ko');$('.lang-sw').textContent='🇰🇷 한국어';
+  $('.eyebrow').textContent='SAJU × MBTI LAB · FROM KOREA';
+  $('h1').innerHTML='Mix your Korean <em>Saju</em> with your MBTI and meet the real you';
+  $('.hero>p').textContent='Saju (사주, "Four Pillars") is the Korean way of reading your nature from your birth date and time. We lay it over your MBTI on one chart, then match you with K-stars, cities, jobs, and more.';
+  $('.hero-cta').innerHTML='See my free report ↓<small>takes 1 minute</small>';
+  $('.diff').innerHTML='<div><span>🔮</span><p><b>Saju × MBTI overlay</b>Your inborn energy and MBTI on one scale, with a match score</p></div><div><span>🌟</span><p><b>K-Star match</b>Find the idol or actor who shares your vibe</p></div><div><span>🏷️</span><p><b>Reasons shown</b>Every pick tells you why it came up</p></div>';
+  $('#f .form-title').textContent='✍️ About you';
+  $('#f .go').textContent='Show my Saju × MBTI report';
+  $('#compat .sec-title').textContent='💞 Compatibility: how well do we match?';
+  $('#compat .sec-sub').textContent='Partner, family, friend, or coworker. Add their details to compare saju and MBTI side by side.';
+  $('#pf .form-title').textContent='💌 Their details';
+  $('#pf .go').textContent='See our compatibility';
+  $('.note').innerHTML='🔒 Your details never leave this device: nothing is sent or stored on a server.<br>Solar terms are calculated astronomically to the minute, and your birth time is converted to local solar time using your birthplace\'s time-zone history. This is for fun and self-reflection; for important decisions, trust your own judgment.';
+}
+function restoreEN(s){
+  $('#aname').value=s.name;$('#ayy').value=s.y;$('#amm').value=s.m;$('#add').value=s.d;
+  $('#ahour').value=s.hour;$('#atime').value=s.time||'';$('#aplace').value=s.place;
+  document.querySelector(`input[name=ag][value=${s.gender}]`).checked=true;
+  [...s.mbti].forEach((c,i)=>document.querySelector(`input[name=am${i}][value=${c}]`).checked=true);
+  previewDateEN('a');
+}
+
 /* ---------- 초기화 ---------- */
 let ME=null;
-$('#meFields').innerHTML=personFields('a',false);
-$('#pFields').innerHTML=personFields('p',true);
-wireFields('a');wireFields('p');
+const STORE=EN?'sajuMbtiEn':'sajuMbti2';
+if(EN)applyStaticEN();
+$('#meFields').innerHTML=(EN?personFieldsEN:personFields)('a',false);
+$('#pFields').innerHTML=(EN?personFieldsEN:personFields)('p',true);
+if(EN){wireFieldsEN('a');wireFieldsEN('p')}else{wireFields('a');wireFields('p')}
 
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
-  const inp=readPerson('a');
+  const inp=(EN?readPersonEN:readPerson)('a');
   if(inp.error){showErr($('#f'),inp.error,inp.focus);return}
   clearErr($('#f'));
-  try{localStorage.setItem('sajuMbti2',JSON.stringify({name:inp.name,cal:inp.cal,leap:inp.leap,y:inp.inY,m:inp.inM,d:inp.inD,hour:inp.hourSel,time:inp.time,gender:inp.gender,mbti:inp.mbti}))}catch(err){}
+  try{localStorage.setItem(STORE,JSON.stringify({name:inp.name,cal:inp.cal,leap:inp.leap,y:inp.inY,m:inp.inM,d:inp.inD,hour:inp.hourSel,time:inp.time,gender:inp.gender,mbti:inp.mbti,place:inp.place}))}catch(err){}
   ME=analyze(inp);
   render(ME);
   $('#compat').hidden=false;
@@ -1921,7 +2404,7 @@ $('#f').addEventListener('submit',e=>{
 });
 $('#pf').addEventListener('submit',e=>{
   e.preventDefault();
-  const inp=readPerson('p');
+  const inp=(EN?readPersonEN:readPerson)('p');
   if(inp.error){showErr($('#pf'),inp.error,inp.focus);return}
   clearErr($('#pf'));
   renderCompat(ME,analyze(inp));
@@ -1929,8 +2412,9 @@ $('#pf').addEventListener('submit',e=>{
 
 // 임베드·샌드박스 환경에서는 localStorage 접근 자체가 예외를 던짐
 let saved=null;
-try{saved=JSON.parse(localStorage.getItem('sajuMbti2')||'null')}catch(err){}
-if(saved){
+try{saved=JSON.parse(localStorage.getItem(STORE)||'null')}catch(err){}
+if(saved&&EN)restoreEN(saved);
+else if(saved){
   $('#aname').value=saved.name;$('#ayy').value=saved.y;$('#amm').value=saved.m;$('#add').value=saved.d;
   $('#ahour').value=saved.hour;$('#atime').value=saved.time||'';$('#aleap').checked=saved.leap;
   document.querySelector(`input[name=acal][value=${saved.cal}]`).checked=true;
