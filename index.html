@@ -4,7 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <title>사주×MBTI 나에게 꼭맞는 리포트 | 온갖취업문제연구소</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- 폰트 CDN이 느리거나 막혀도 화면이 먼저 뜨도록 비차단 로드 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
+<script>
+window.addEventListener('error',function(){
+  if(document.getElementById('jsFail'))return;
+  var d=document.createElement('div');d.id='jsFail';
+  d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#1d1838;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.5';
+  d.textContent='이 브라우저에서 일부 기능이 동작하지 않았어요. 크롬·사파리·삼성인터넷을 최신 버전으로 업데이트하거나, 카카오톡이라면 우측 상단 메뉴의 "다른 브라우저로 열기"를 눌러 주세요.';
+  (document.body||document.documentElement).appendChild(d);
+});
+</script>
 <style>
 :root{
   --brand-primary:#5b3fd6;
@@ -189,6 +202,7 @@ details.exact summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px;background:#fff0f3;color:#b4234a;font-weight:700">자바스크립트가 꺼져 있어 사주를 계산할 수 없어요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
 <div class="wrap">
 
 <header class="hero">
@@ -415,6 +429,28 @@ abroad:[
  ['튀르키예 카파도키아','토화','NP','','열기구 위에서 보는 일출','🎈'],
  ['뉴질랜드 퀸스타운','목수','ST','','액티비티 천국에서 한계 돌파','🏞️'],
  ['모로코 마라케시','화토','EN','','색과 향이 넘치는 사막 도시','🐪']
+],
+monthstay:[
+ ['태국 치앙마이','목토','IP','식인','디지털노마드의 성지. 느린 리듬과 카페 작업 환경이 최고','🐘'],
+ ['인도네시아 발리 우붓','목화','NF','식','요가·명상·코워킹이 한 동네에. 몸과 마음 리셋용','🌺'],
+ ['베트남 다낭','화수','EP','재','바다 앞 숙소와 직항 편의성. 첫 한달살기로 무난','🏖️'],
+ ['말레이시아 쿠알라룸푸르','화금','ETJ','재관','영어가 통하고 인프라가 좋은 대도시. 일하며 살기 편함','🏙️'],
+ ['말레이시아 페낭','수토','ISF','인','바다와 노점 미식, 오래된 골목. 조용한 장기 체류형','🍛'],
+ ['대만 타이베이','화토','SF','인','치안 좋고 먹거리 풍부. 가까워서 부담 없는 도시 생활','🍡'],
+ ['일본 후쿠오카','토금','ISJ','관','도시·바다·온천이 가까운 깔끔한 루틴형 도시','♨️'],
+ ['일본 오키나와','수화','IP','','섬의 느린 시간과 바다 산책. 번아웃 회복용','🌊'],
+ ['포르투갈 리스본','화목','ENP','식재','유럽 노마드 허브. 언덕 골목과 대서양 노을','🚋'],
+ ['포르투갈 포르투','목수','INF','식','와인과 강변, 리스본보다 한적한 감성 도시','🍷'],
+ ['스페인 바르셀로나','화목','EP','식','해변과 예술, 늦은 저녁 문화로 에너지 충전','⛱️'],
+ ['헝가리 부다페스트','금수','IN','인','온천과 야경, 비교적 합리적인 유럽 생활','🌉'],
+ ['체코 프라하','금토','IS','인','걷기만 해도 그림 같은 구시가지','🏰'],
+ ['독일 베를린','금수','INT','식인','스타트업과 예술 씬. 자유롭고 실험적인 분위기','🎧'],
+ ['조지아 트빌리시','토화','ENP','재','와인·산·온천. 무비자 장기 체류가 쉬운 편','🍇'],
+ ['호주 멜버른','화목','ENF','식','카페 문화의 수도. 예술과 커피로 채우는 한 달','☕'],
+ ['캐나다 밴쿠버','목수','IS','인','바다·산·도시의 균형. 어학 공부 겸 체류에 인기','🌲'],
+ ['멕시코 멕시코시티','화토','ENP','식재','컬러풀한 동네와 미식, 중남미 노마드 출발점','🌮'],
+ ['필리핀 세부','수화','ES','인','어학원과 바다. 영어 공부와 휴양을 한 번에','🐠'],
+ ['아이슬란드 레이캬비크','수금','INT','인','오로라 시즌의 극한 고요 속 몰입','🌌']
 ],
 food:[
  ['봄나물 비빔밥','목','S','','쌉싸름한 초록 기운 충전','🥗'],
@@ -662,7 +698,7 @@ function scoreItem(it,R,key){
 const CAT={
  public:['🏛️','#dfeaff','#efe4ff'],private:['🏢','#ffe3ee','#fff0df'],job:['💼','#e2f6ea','#dff0ff'],
  partner:['💘','#ffdfe9','#ffeedd'],hobby:['🎯','#fff1cf','#ffe3ee'],travel:['🧳','#dbf4ff','#e2f6ea'],
- abroad:['✈️','#dfeaff','#d9f3ff'],color:['🌈','#ffe6f3','#ebe4ff'],food:['🍽️','#ffefd8','#ffe3e3'],
+ abroad:['✈️','#dfeaff','#d9f3ff'],monthstay:['🏡','#e2f6ea','#fff1df'],color:['🌈','#ffe6f3','#ebe4ff'],food:['🍽️','#ffefd8','#ffe3e3'],
  sport:['🏃','#ddf5e5','#fff4d1'],interview:['🎤','#ebe4ff','#ffdfe9'],role:['🧩','#e2edff','#eee4ff'],
  pet:['🐾','#ffefd8','#e2f6ea'],scent:['🌸','#ffe3f0','#f1e7ff'],cafe:['☕','#f5e8d4','#fff1e0'],
  stress:['🛁','#dff2ff','#e9e4ff'],lucky:['🍀','#e2f7e6','#fff6d1']
@@ -906,6 +942,7 @@ function render(R){
    rec('나에게 꼭맞는 취미','hobby'),
    rec('나에게 꼭맞는 국내 여행지','travel'),
    rec('나에게 꼭맞는 해외 여행지','abroad'),
+   rec('나에게 꼭맞는 해외 1달살기 도시','monthstay'),
    cardShell(++no,'나에게 꼭맞는 컬러','color',colorHTML(R)),
    rec('나에게 꼭맞는 음식','food'),
    rec('나에게 꼭맞는 운동','sport'),
@@ -974,6 +1011,7 @@ ${STEM_H[R.dmStem]}일간 × ${R.mbti} | ${R.ctName} · 일치도 ${R.match}%
 ${R.fortune.Y.ty}년 운세 ${R.fortune.Y.score}점 · ${GOD[R.fortune.Y.gs].kw}
 공기업 ${t.public} / 사기업 ${t.private} / 직업 ${t.job}
 취미 ${t.hobby} / 국내여행 ${t.travel} / 해외여행 ${t.abroad}
+1달살기 ${t.monthstay}
 음식 ${t.food} / 운동 ${t.sport}
 이상형 MBTI ${MBTI_MATCH[R.mbti].join('·')}
 — 온갖취업문제연구소`;
@@ -1015,7 +1053,7 @@ function wireFields(p){
   const sync=()=>{$(`#${p}leapWrap`).hidden=document.querySelector(`input[name=${p}cal]:checked`).value!=='L'};
   document.querySelectorAll(`input[name=${p}cal]`).forEach(r=>r.addEventListener('change',sync));
   const nm=$(`#${p}nombti`);
-  if(nm)nm.addEventListener('change',()=>{$(`#${p}mbtiGrid`).style.opacity=nm.checked?.35:1;$(`#${p}mbtiGrid`).querySelectorAll('input').forEach(i=>i.disabled=nm.checked)});
+  if(nm)nm.addEventListener('change',()=>{$(`#${p}mbtiGrid`).style.opacity=nm.checked ? .35 : 1;$(`#${p}mbtiGrid`).querySelectorAll('input').forEach(i=>i.disabled=nm.checked)});
   sync();
 }
 
