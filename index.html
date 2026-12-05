@@ -10,14 +10,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
 <script>
-window.addEventListener('error',function(){
+// 인앱 브라우저(카톡·네이버)가 주입한 스크립트 오류에는 반응하지 않도록, 이 문서에서 난 오류이거나 폼이 안 그려졌을 때만 안내
+function showFail(){
   if(document.getElementById('jsFail'))return;
   var d=document.createElement('div');d.id='jsFail';
   d.setAttribute('role','alert');
   d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#1d1838;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.5';
   d.textContent=/[?&]lang=en/.test(location.search)?'Some features did not work in this browser. Please update Chrome or Safari, or open this page in your default browser instead of an in-app browser.':'이 브라우저에서 일부 기능이 동작하지 않았어요. 크롬·사파리·삼성인터넷을 최신 버전으로 업데이트하거나, 카카오톡이라면 우측 상단 메뉴의 "다른 브라우저로 열기"를 눌러 주세요.';
   (document.body||document.documentElement).appendChild(d);
+}
+window.addEventListener('error',function(e){
+  var page=location.href.split('#')[0];
+  if(e&&e.filename&&e.filename.split('#')[0]===page&&e.error&&e.error.stack&&e.error.stack.indexOf(page)>-1)showFail();
 });
+window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('meFields');if(!m||!m.children.length)showFail()},1500)});
 </script>
 <style>
 :root{
@@ -55,7 +61,7 @@ h1{font-size:27px;line-height:1.3;margin:10px 0 8px;font-weight:900;text-shadow:
 h1 em{font-style:normal;background:var(--paper);color:var(--brand-accent);padding:0 8px;border-radius:10px}
 .hero p{font-size:15px;opacity:.95}
 .diff{display:grid;gap:8px;margin-top:16px}
-.diff div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.diff div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center}
 .diff div span{font-size:26px;line-height:1}
 .diff b{display:block;font-size:14.5px}
 form.card,.card{background:var(--paper);border-radius:var(--radius);padding:22px 18px;margin-top:16px;box-shadow:var(--shadow)}
@@ -1958,7 +1964,7 @@ function renderCompat(A,B){
   <div class="actions"><button type="button" class="primary" id="copyC">📋 궁합 결과 복사</button><button type="button" id="againC">↺ 다른 사람과 보기</button></div>`;
   $('#copyC').onclick=()=>{
     const txt=`[사주×MBTI 궁합] ${A.name||'나'} × ${B.name||'상대'} (${relName.replace(/^\S+\s/,'')})\n${score}점 · ${g}\n`+keys.map(k=>`${C[k][0]} ${C[k][1]} (${C[k][2]})`).join(' / ')+`\n— 온갖취업문제연구소`;
-    navigator.clipboard.writeText(txt).then(()=>toast('궁합 결과를 복사했어요'),()=>toast('복사 권한이 없어 실패했어요'));
+    copyText(txt);
   };
   $('#againC').onclick=()=>$('#pf').scrollIntoView({behavior:'smooth'});
   $('#compatResult').scrollIntoView({behavior:'smooth'});
