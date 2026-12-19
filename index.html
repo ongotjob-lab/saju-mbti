@@ -33,6 +33,31 @@ window.addEventListener('error',function(e){
 });
 window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('meFields');if(!m||!m.children.length)showFail()},1500)});
 </script>
+<script>
+/* ===== 측정 장치(GA4) =====
+   1) 사모님 명의 구글 계정으로 GA4 속성을 만들고 측정 ID(G-로 시작)를 아래 따옴표 안에 넣으면 켜집니다.
+   2) 비워 두면 아무것도 보내지 않습니다.
+   3) 이름·생년월일·출생시간은 절대 보내지 않습니다. 보내는 값: MBTI, 일간 오행, 일치도 구간, 메뉴 클릭 같은 집계용 정보뿐. */
+var GA_ID='G-NEB4QRDG57';
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+function track(name,params){
+  try{
+    params=params||{};
+    params.lang=/[?&]lang=en(&|$)/.test(location.search)?'en':'ko';
+    if(GA_ID)gtag('event',name,params);
+    if(/[?&]debug_track=1/.test(location.search)&&window.console)console.log('[track]',name,params);
+  }catch(e){}
+}
+(function(){
+  if(!GA_ID||!/^https?:/.test(location.protocol))return;
+  var g=document.createElement('script');g.async=true;
+  g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+  document.head.appendChild(g);
+  gtag('js',new Date());
+  gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+})();
+</script>
 <style>
 :root{
   --brand-primary:#5b3fd6;
@@ -293,7 +318,7 @@ html[lang=en] h1{font-size:25px}
   <div id="compatResult" aria-live="polite"></div>
 </section>
 
-<p class="note">🔒 입력한 정보는 서버로 전송·저장되지 않고 이 기기 안에서만 계산됩니다.<br>절기는 천문 계산(태양 황경)으로 분 단위까지 반영하며, 서머타임·1954~61년 표준시 변경도 자동 보정합니다. 재미와 자기 이해를 위한 콘텐츠이며, 중요한 결정은 본인의 판단을 우선하세요.</p>
+<p class="note">🔒 입력한 이름·생년월일·출생시간은 서버로 전송·저장되지 않고 이 기기 안에서만 계산됩니다. 서비스 개선을 위해 방문 수와 메뉴 클릭 같은 익명 통계만 Google 애널리틱스로 집계합니다.<br>절기는 천문 계산(태양 황경)으로 분 단위까지 반영하며, 서머타임·1954~61년 표준시 변경도 자동 보정합니다. 재미와 자기 이해를 위한 콘텐츠이며, 중요한 결정은 본인의 판단을 우선하세요.</p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1399,7 +1424,7 @@ const CAT={
 };
 function cardShell(no,title,key,body){
   const [ic,h1,h2]=CAT[key];
-  return `<article class="rec" style="--h1:${h1};--h2:${h2}"><div class="head"><div class="icon" aria-hidden="true">${ic}</div><div><span class="no">NO.${String(no).padStart(2,'0')}</span><h3>${title}</h3></div></div><div class="body">${body}</div></article>`;
+  return `<article class="rec" data-card="${key}" style="--h1:${h1};--h2:${h2}"><div class="head"><div class="icon" aria-hidden="true">${ic}</div><div><span class="no">NO.${String(no).padStart(2,'0')}</span><h3>${title}</h3></div></div><div class="body">${body}</div></article>`;
 }
 function topBlock(pic,name,desc,chips){
   return `<div class="top"><div class="pic" aria-hidden="true">${pic}</div><div><span class="best">BEST</span><div class="name">${name}</div><div class="desc">${desc}</div>
@@ -1708,6 +1733,9 @@ function render(R){
   $('#result').scrollIntoView({behavior:'smooth'});
 }
 
+function shareUrl(){
+  return location.origin+location.pathname+(EN?'?lang=en&':'?')+'utm_source=report_share&utm_medium=social&utm_campaign=saju_report';
+}
 function copySummary(R){
   const t=R.tops;
   const txt=`[사주×MBTI 리포트] ${R.name?R.name+' · ':''}${R.persona}
@@ -1720,7 +1748,7 @@ ${R.fortune.Y.ty}년 운세 ${R.fortune.Y.score}점 · ${GOD[R.fortune.Y.gs].kw}
 음식 ${t.food} / 운동 ${t.sport}
 이상형 MBTI ${MBTI_MATCH[R.mbti].join('·')}
 — 온갖취업문제연구소`;
-  const url=location.href.split('#')[0];
+  const url=location.protocol.startsWith('http')?shareUrl():location.href.split('#')[0];
   if(navigator.share&&url.startsWith('http')){
     navigator.share({title:'사주×MBTI 리포트',text:txt,url}).catch(e=>{if(e.name!=='AbortError')copyText(txt+'\n'+url)});
     return;
@@ -2333,7 +2361,7 @@ One-month stay ${t.monthstay}
 Food ${t.food} / Workout ${t.sport}
 Ideal MBTI ${MBTI_MATCH[R.mbti].join(' · ')}
 — Saju × MBTI Lab`;
-  const url=location.href.split('#')[0];
+  const url=location.protocol.startsWith('http')?shareUrl():location.href.split('#')[0];
   if(navigator.share&&url.startsWith('http')){
     navigator.share({title:'Saju × MBTI Report',text:txt,url}).catch(e=>{if(e.name!=='AbortError')copyText(txt+'\n'+url)});
     return;
@@ -2417,7 +2445,7 @@ function applyStaticEN(){
   $('#compat .sec-sub').textContent='Partner, family, friend, or coworker. Add their details to compare saju and MBTI side by side.';
   $('#pf .form-title').textContent='💌 Their details';
   $('#pf .go').textContent='See our compatibility';
-  $('.note').innerHTML='🔒 Your details never leave this device: nothing is sent or stored on a server.<br>Solar terms are calculated astronomically to the minute, and your birth time is converted to local solar time using your birthplace\'s time-zone history. This is for fun and self-reflection; for important decisions, trust your own judgment.';
+  $('.note').innerHTML='🔒 Your name, birth date and birth time never leave this device. We only count anonymous usage stats (visits and menu clicks) with Google Analytics.<br>Solar terms are calculated astronomically to the minute, and your birth time is converted to local solar time using your birthplace\'s time-zone history. This is for fun and self-reflection; for important decisions, trust your own judgment.';
 }
 function restoreEN(s){
   $('#aname').value=s.name;$('#ayy').value=s.y;$('#amm').value=s.m;$('#add').value=s.d;
@@ -2426,6 +2454,56 @@ function restoreEN(s){
   [...s.mbti].forEach((c,i)=>document.querySelector(`input[name=am${i}][value=${c}]`).checked=true);
   previewDateEN('a');
 }
+
+/* ---------- 측정 이벤트 ---------- */
+const EL_KEY={'목':'wood','화':'fire','토':'earth','금':'metal','수':'water'};
+let REPORT_NO=0,STARTED=false;
+function matchBand(m){return m>=80?'80+':m>=60?'60-79':m>=40?'40-59':'0-39'}
+function errReason(inp){
+  const t=inp.error||'';
+  if(inp.focus==='place')return 'place';
+  if(/성별|gender/i.test(t))return 'gender';
+  if(/MBTI/.test(t))return 'mbti';
+  if(/윤달|음력|lunar|leap/i.test(t))return 'lunar_date';
+  if(/미래|future/i.test(t))return 'future_date';
+  if(/모두 골라|choose the year/i.test(t))return 'date_missing';
+  return 'date_invalid';
+}
+// 리포트에서 어느 구역·카드까지 실제로 봤는지(화면에 절반 이상 1초 머문 경우만)
+function watchReport(){
+  if(!('IntersectionObserver' in window))return;
+  const seen=new Set(),timers=new Map();
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    const el=en.target,key=el.dataset.card?'card:'+el.dataset.card:el.id?'sec:'+el.id:'end';
+    if(seen.has(key))return;
+    if(en.isIntersecting){
+      timers.set(key,setTimeout(()=>{
+        seen.add(key);io.unobserve(el);
+        if(el.dataset.card)track('card_view',{card:el.dataset.card,report_no:REPORT_NO});
+        else if(el.id)track('section_view',{section:el.id.replace('sec-',''),report_no:REPORT_NO});
+        else track('report_read_end',{report_no:REPORT_NO});
+      },1000));
+    }else{clearTimeout(timers.get(key))}
+  }),{threshold:0.5});
+  document.querySelectorAll('#result h2.sec-title[id], #result article.rec[data-card], #result .actions').forEach(el=>io.observe(el));
+}
+// 입력 시작(첫 조작 1회)
+['focusin','change'].forEach(ev=>$('#f').addEventListener(ev,()=>{if(STARTED)return;STARTED=true;track('report_start',{returning:localStorage&&localStorage.getItem(EN?'sajuMbtiEn':'sajuMbti2')?'yes':'no'})}));
+// 버튼·링크 클릭(한국어·영어 화면 공통)
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='copy')return track('share_click',{method:navigator.share&&location.protocol.startsWith('http')?'native':'copy',report_no:REPORT_NO});
+  if(t.id==='again')return track('retry_click',{report_no:REPORT_NO});
+  if(t.classList.contains('mbar'))return track('month_click',{month_index:[...document.querySelectorAll('.mbar')].indexOf(t)+1});
+  if(t.classList.contains('hero-cta'))return track('hero_cta_click');
+  if(t.classList.contains('lang-sw'))return track('lang_switch',{to:/lang=en/.test(t.getAttribute('href')||'')?'en':'ko'});
+  if(t.closest('.qnav'))return track('quicknav_click',{target:(t.getAttribute('href')||'').replace('#sec-','')});
+  if(t.tagName==='A'&&t.href){
+    // 판매·상담·카톡 버튼은 <a data-cta="kmong_diag"> 처럼 이름을 붙이면 그 이름으로 집계됩니다
+    let host='';try{host=new URL(t.href).hostname}catch(err){}
+    if(t.dataset.cta||(host&&host!==location.hostname))track('cta_click',{cta:t.dataset.cta||'outbound',link_domain:host,report_no:REPORT_NO});
+  }
+},true);
 
 /* ---------- 초기화 ---------- */
 let ME=null;
@@ -2438,20 +2516,25 @@ if(EN){wireFieldsEN('a');wireFieldsEN('p')}else{wireFields('a');wireFields('p')}
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
   const inp=(EN?readPersonEN:readPerson)('a');
-  if(inp.error){showErr($('#f'),inp.error,inp.focus);return}
+  if(inp.error){track('report_error',{reason:errReason(inp)});showErr($('#f'),inp.error,inp.focus);return}
   clearErr($('#f'));
   try{localStorage.setItem(STORE,JSON.stringify({name:inp.name,cal:inp.cal,leap:inp.leap,y:inp.inY,m:inp.inM,d:inp.inD,hour:inp.hourSel,time:inp.time,gender:inp.gender,mbti:inp.mbti,place:inp.place}))}catch(err){}
   ME=analyze(inp);
   render(ME);
+  REPORT_NO++;
+  track('report_complete',{mbti:ME.mbti||'unknown',day_element:EL_KEY[ME.dmEl]||'',match_band:matchBand(ME.match),
+    hour_known:ME.clockMin!=null?'yes':'no',calendar:ME.cal==='L'?'lunar':'solar',report_no:REPORT_NO});
+  watchReport();
   $('#compat').hidden=false;
   $('#compatResult').innerHTML='';
 });
 $('#pf').addEventListener('submit',e=>{
   e.preventDefault();
   const inp=(EN?readPersonEN:readPerson)('p');
-  if(inp.error){showErr($('#pf'),inp.error,inp.focus);return}
+  if(inp.error){track('compat_error',{reason:errReason(inp)});showErr($('#pf'),inp.error,inp.focus);return}
   clearErr($('#pf'));
   renderCompat(ME,analyze(inp));
+  track('compat_complete',{relation:inp.rel||'unknown'});
 });
 
 // 임베드·샌드박스 환경에서는 localStorage 접근 자체가 예외를 던짐
